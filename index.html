@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IFIGENEIA LINAC explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;650&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: τεχνικό, καθαρό, σαν εγχειρίδιο μηχανής — ακρίβεια, όχι διαφήμιση.
+   IDEA: το synoptic της γραμμής δέσμης όπως στο control room (lattice drawing).
+   PICTURE: ολόκληρη η γραμμή, από πηγή ως στόχο, με ζωντανή δέσμη που μαζεύεται σε bunches.
+   COLOUR and TYPE: λευκό· χαλκός για RF κοιλότητες, κόκκινο/μπλε για F/D τετράπολα, ματζέντα δέσμη. Commissioner + Noto Sans (ελληνικά).
+   LAYOUT: synoptic πλήρους πλάτους → λωρίδα επιλογής → πάνελ στοιχείου (κείμενο | προσομοίωση). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1113);--ink:light-dark(#12181b,#e9eef0);--mute:light-dark(#5b666b,#9aa6ab);
+--line:light-dark(#d9dfe2,#2a3236);--panel:light-dark(#f4f6f7,#161b1e);--cu:#c0622f;--cu2:light-dark(#e9a27a,#8a4420);
+--qf:#d6332b;--qd:#2a62c9;--beam:#e8287a;--ok:#1f9a5a;--warn:#d98a00;--bad:#d6332b;--pipe:light-dark(#9aa5ab,#55626a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Commissioner,"Noto Sans",sans-serif;font-weight:650;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:17px;margin:22px 0 8px}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:70ch;color:var(--mute);margin:10px 0 0}
+.top{padding-bottom:8px}
+.lineScroll{overflow-x:auto;margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.line{position:relative;min-width:940px;aspect-ratio:1200/330}
+.line svg,.line canvas{position:absolute;inset:0;width:100%;height:100%}.line canvas{pointer-events:none}
+.comp{cursor:pointer;outline:none}.comp .hit{fill:transparent}
+.comp:hover .hit,.comp:focus-visible .hit{fill:light-dark(rgba(232,40,122,.07),rgba(232,40,122,.12))}
+.comp.sel .hit{fill:light-dark(rgba(232,40,122,.1),rgba(232,40,122,.16));stroke:var(--beam);stroke-width:1.5;stroke-dasharray:4 3}
+.lbl{font:600 13px "Noto Sans",sans-serif;fill:var(--ink);text-anchor:middle}.sub{font:12px "Noto Sans",sans-serif;fill:var(--mute);text-anchor:middle}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button,select{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--beam);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{font-size:14px;padding:0 13px}
+.note{font-size:13px;color:var(--mute)}
+.detail{background:var(--panel);border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,44px);align-items:start;margin-top:18px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.role{font-size:17px;margin:10px 0 0;max-width:62ch}
+.txt p{margin:0 0 10px;max-width:68ch}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--bg)}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{font-weight:600;color:var(--mute);font-size:13px}
+td:last-child{white-space:normal}
+.match{border-left:3px solid var(--beam);padding:10px 14px;background:var(--bg);margin-top:16px}
+.match p{margin:0}
+.simbox{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;position:sticky;top:12px}
+.fig{position:relative;min-height:340px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px;margin-top:12px}
+.ctrl label{display:grid;gap:2px;font-size:14px}.ctrl label b{font-weight:600}
+.ctrl .v{float:right;font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--beam)}
+.readout{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+.readout span b{font-size:17px;white-space:nowrap}
+.good{color:var(--ok)}.badc{color:var(--bad)}.warnc{color:var(--warn)}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--mute)}footer a{color:inherit}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.simbox{position:static}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Ο γραμμικός επιταχυντής του IFIGENEIA, στοιχείο προς στοιχείο</h1>
+<p class="lede">Η δέσμη ξεκινά συνεχής από την πηγή, χωρίζεται σε πακέτα (bunches) στο RFQ, προσαρμόζεται (matching) στο MEBT, επιταχύνεται στο quasi‑Alvarez DTL και καταλήγει στον στόχο παραγωγής ραδιοϊσοτόπων. Πάτα οποιοδήποτε στοιχείο για να δεις τι κάνει, τα ενδεικτικά τεχνικά του χαρακτηριστικά και μια μικρή προσομοίωση.</p>
+</div></header>
+
+<section class="wrap" style="padding:0 max(5vw,16px)">
+<div class="lineScroll"><div class="line" id="line">
+<svg id="ls" viewBox="0 0 1200 330" role="img" aria-label="Σχηματικό της γραμμής δέσμης"></svg>
+<canvas id="lc"></canvas>
+</div></div>
+<div class="bar">
+<button id="play" class="on" aria-pressed="true">Παύση</button>
+<label class="note" style="display:flex;gap:8px;align-items:center">Ταχύτητα <input id="spd" type="range" min="0.2" max="2" step="0.1" value="1" style="width:140px"></label>
+<span class="note">Η κινούμενη δέσμη είναι σχηματική: ταχύτητες, αποστάσεις bunches και διαστάσεις όχι σε κλίμακα.</span>
+</div>
+<div class="chips" id="chips" style="margin:14px 0 22px" role="tablist" aria-label="Στοιχεία επιταχυντή"></div>
+</section>
+
+<section class="detail band" id="detail"><div class="wrap">
+<div class="note" id="dPos"></div>
+<h2 id="dName"></h2>
+<p class="role" id="dRole"></p>
+<div class="grid">
+<div class="txt">
+<h3>Πώς λειτουργεί</h3><div id="dHow"></div>
+<h3>Τεχνικά χαρακτηριστικά (ενδεικτικά)</h3>
+<table><thead><tr><th>Παράμετρος</th><th>Τυπική τιμή</th></tr></thead><tbody id="dSpec"></tbody></table>
+<div class="match"><p><b>Για το matching:</b> <span id="dMatch"></span></p></div>
+</div>
+<div class="simbox">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3 style="margin:0" id="sTitle"></h3><span class="note" id="sNote"></span></div>
+<div class="fig" id="sfig"><canvas id="sc"></canvas></div>
+<div class="readout" id="sOut"></div>
+<div class="ctrl" id="sCtrl"></div>
+</div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<p style="margin:0 0 6px">Οι αριθμοί είναι τυπικές τιμές από συγκρίσιμους μικρούς γραμμικούς επιταχυντές πρωτονίων (π.χ. οικογένεια HF‑RFQ του CERN, μελέτη LINAC5/BioLEIR με quasi‑Alvarez DTL). Δεν είναι οι τελικές προδιαγραφές του IFIGENEIA. Ο σχεδιασμός του έργου στοχεύει σε δέσμες 10–20 MeV.</p>
+<p style="margin:0">Οι προσομοιώσεις είναι απλοποιημένα μοντέλα για να φαίνεται η ιδέα: γραμμικοί πίνακες μεταφοράς, εξίσωση περιβάλλουσας, λεπτοί φακοί. Για σχεδιασμό χρησιμοποιούνται κώδικες όπως TRAVEL, PATH, TraceWin.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=document.createElement('i');probe.style.display='none';document.body.append(probe);
+const css=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color};
+//PHYS-START
+// ---------- Beamline geometry (SVG units) ----------
+const AX=120, T=0.25;
+const vel=s=>s<250?40:s<520?40+45*(s-250)/270:s<650?85:s<1000?85+65*(s-650)/350:150;
+const energy=s=>s<88?0:s<250?0.035:s<520?0.035+4.965*Math.pow((s-250)/270,2.2):s<650?5:s<1000?5+15*(s-650)/350:20;
+const envPts=[[25,5],[90,9],[132,14],[165,8],[205,13],[250,3],[520,4],[540,7],[560,3],[600,7],[635,4],[650,4],[1000,4],[1022,7],[1040,4],[1130,11],[1185,12]];
+const env=s=>{for(let i=1;i<envPts.length;i++){const[a,ea]=envPts[i-1],[b,eb]=envPts[i];if(s<=b)return ea+(eb-ea)*Math.max(0,(s-a)/(b-a))}return 12};
+const smooth=(a,b,x)=>{const u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*(3-2*u)};
+// time-of-flight table s(τ)
+const ST=[],DT=0.005;{let s=25;while(s<1190){ST.push(s);s+=vel(s)*DT}}
+const S=tau=>{if(tau<=0)return 25;const i=tau/DT,k=Math.floor(i);if(k>=ST.length-1)return 1200;return ST[k]+(ST[k+1]-ST[k])*(i-k)};
+const tauOf=s=>{let lo=0,hi=ST.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(ST[m]<s)lo=m;else hi=m}return lo*DT};
+// DTL drift tubes: quasi-Alvarez — a long (2βλ) tube with quadrupole every 3rd cell
+const tubes=[];{let s=662,i=0;while(s<985){const L=vel(s)*T*(i%3==0?2:1);if(s+L>992)break;tubes.push({s0:s,L,q:i%3==0,f:(i/3)%2==0});s+=L;i++}}
+const gaps=tubes.map(t=>({s:t.s0,tau:tauOf(t.s0)}));
+// ---------- LEBT envelope ----------
+function lebtEnv(B1,B2,f){const Brho=0.02704,eps=2.3e-5,K=5e-4*(1-f),dz=0.0005,out=[];let R=0.003,Rp=0.02;
+ for(let z=0;z<0.8;z+=dz){const B=(z>0.15&&z<0.25)?B1:(z>0.5&&z<0.6)?B2:0,k=(B/(2*Brho))**2;Rp+=(-k*R+eps*eps/R**3+K/R)*dz;R+=Rp*dz;if(R<1e-5)R=1e-5;out.push([z,R*1e3])}
+ return{pts:out,R:R*1e3,Rp:Rp*1e3}}
+// ---------- MEBT linear optics ----------
+const BRHO5=0.3236;
+const MEBT=[['D',.08],['Q',.05,0],['D',.06],['Q',.05,1],['D',.10],['B',.04],['D',.10],['Q',.05,2],['D',.06],['Q',.05,3],['D',.08]];
+function qmat(k,l){if(Math.abs(k)<1e-9)return[1,l,0,1];const s=Math.sqrt(Math.abs(k));return k>0?[Math.cos(s*l),Math.sin(s*l)/s,-s*Math.sin(s*l),Math.cos(s*l)]:[Math.cosh(s*l),Math.sinh(s*l)/s,s*Math.sinh(s*l),Math.cosh(s*l)]}
+function twiss(t,m){const[b,a]=t,g=(1+a*a)/b,[A,B,C,D]=m;return[A*A*b-2*A*B*a+B*B*g,-A*C*b+(A*D+B*C)*a-B*D*g]}
+function mebtTrack(G,slices){let x=[0.12,1.3],y=[0.12,-1.3],z=0;const px=[[0,x[0]]],py=[[0,y[0]]];
+ for(const e of MEBT){const k=e[0]=='Q'?G[e[2]]/BRHO5:0,n=slices?Math.max(2,Math.round(e[1]/0.005)):1,l=e[1]/n;
+  for(let i=0;i<n;i++){x=twiss(x,qmat(k,l));y=twiss(y,qmat(-k,l));z+=l;if(slices){px.push([z,x[0]]);py.push([z,y[0]])}}}
+ return{x,y,px,py}}
+function mismatch(t1,t2){const g1=(1+t1[1]**2)/t1[0],g2=(1+t2[1]**2)/t2[0],R=t1[0]*g2+t2[0]*g1-2*t1[1]*t2[1];return Math.max(0,Math.sqrt((R+Math.sqrt(Math.max(R*R-4,0)))/2)-1)}
+const MREF=mebtTrack([-80,70,-50,50]);
+const mebtObj=G=>{const r=mebtTrack(G);return mismatch(r.x,MREF.x)+mismatch(r.y,MREF.y)};
+// ---------- DTL FODO (thin lens) ----------
+function fodo(n,G){const bl=0.063,L=(n+1)*bl,k=G/0.502,f=1/(k*0.02);const c=L/(2*f);
+ if(c>=1)return{L,stable:false};const mu=2*Math.asin(c);return{L,stable:true,mu,bmax:2*L*(1+c)/Math.sin(mu),bmin:2*L*(1-c)/Math.sin(mu),f}}
+//PHYS-END
+
+// ---------- Component data ----------
+const C=[
+{id:'source',x:[18,90],name:'Πηγή ιόντων',pos:'Αρχή γραμμής · ~0 → 35 keV',
+ role:'Παράγει τα πρωτόνια από πλάσμα υδρογόνου και τα εξάγει ως συνεχή δέσμη με μερικές δεκάδες kV.',
+ how:['Αέριο H₂ ιονίζεται μέσα σε θάλαμο με μικροκύματα (πηγή ECR, 2.45 GHz) ή με RF κεραία (πηγή πολλαπλών κορυφών, multicusp). Το πλάσμα περιέχει H⁺, H₂⁺, H₃⁺ και ηλεκτρόνια.','Ένα σύστημα ηλεκτροδίων εξαγωγής σε υψηλή τάση «τραβάει» τα ιόντα από μια μικρή οπή. Το μέγιστο ρεύμα περιορίζεται από τον φορτίο χώρου (νόμος Child–Langmuir, I ∝ V<sup>3/2</sup>).','Η πηγή δουλεύει συνήθως παλμικά: ο παλμός της ορίζει και τον παλμό της δέσμης σε όλη τη μηχανή.'],
+ spec:[['Σωματίδιο','H⁺ (πρωτόνια)· D⁺ για ¹⁷⁷Lu'],['Τάση εξαγωγής','20–45 kV'],['Ρεύμα δέσμης','1–10 mA (στον παλμό)'],['Ποσοστό πρωτονίων','> 80 %'],['Κανονικοποιημένη rms εκπομπή','0.1–0.25 π mm·mrad'],['Παλμός / επανάληψη','0.1–1 ms / 10–200 Hz'],['Duty cycle','1–5 %']],
+ match:'Η εκπομπή (emittance) της πηγής είναι το κάτω όριο για όλη τη μηχανή: στην καλύτερη περίπτωση διατηρείται, ποτέ δεν βελτιώνεται. Κάθε mismatch παρακάτω τη μεγαλώνει.'},
+{id:'lebt',x:[90,250],name:'LEBT: γραμμή μεταφοράς χαμηλής ενέργειας',pos:'35 keV · Low Energy Beam Transport',
+ role:'Μεταφέρει και εστιάζει τη συνεχή δέσμη από την πηγή ώστε να μπει σωστά στο RFQ.',
+ how:['Χρησιμοποιεί σωληνοειδή (solenoids): πηνία που δημιουργούν αξονικό μαγνητικό πεδίο και εστιάζουν και στα δύο επίπεδα ταυτόχρονα. Στις τόσο χαμηλές ενέργειες τα τετράπολα θα ήταν πολύ ευαίσθητα στον φορτίο χώρου.','Στο ίδιο κομμάτι υπάρχουν διορθωτές τροχιάς (steerers), Faraday cup για μέτρηση ρεύματος και συχνά emittance meter.','Το υπολειπόμενο αέριο ιονίζεται από τη δέσμη. Τα ηλεκτρόνια που μένουν «αντισταθμίζουν» μέρος του φορτίου χώρου (space‑charge compensation), γι’ αυτό η πίεση εδώ ρυθμίζεται σκόπιμα.'],
+ spec:[['Μήκος','0.5–1.5 m'],['Σωληνοειδή','2 × έως 0.5 T'],['Ενέργεια','20–45 keV'],['Αντιστάθμιση φορτίου χώρου','70–95 %'],['Πίεση','~10⁻⁵ mbar'],['Δέσμη στην είσοδο RFQ','ακτίνα ~1 mm, συγκλίνουσα']],
+ match:'Πρώτο matching της μηχανής: η δέσμη πρέπει να φτάσει στο RFQ με τη σωστή ακτίνα και γωνία σύγκλισης (Twiss α, β της αποδοχής του RFQ). Με δύο σωληνοειδή ελέγχεις ακριβώς αυτές τις δύο ποσότητες.'},
+{id:'rfq',x:[250,520],name:'RFQ: τετράπολο ραδιοσυχνοτήτων',pos:'35 keV → 2–5 MeV · Radio‑Frequency Quadrupole',
+ role:'Κάνει τρία πράγματα μαζί: εστιάζει, χωρίζει τη συνεχή δέσμη σε bunches και την επιταχύνει ως τα πρώτα MeV.',
+ how:['Τέσσερα ηλεκτρόδια (vanes) κατά μήκος του άξονα, με εναλλασσόμενη τάση RF, δημιουργούν τετραπολικό ηλεκτρικό πεδίο. Επειδή αλλάζει πρόσημο κάθε μισή περίοδο, η δέσμη εστιάζεται εναλλάξ στο x και στο y (εστίαση εναλλασσόμενης βαθμίδας).','Οι άκρες των vanes έχουν κυματοειδή διαμόρφωση (modulation). Αυτή δημιουργεί διαμήκη συνιστώσα πεδίου. Το μήκος κάθε κελιού είναι βλ/2, οπότε μεγαλώνει καθώς επιταχύνεται το σωματίδιο.','Τμήματα: radial matcher (δέχεται τη δέσμη) → shaper → gentle buncher (αργό, «αδιαβατικό» bunching με φάση −90°) → accelerator (φάση ~−30°, κυρίως επιτάχυνση). Τα σωματίδια εκτός του διαχωριστή (separatrix) χάνονται εδώ, σε χαμηλή ενέργεια, όπου δεν ενεργοποιούν υλικά.'],
+ spec:[['Συχνότητα','750 MHz (τύπου HF‑RFQ CERN)· αλλού 325–352 MHz'],['Ενέργεια εισόδου → εξόδου','20–40 keV → 2–5 MeV'],['Μήκος','1–2 m (2–4 modules)'],['Τάση vanes','50–70 kV'],['Μέγιστο επιφανειακό πεδίο','≤ 2 Kilpatrick'],['Μετάδοση','> 90 %'],['Ισχύς RF','0.1–0.5 MW (στον παλμό)'],['Αποδοχή φάσης στην έξοδο','±20–30° περίπου']],
+ match:'Η έξοδος του RFQ είναι ασύμμετρη: σε ένα επίπεδο η δέσμη συγκλίνει και στο άλλο αποκλίνει (α_x ≈ −α_y), και είναι ήδη σφιχτά bunched. Γι’ αυτό αμέσως μετά χρειάζεται MEBT: αυτά είναι τα «αρχικά Twiss» του matching.'},
+{id:'mebt',x:[520,650],name:'MEBT: γραμμή μεταφοράς μέσης ενέργειας',pos:'2–5 MeV · Medium Energy Beam Transport',
+ role:'Προσαρμόζει τη δέσμη του RFQ στην αποδοχή του DTL, εγκάρσια και διαμήκως. Εδώ γίνεται το matching RFQ → QA‑DTL.',
+ how:['Τετράπολα (ηλεκτρομαγνήτες ή μόνιμοι μαγνήτες, PMQ) εστιάζουν στο ένα επίπεδο και αποεστιάζουν στο άλλο. Με 4 τετράπολα ρυθμίζεις ανεξάρτητα α_x, β_x, α_y, β_y στην είσοδο του DTL.','Μια κοιλότητα buncher (RF στη φάση −90°) επιβραδύνει τα μπροστινά σωματίδια και επιταχύνει τα πίσω, ώστε το bunch να μη «φουσκώσει» διαμήκως πριν το DTL.','Είναι και η καλύτερη θέση για διαγνωστικά (BPM, ρεύμα, προφίλ) και, αν χρειάζεται, chopper που κόβει bunches.'],
+ spec:[['Μήκος','0.3–1 m'],['Τετράπολα','3–4, 20–100 T/m'],['Buncher','1–2 κοιλότητες, 30–100 kV, φάση −90°'],['Στόχος mismatch','M < 5 % ανά επίπεδο'],['Διαγνωστικά','BPM, ACCT, προφίλ, Faraday cup']],
+ match:'Έχεις 6 στόχους (α, β σε x, y, z). Το εγκάρσιο κομμάτι λύνεται με 4 τετράπολα, το διαμήκες με buncher(s). Ο στόχος είναι τα περιοδικά Twiss του πρώτου superperiod του DTL. Ο παράγοντας mismatch M μετρά την απόσταση των δύο ελλείψεων: μεγάλο M → ταλάντωση περιβάλλουσας, αύξηση εκπομπής, halo. Δοκίμασε την προσομοίωση.'},
+{id:'dtl',x:[650,1000],name:'Quasi‑Alvarez DTL',pos:'2–5 → 10–20 MeV · Drift Tube Linac',
+ role:'Ο κύριος επιταχυντής: μια κοιλότητα με σωλήνες ολίσθησης (drift tubes) όπου τα bunches κερδίζουν ενέργεια σε κάθε διάκενο.',
+ how:['Σε ένα Alvarez DTL η δεξαμενή ταλαντώνεται στον ρυθμό TM₀₁₀ (0‑mode): όλα τα διάκενα έχουν πεδίο με το ίδιο πρόσημο ταυτόχρονα. Όταν το πεδίο είναι επιβραδυντικό, τα σωματίδια είναι κρυμμένα μέσα στα drift tubes. Γι’ αυτό κάθε κελί έχει μήκος βλ και τα tubes μακραίνουν με την ενέργεια.','Στο κλασικό DTL υπάρχει τετράπολο σε κάθε drift tube. Στο quasi‑Alvarez μπαίνει τετράπολο μόνο σε κάθε n‑οστό tube, που γίνεται μακρύτερο (κελί 2βλ). Τα υπόλοιπα tubes είναι μικρά και χωρίς μαγνήτη.','Κέρδος: πιο συμπαγής δομή, μεγαλύτερη ενεργός shunt impedance και λιγότερα τετράπολα, με καλύτερο έλεγχο εστίασης από μια δομή IH. Τίμημα: μεγαλύτερη περίοδος εστίασης, άρα πιο προσεκτικό σχεδιασμό lattice. Το πεδίο σταθεροποιείται με post‑couplers.'],
+ spec:[['Ενέργεια','2–5 → 10–20 MeV'],['Συχνότητα','2× της RFQ ή ίδια (π.χ. 405 ή 750 MHz)'],['Μέσο αξονικό πεδίο E₀','3–6 MV/m'],['Σύγχρονη φάση','−20° έως −30°'],['Τετράπολα','PMQ σε κάθε 2ο–4ο tube, 100–250 T/m'],['Μήκος','2–4 m (1–3 δεξαμενές)'],['Ισχύς RF','0.5–2 MW (στον παλμό)'],['Shunt impedance','30–60 MΩ/m']],
+ match:'Το DTL είναι περιοδικό lattice (FODO με superperiods). Η δέσμη πρέπει να μπει με τα περιοδικά Twiss του: αν όχι, η περιβάλλουσα «ανασαίνει» με περίοδο ~2 superperiods και η εκπομπή μεγαλώνει. Στην προσομοίωση φαίνεται πώς η απόσταση των τετραπόλων (n) καθορίζει τη φάση προώθησης σ₀ και το β_max.'},
+{id:'hebt',x:[1000,1130],name:'HEBT: γραμμή μεταφοράς υψηλής ενέργειας',pos:'10–20 MeV · High Energy Beam Transport',
+ role:'Οδηγεί τη δέσμη στον στόχο (ή σε έναν από πολλούς), της δίνει το σωστό μέγεθος και προστατεύει τον στόχο.',
+ how:['Τετράπολα ρυθμίζουν το μέγεθος της κηλίδας. Ένα δίπολο εκτροπής (switching dipole) στέλνει τη δέσμη σε διαφορετικές γραμμές: στόχους ισοτόπων, πειραματικό σταθμό ή beam dump.','Ένα σύστημα σάρωσης (raster) ή μη γραμμικής διεύρυνσης απλώνει την ισχύ σε μεγαλύτερη επιφάνεια. Ένα λεπτό παράθυρο (π.χ. Havar ή Ti) χωρίζει το κενό από τον στόχο.','Collimators, μετρητές ρεύματος (ACCT/FCT) και ανιχνευτές απωλειών (BLM) δίνουν σήμα στο σύστημα προστασίας (machine protection).'],
+ spec:[['Μήκος','2–10 m (ανάλογα με τους σταθμούς)'],['Δίπολο','~0.5–1 T, 15–45°'],['Τετράπολα','2–4 ανά γραμμή'],['Μέγεθος κηλίδας','σ ≈ 2–8 mm ή σάρωση'],['Παράθυρο','Havar/Ti, 25–50 μm']],
+ match:'Δεν είναι πια θέμα αποδοχής. Ο στόχος εδώ είναι το προφίλ και η πυκνότητα ισχύος στον στόχο. Εδώ φαίνεται όμως αν το matching πιο πάνω ήταν κακό: halo → απώλειες στα collimators και ενεργοποίηση.'},
+{id:'target',x:[1130,1188],name:'Σταθμός στόχου',pos:'Τέλος γραμμής · παραγωγή ισοτόπων',
+ role:'Εδώ η δέσμη χτυπά εμπλουτισμένο υλικό και, μέσω πυρηνικών αντιδράσεων (p,n), (p,2n), (d,p), (d,n) κ.λπ., παράγονται τα ραδιοϊσότοπα.',
+ how:['Ο στόχος μπορεί να είναι στερεός (μεταλλικό φύλλο ή ηλεκτροαπόθεση σε υπόστρωμα), υγρός ή αέριος. Ψύχεται με νερό ή He, γιατί όλη η ισχύς της δέσμης γίνεται θερμότητα: P [W] = E [MeV] × I [μA].','Η ενεργότητα αυξάνει όπως A(t) = A_sat (1 − e<sup>−λt</sup>). Μετά από ~2–3 χρόνους ημιζωής η ακτινοβόληση κερδίζει ελάχιστα, οπότε ο χρόνος ακτινοβόλησης διαλέγεται ανά ισότοπο.','<b>Λουτέσιο‑177 και υττέρβιο:</b> το ¹⁷⁷Lu (T½ 6.65 d) είναι το βασικό θεραπευτικό ισότοπο (¹⁷⁷Lu‑PSMA, ¹⁷⁷Lu‑DOTATATE). Με πρωτόνια η ενεργός διατομή του είναι αμελητέα. Με επιταχυντή παράγεται με δευτέρια σε στόχο ¹⁷⁶Yb, κυρίως έμμεσα: ¹⁷⁶Yb(d,p)¹⁷⁷Yb (T½ 1.9 h) → β⁻ → ¹⁷⁷Lu. Η ενεργός διατομή κορυφώνεται γύρω στα 12–14 MeV και η βέλτιστη ενέργεια παραγωγής είναι ~20 MeV. Το Lu διαχωρίζεται χημικά από το Yb, οπότε το προϊόν είναι χωρίς φορέα.','Το ¹⁶⁹Yb (T½ 32 d, εκπέμπει Auger και ακτίνες X) για βραχυθεραπεία βγαίνει και με πρωτόνια, ¹⁶⁹Tm(p,n), σε στόχο θουλίου που είναι μονοϊσοτοπικό.','<b>Δέσμη δευτερίων:</b> το D⁺ έχει q/A = 1/2. Για την ίδια γεωμετρία RFQ/DTL χρειάζεται περίπου διπλάσια τάση και πεδίο (≈4× ισχύ RF) για το ίδιο προφίλ ταχύτητας. Άρα η επιλογή D⁺ είναι απόφαση σχεδιασμού όλης της μηχανής, όχι απλή ρύθμιση. Υπάρχουν μελέτες compact linac 18 MeV D⁺ ειδικά για ¹⁷⁷Lu.','Μετά το τέλος ακτινοβόλησης (EOB), ο στόχος μεταφέρεται σε θωρακισμένο θάλαμο (hot cell) για ραδιοχημικό διαχωρισμό.'],
+ spec:[['Ενέργεια δέσμης','10–20 MeV'],['Μέσο ρεύμα','10–200 μA'],['Ισχύς στον στόχο','0.1–4 kW'],['Ψύξη','νερό ή He, έως ~1 kW/cm² τοπικά'],['Ισότοπα με p','¹⁸F, ⁶⁸Ga, ⁶⁴Cu, ⁸⁹Zr, ⁹⁹ᵐTc, ⁴⁴Sc, ¹⁶⁹Yb'],['Ισότοπα με d','¹⁷⁷Lu (μέσω ¹⁷⁷Yb), ¹⁶⁹Yb'],['Στόχος για ¹⁷⁷Lu','εμπλουτισμένο ¹⁷⁶Yb (π.χ. ¹⁷⁶Yb₂O₃)']],
+ match:'Η ενέργεια στον στόχο καθορίζει ποιες αντιδράσεις «ανοίγουν» και πόσες ανεπιθύμητες προσμίξεις παράγονται. Γι’ αυτό η τελική ενέργεια και η διασπορά της μετράνε όσο και το ρεύμα.'},
+{id:'rf',x:null,name:'Σύστημα RF',pos:'Τροφοδοτεί RFQ, buncher, DTL',
+ role:'Παράγει και ελέγχει την ισχύ ραδιοσυχνοτήτων που γεμίζει τις κοιλότητες.',
+ how:['Ενισχυτής ισχύος (klystron, IOT ή στερεάς κατάστασης, SSA) δίνει τη μέγιστη ισχύ. Κυματοδηγοί ή ομοαξονικές γραμμές τη φέρνουν στην κοιλότητα μέσω couplers. Ένας circulator προστατεύει τον ενισχυτή από την ανακλώμενη ισχύ.','Το LLRF (low‑level RF) μετρά πλάτος και φάση του πεδίου στην κοιλότητα και διορθώνει την οδήγηση σε πραγματικό χρόνο (feedback + feedforward). Ελέγχει επίσης τη θερμοκρασία ή τους tuners ώστε η κοιλότητα να μένει στη συχνότητα.','Όταν περνά η δέσμη, παίρνει ενέργεια από το πεδίο (beam loading): χωρίς διόρθωση, το πλάτος πέφτει.'],
+ spec:[['Ισχύς ανά κοιλότητα','0.1–2 MW (στον παλμό)'],['Σταθερότητα πλάτους','±0.1–1 %'],['Σταθερότητα φάσης','±0.1–1°'],['Χρόνος πλήρωσης κοιλότητας','~10–50 μs'],['Duty cycle','1–5 %']],
+ match:'Λάθος πλάτος ή φάση στο RFQ ή στον buncher αλλάζουν τα διαμήκη Twiss στην είσοδο του DTL. Ένα «τέλειο» εγκάρσιο matching δεν σώζει μια λάθος φάση.'},
+{id:'diag',x:null,name:'Διαγνωστικά δέσμης',pos:'Σε όλη τη γραμμή',
+ role:'Τα «μάτια» της μηχανής: μετρούν θέση, ρεύμα, προφίλ, εκπομπή και ενέργεια της δέσμης.',
+ how:['BPM (beam position monitor): 4 ηλεκτρόδια γύρω από τον σωλήνα. Η διαφορά σημάτων δίνει τη θέση, και η φάση του σήματος δίνει τον χρόνο πτήσης, άρα την ενέργεια.','Faraday cup (καταστρεπτικό) και ACCT/FCT (μη καταστρεπτικό, μετασχηματιστής ρεύματος) για το ρεύμα. Wire scanner ή SEM grid για το προφίλ. Emittance meter (slit‑grid ή Allison) για τον φασικό χώρο.','Bunch shape monitor για το διαμήκες προφίλ, BLM για απώλειες.'],
+ spec:[['Ακρίβεια BPM','~10–50 μm'],['Ακρίβεια ρεύματος','~1 %'],['Προφίλ','wire scanner, ~0.1 mm'],['Εκπομπή','slit‑grid, Allison scanner'],['Χρόνος πτήσης','φάση BPM → ενέργεια ±0.1 %']],
+ match:'Το matching ελέγχεται με μετρήσεις: προφίλ σε 3+ θέσεις (ή σάρωση τετραπόλου) δίνει α, β, ε. Αυτό είναι ακριβώς το «αντίστροφο πρόβλημα» από μετρήσεις downstream.'},
+{id:'vac',x:null,name:'Σύστημα κενού',pos:'Σε όλη τη γραμμή',
+ role:'Κρατά τον σωλήνα δέσμης σε υψηλό κενό ώστε η δέσμη να μη σκεδάζεται στο αέριο.',
+ how:['Προαντλίες φέρνουν τη γραμμή στα ~10⁻³ mbar. Turbomolecular, ionic ή NEG αντλίες κατεβάζουν την πίεση στα 10⁻⁷–10⁻⁸ mbar.','Τα τοιχώματα απελευθερώνουν συνεχώς αέριο (outgassing), οπότε η τελική πίεση είναι ισορροπία ανάμεσα σε outgassing και ταχύτητα άντλησης.','Βαλβίδες χωρίζουν τη γραμμή σε τομείς, ώστε μια διαρροή ή ένα σέρβις να μην εκθέτει όλη τη μηχανή.'],
+ spec:[['LEBT','~10⁻⁵–10⁻⁶ mbar (ελεγχόμενα)'],['RFQ / DTL','~10⁻⁷ mbar'],['HEBT','~10⁻⁷–10⁻⁸ mbar'],['Αντλίες','TMP, ion pumps, NEG'],['Βαλβίδες','gate valves ανά τομέα']],
+ match:'Σε κακό κενό, η σκέδαση στο αέριο μεγαλώνει εκπομπή και απώλειες. Στο LEBT όμως λίγο αέριο βοηθά, γιατί αντισταθμίζει τον φορτίο χώρου.'}
+];
+
+// ---------- Draw beamline SVG ----------
+const ls=$('ls');
+const rect=(x,y,w,h,f,ex='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${ex}/>`;
+function drawLine(){
+ let g='';
+ g+=`<line x1="25" y1="${AX}" x2="1135" y2="${AX}" stroke="var(--pipe)" stroke-width="10" stroke-linecap="round" opacity=".35"/>`;
+ // energy plot
+ g+=`<g><line x1="20" y1="312" x2="1190" y2="312" stroke="var(--line)"/>`;
+ let p='';for(let s=25;s<=1185;s+=3)p+=(s==25?'M':'L')+s+','+(312-energy(s)/20*62).toFixed(1);
+ g+=`<path d="${p}" fill="none" stroke="var(--beam)" stroke-width="2.2"/>`;
+ g+=`<text x="22" y="244" class="sub" style="text-anchor:start">Κινητική ενέργεια</text>`;
+ [[170,'35 keV',.035,-8],[585,'5 MeV',5,-8],[1158,'20 MeV',20,16]].forEach(([x,t,e,o])=>g+=`<text x="${x}" y="${312-e/20*62+o}" class="sub">${t}</text>`);
+ g+='</g>';
+ // klystrons + waveguides (RF) and pumps (vac) and BPMs (diag)
+ const kl=[[385,'RF'],[587,'RF'],[825,'RF']];
+ let rf='';kl.forEach(([x,t])=>{rf+=`<path d="M${x} 196 V${x==587?142:x==385?156:160}" stroke="var(--cu)" stroke-width="3" fill="none"/>`+rect(x-22,196,44,22,'var(--cu)','rx="3"')+`<text x="${x}" y="211" style="font:600 11px Noto Sans;fill:#fff;text-anchor:middle">${t}</text>`});
+ rf+=rect(330,196,560,26,'transparent','class="hit"');
+ let vac='';[[150,AX+5],[470,AX+36],[700,AX+40],[960,AX+40],[1110,AX+5]].forEach(([x,y0])=>{vac+=`<path d="M${x} ${y0} V178" stroke="var(--pipe)" stroke-width="3"/><circle cx="${x}" cy="186" r="9" fill="none" stroke="var(--pipe)" stroke-width="3"/><circle cx="${x}" cy="186" r="3" fill="var(--pipe)"/>`});
+ vac+=rect(130,172,970,22,'transparent','class="hit"');
+ let dg='';[[238],[546],[606],[647],[1003],[1050],[1120]].forEach(([x])=>{dg+=rect(x-2,AX-13,4,26,'#e3b100','rx="1"')});
+ const comps={
+ source:`${rect(22,AX-34,66,68,'light-dark(#e6ecef,#232b30)','rx="10" stroke="var(--pipe)" stroke-width="2"')}<circle cx="48" cy="${AX}" r="16" fill="url(#plasma)"/>${rect(80,AX-20,6,40,'var(--pipe)')}`,
+ lebt:`${[118,193].map(x=>rect(x,AX-28,34,56,'light-dark(#ffd89a,#7a5a1e)','rx="4" stroke="#c18a1a" stroke-width="1.5"')+`<text x="${x+17}" y="${AX+44}" class="sub">sol</text>`).join('')}`,
+ rfq:`${rect(254,AX-36,262,72,'url(#cu)','rx="8"')}${[319,385,451].map(x=>`<line x1="${x}" y1="${AX-36}" x2="${x}" y2="${AX+36}" stroke="var(--cu2)" stroke-width="2"/>`).join('')}<path id="vanes" fill="none" stroke="light-dark(#5a2a10,#ffd2b4)" stroke-width="1.4" opacity=".8"/>`,
+ mebt:`${[[528,1],[552,0],[612,1],[632,0]].map(([x,f])=>rect(x,AX-24,13,48,f?'var(--qf)':'var(--qd)','rx="2"')).join('')}${rect(572,AX-22,30,44,'url(#cu)','rx="6"')}`,
+ dtl:`${rect(655,AX-40,340,80,'url(#cu)','rx="10"')}${tubes.map(t=>rect(t.s0+3,AX-11,t.L-6,22,'light-dark(#f1d2bf,#5c3422)','rx="4"')+(t.q?rect(t.s0+t.L/2-5,AX-11,10,22,t.f?'var(--qf)':'var(--qd)'):'')).join('')}`,
+ hebt:`${[[1010,1],[1032,0]].map(([x,f])=>rect(x,AX-24,13,48,f?'var(--qf)':'var(--qd)','rx="2"')).join('')}<path d="M1088 ${AX} Q1110 ${AX} 1128 ${AX-40}" stroke="var(--pipe)" stroke-width="7" fill="none" opacity=".35"/><text x="1124" y="72" class="sub" style="text-anchor:end">↗ 2ος σταθμός</text>${rect(1062,AX-26,28,52,'#2b4f8f','rx="3"')}<text x="1076" y="${AX+44}" class="sub">δίπολο</text>`,
+ target:`${rect(1136,AX-30,12,60,'var(--pipe)','rx="2"')}${rect(1148,AX-38,38,76,'light-dark(#dfe5e8,#2a3338)','rx="6" stroke="var(--pipe)" stroke-width="2"')}<circle cx="1167" cy="${AX}" r="13" fill="light-dark(#b9c3c8,#56636a)"/>`
+ };
+ const lab={source:['Πηγή','ιόντων'],lebt:['LEBT','σωληνοειδή'],rfq:['RFQ','bunching + επιτάχυνση'],mebt:['MEBT','matching'],dtl:['Quasi‑Alvarez DTL','κύρια επιτάχυνση'],hebt:['HEBT','μεταφορά'],target:['Στόχος','']};
+ let out=`<defs><linearGradient id="cu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e59a6c"/><stop offset=".45" stop-color="#c0622f"/><stop offset="1" stop-color="#7d3916"/></linearGradient>
+ <radialGradient id="plasma"><stop offset="0" stop-color="#ffc1e0"/><stop offset=".6" stop-color="#e8287a" stop-opacity=".7"/><stop offset="1" stop-color="#e8287a" stop-opacity="0"/></radialGradient></defs>`+g;
+ for(const c of C){if(!c.x)continue;const[a,b]=c.x,[l1,l2]=lab[c.id];
+  out+=`<g class="comp" data-id="${c.id}" tabindex="0" role="button" aria-label="${c.name}">${rect(a,14,b-a,AX+50-14,'transparent','class="hit" rx="6"')}${comps[c.id]}<text x="${(a+b)/2}" y="34" class="lbl">${l1}</text>${l2?`<text x="${(a+b)/2}" y="50" class="sub">${l2}</text>`:''}</g>`}
+ out+=`<g class="comp" data-id="rf" tabindex="0" role="button" aria-label="Σύστημα RF">${rf}</g>`;
+ out+=`<g class="comp" data-id="vac" tabindex="0" role="button" aria-label="Σύστημα κενού">${vac}</g>`;
+ out+=`<g class="comp" data-id="diag" tabindex="0" role="button" aria-label="Διαγνωστικά">${dg}</g>`;
+ out+=`<text x="1190" y="230" class="sub" style="text-anchor:end">κίτρινο: διαγνωστικά · κύκλοι: αντλίες κενού · χάλκινα κουτιά: RF</text>`;
+ ls.innerHTML=out;
+ // vanes modulation path inside RFQ
+ let v='',ph=0;for(let s=258;s<=512;s+=1){const m=smooth(260,330,s)*5;ph+=2*Math.PI/(vel(s)*T/2);v+=(s==258?'M':'L')+s+','+(AX-9-m*Math.sin(ph)).toFixed(1)}
+ ph=0;for(let s=258;s<=512;s+=1){const m=smooth(260,330,s)*5;ph+=2*Math.PI/(vel(s)*T/2);v+=(s==258?'M':'L')+s+','+(AX+9+m*Math.sin(ph)).toFixed(1)}
+ $('vanes').setAttribute('d',v);
+ ls.querySelectorAll('.comp').forEach(el=>{el.addEventListener('click',()=>pick(el.dataset.id));el.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(el.dataset.id)}})});
+}
+drawLine();
+
+// ---------- Beam animation on canvas ----------
+const lc=$('lc'),lx=lc.getContext('2d');let P=[],tNow=0,spawnAcc=0,running=!reduce,speed=1;
+function newP(t0){const k=Math.round(t0/T),d=(t0-k*T)/T,lost=Math.abs(d)>0.44?(300+Math.random()*160):(Math.random()<0.015?120+Math.random()*100:1e9);
+ return{t0,k,a:Math.sqrt(Math.random()),th:Math.random()*6.283,lost}}
+for(let t=-22;t<0;t+=1/32)P.push(newP(t+Math.random()/32));
+function posOf(p,t){let s=S(t-p.t0);const b=smooth(258,450,s)*0.9;const te=p.t0+(p.k*T-p.t0)*b;return S(t-te)}
+function sizeCanvas(cv){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);return[r.width,r.height,d]}
+let LW=0,LH=0;const roL=new ResizeObserver(()=>{[LW,LH]=sizeCanvas(lc)});roL.observe(lc);
+function drawBeam(){const d=devicePixelRatio||1,sx=LW/1200,sy=LH/330;lx.setTransform(d*sx,0,0,d*sy,0,0);lx.clearRect(0,0,1200,330);
+ // envelope
+ lx.beginPath();for(let s=25;s<=1180;s+=4)lx.lineTo(s,AX-env(s)-1);for(let s=1180;s>=25;s-=4)lx.lineTo(s,AX+env(s)+1);lx.closePath();lx.fillStyle='rgba(232,40,122,.10)';lx.fill();
+ // DTL gap fields (0-mode, synchronous with bunches)
+ for(const gp of gaps){const e=Math.cos(2*Math.PI*(tNow-gp.tau)/T);lx.fillStyle=e>0?`rgba(255,214,0,${0.15+0.55*e})`:`rgba(80,140,255,${-0.4*e})`;lx.fillRect(gp.s-3,AX-11,6,22)}
+ {const e=Math.cos(2*Math.PI*(tNow-tauOf(587))/T+Math.PI/2);lx.fillStyle=`rgba(255,214,0,${0.1+0.3*Math.abs(e)})`;lx.fillRect(585,AX-14,4,28)}
+ for(const p of P){const s=posOf(p,tNow);if(s<25)continue;let y=AX+env(s)*p.a*Math.cos(p.th+s*0.07),al=1;
+  if(s>p.lost){const u=(s-p.lost)/25;y=AX+(env(s)+u*22)*Math.sign(Math.cos(p.th+s*0.07)||1);al=1-u;if(al<=0)continue;lx.fillStyle=`rgba(140,140,140,${al})`}else lx.fillStyle='#e8287a';
+  lx.beginPath();lx.arc(s,y,1.7,0,6.283);lx.fill()}
+}
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
+ if(running){tNow+=dt*speed;spawnAcc+=dt*speed*32;while(spawnAcc>1){P.push(newP(tNow-Math.random()/32));spawnAcc--}P=P.filter(p=>{const s=posOf(p,tNow);return s<1176&&!(s>p.lost+26)})}
+ drawBeam();stepSim(dt);requestAnimationFrame(loop)}
+$('play').onclick=()=>{running=!running;$('play').textContent=running?'Παύση':'Εκκίνηση';$('play').classList.toggle('on',running);$('play').setAttribute('aria-pressed',running)};
+if(!running){$('play').textContent='Εκκίνηση';$('play').classList.remove('on')}
+$('spd').oninput=e=>speed=+e.target.value;
+
+// ---------- Mini simulations ----------
+const sc=$('sc'),sx=sc.getContext('2d');let SW=0,SH=0,cur=null,simT=0;
+const roS=new ResizeObserver(()=>{[SW,SH]=sizeCanvas(sc)});roS.observe(sc);
+function slider(lab,min,max,step,val,unit,fmt,cb){const L=document.createElement('label');const id='s'+Math.random().toString(36).slice(2,8);
+ L.innerHTML=`<span><b>${lab}</b><span class="v"></span></span><input id="${id}" type="range" min="${min}" max="${max}" step="${step}" value="${val}">`;
+ const inp=L.querySelector('input'),vs=L.querySelector('.v');const up=()=>{vs.textContent=(fmt?fmt(+inp.value):inp.value)+' '+unit;cb(+inp.value)};inp.oninput=up;$('sCtrl').append(L);up();return inp}
+function btn(lab,cb){const b=document.createElement('button');b.textContent=lab;b.onclick=()=>cb(b);const w=document.createElement('div');w.style.alignSelf='end';w.append(b);$('sCtrl').append(w);return b}
+const out=h=>$('sOut').innerHTML=h;
+const fh=v=>v<1?(v*60).toFixed(0)+' min':v<48?v.toFixed(1)+' h':(v/24).toFixed(1)+' d';
+const ink=()=>css('--ink'),mute=()=>css('--mute'),line=()=>css('--line');
+function axes(x0,y0,x1,y1){sx.strokeStyle=line();sx.lineWidth=1;sx.beginPath();sx.moveTo(x0,y0);sx.lineTo(x0,y1);sx.lineTo(x1,y1);sx.stroke()}
+function txt(t,x,y,al='left',c){sx.fillStyle=c||mute();sx.font='12px Noto Sans,sans-serif';sx.textAlign=al;sx.fillText(t,x,y)}
+
+const SIMS={
+source:{title:'Εξαγωγή από το πλάσμα',note:'',init(){this.V=35;this.p=[];for(let i=0;i<140;i++)this.p.push(this.np());this.ex=[];this.acc=0;
+  slider('Τάση εξαγωγής',10,50,1,35,'kV',null,v=>{this.V=v;const I=5*Math.pow(v/35,1.5);out(`<span>Ρεύμα (Child–Langmuir, ενδεικτικά) <b>${I.toFixed(1)} mA</b></span><span>Ενέργεια ιόντων <b>${v} keV</b></span>`)})},
+ np(){return{x:Math.random(),y:Math.random(),e:Math.random()<0.5}},
+ frame(dt){const W=SW,H=SH,cx=W*0.06,cw=W*0.42,cy=H*0.18,ch=H*0.64;
+  sx.fillStyle='rgba(232,40,122,.08)';sx.fillRect(cx,cy,cw,ch);sx.strokeStyle=mute();sx.lineWidth=2;sx.strokeRect(cx,cy,cw,ch);
+  txt('Θάλαμος πλάσματος (H₂ + μικροκύματα)',cx,cy-8);
+  const ex=cx+cw+16;sx.fillStyle=mute();sx.fillRect(cx+cw-3,cy,6,ch/2-10);sx.fillRect(cx+cw-3,cy+ch/2+10,6,ch/2-10);
+  sx.fillRect(ex,cy+20,6,ch/2-30);sx.fillRect(ex,cy+ch/2+10,6,ch/2-30);txt(`−${this.V} kV`,ex+3,cy+12,'center');txt('οπή εξαγωγής',cx+cw,cy+ch+16,'center');
+  for(const p of this.p){p.x+=(Math.random()-.5)*0.02*(p.e?3:1);p.y+=(Math.random()-.5)*0.02*(p.e?3:1);p.x=Math.min(.99,Math.max(.01,p.x));p.y=Math.min(.99,Math.max(.01,p.y));
+   sx.fillStyle=p.e?'#2a62c9':'#e8287a';sx.beginPath();sx.arc(cx+p.x*cw,cy+p.y*ch,p.e?1.3:2.4,0,6.283);sx.fill()}
+  this.acc+=dt*12*Math.pow(this.V/35,1.5);while(this.acc>1){this.acc--;this.ex.push({x:cx+cw-6,y:cy+ch/2+(Math.random()-.5)*14,v:0})}
+  const a=60*this.V;sx.fillStyle='#e8287a';this.ex=this.ex.filter(q=>{q.v+=a*dt*(q.x<ex+20?1:0.1);q.x+=q.v*dt;q.y+=(q.y-(cy+ch/2))*dt*0.4;sx.beginPath();sx.arc(q.x,q.y,2.4,0,6.283);sx.fill();return q.x<W});
+  txt('ιόντα H⁺ (ματζέντα) · ηλεκτρόνια (μπλε)',W-8,H-10,'right')}},
+lebt:{title:'Περιβάλλουσα δέσμης στο LEBT',note:'εξίσωση περιβάλλουσας με φορτίο χώρου',init(){this.B1=.22;this.B2=.35;this.f=.9;const up=()=>this.calc();
+  slider('Σωληνοειδές 1',0,0.5,0.005,.22,'T',null,v=>{this.B1=v;up()});slider('Σωληνοειδές 2',0,0.5,0.005,.35,'T',null,v=>{this.B2=v;up()});
+  slider('Αντιστάθμιση φορτίου χώρου',0,100,1,90,'%',null,v=>{this.f=v/100;up()})},
+ calc(){this.r=lebtEnv(this.B1,this.B2,this.f);const okR=Math.abs(this.r.R-0.9)<0.25,okP=Math.abs(this.r.Rp+37)<10;this.ok=okR&&okP;
+  out(`<span>Ακτίνα στην είσοδο RFQ <b class="${okR?'good':'badc'}">${this.r.R.toFixed(2)} mm</b></span><span>Γωνία <b class="${okP?'good':'badc'}">${this.r.Rp.toFixed(0)} mrad</b></span><span>Στόχος: 0.9 mm, −37 mrad ${this.ok?'<b class="good">· matched</b>':''}</span>`)},
+ frame(){const W=SW,H=SH,x0=40,x1=W-16,yc=H*0.5,sc=(H*0.4)/9;const X=z=>x0+(x1-x0)*z/0.8;
+  [[.15,.25,this.B1],[.5,.6,this.B2]].forEach(([a,b,B])=>{sx.fillStyle=`rgba(255,190,60,${0.2+B})`;sx.fillRect(X(a),yc-H*0.42,X(b)-X(a),H*0.84);txt(B.toFixed(2)+' T',(X(a)+X(b))/2,yc-H*0.42-6,'center')});
+  sx.strokeStyle=line();sx.beginPath();sx.moveTo(x0,yc);sx.lineTo(x1,yc);sx.stroke();
+  sx.fillStyle='rgba(232,40,122,.25)';sx.strokeStyle='#e8287a';sx.lineWidth=2;sx.beginPath();this.r.pts.forEach(([z,R],i)=>sx.lineTo(X(z),yc-Math.min(R,9)*sc));
+  for(let i=this.r.pts.length-1;i>=0;i--){const[z,R]=this.r.pts[i];sx.lineTo(X(z),yc+Math.min(R,9)*sc)}sx.closePath();sx.fill();
+  sx.strokeStyle=this.ok?css('--ok'):css('--bad');sx.lineWidth=3;sx.beginPath();sx.moveTo(x1-2,yc-1.15*sc);sx.lineTo(x1-2,yc+1.15*sc);sx.stroke();
+  txt('πηγή',x0,H-8);txt('είσοδος RFQ',x1,H-8,'right');txt('0',x0-6,yc+4,'right');txt('9 mm',x0-6,yc-9*sc+4,'right')}},
+rfq:{title:'Bunching στο RFQ',note:'διαμήκης φασικός χώρος',init(){this.p=[];for(let i=0;i<380;i++){const f=(Math.random()*2-1)*Math.PI;this.p.push({f,cap:Math.abs(f)<0.9*Math.PI,d:(Math.random()-.5)*0.05,th:Math.random()*0.6})}this.pr=0;this.auto=true;
+  const b=btn('Παύση κύκλου',b=>{this.auto=!this.auto;b.textContent=this.auto?'Παύση κύκλου':'Συνέχεια'});
+  this.sl=slider('Θέση κατά μήκος του RFQ',0,100,1,0,'%',null,v=>{if(!this.auto)this.pr=v/100})},
+ frame(dt){if(this.auto){this.pr+=dt/9;if(this.pr>1.08)this.pr=0;this.sl.value=Math.min(100,this.pr*100);this.sl.previousElementSibling.querySelector('.v').textContent=Math.round(Math.min(1,this.pr)*100)+' %'}
+  const p=Math.min(1,this.pr),W=SW,H=SH,top=H*0.32;
+  // vane profile
+  const x0=30,x1=W-14,yc=top*0.55;sx.lineWidth=2;
+  for(const sgn of[1,-1]){sx.strokeStyle='#c0622f';sx.beginPath();let ph=0;for(let i=0;i<=300;i++){const z=i/300,m=smooth(0.04,0.3,z),cells=8+40*z;ph+=2*Math.PI*cells/300/2;sx.lineTo(x0+(x1-x0)*z,yc-sgn*(14-8*m*Math.sin(ph)*0.5-4*m))}sx.stroke()}
+  sx.strokeStyle='#e8287a';sx.beginPath();sx.moveTo(x0+(x1-x0)*p,yc-26);sx.lineTo(x0+(x1-x0)*p,yc+26);sx.stroke();
+  [['radial matcher',0.02],['shaper',0.15],['gentle buncher',0.43],['accelerator',0.8]].forEach(([t,z])=>txt(t,x0+(x1-x0)*z,12,'center'));
+  // phase space
+  const px0=46,px1=W-14,py0=top+14,py1=H-28,pc=(py0+py1)/2;axes(px0,py0,px1,py1);
+  const b=smooth(0,0.7,p),phs=-Math.PI/2*(1-p)+(-Math.PI/6)*p,rot=b*p*16;
+  const X=f=>px0+(px1-px0)*(f+Math.PI)/(2*Math.PI),Y=d=>pc-d*(py1-py0)/2;
+  sx.strokeStyle=line();sx.setLineDash([3,3]);sx.beginPath();sx.moveTo(X(phs),py0);sx.lineTo(X(phs),py1);sx.stroke();sx.setLineDash([]);
+  let cap=0;for(const q of this.p){let f,d;if(q.cap){const A=q.f*(1-0.82*b);f=phs*b+A*Math.cos(rot+q.th*b);d=q.d+A*Math.sin(rot+q.th*b)*0.25*b;cap++;sx.fillStyle='#e8287a'}
+   else{f=q.f+(q.f>0?1:-1)*0.6*b;d=q.d-1.1*b;sx.fillStyle='rgba(140,140,140,.7)';if(d<-1)continue}
+   f=((f+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;sx.beginPath();sx.arc(X(f),Y(d),1.8,0,6.283);sx.fill()}
+  txt('φάση −180°',px0,H-10);txt('+180°',px1,H-10,'right');txt('φ_s',X(phs),py0-3,'center',ink());sx.save();sx.translate(14,pc);sx.rotate(-Math.PI/2);txt('ΔW',0,0,'center');sx.restore();
+  out(`<span>Μέση ενέργεια <b>${(0.035+4.965*Math.pow(p,2.2)).toFixed(2)} MeV</b></span><span>Σύγχρονη φάση <b>${(phs*180/Math.PI).toFixed(0)}°</b></span><span>Μετάδοση <b>${Math.round(100*(cap+(this.p.length-cap)*(1-b))/this.p.length)} %</b></span>`)}},
+mebt:{title:'Matching RFQ → QA‑DTL',note:'Twiss με γραμμικούς πίνακες, χωρίς φορτίο χώρου',init(){this.G=[-60,50,-40,40];this.sl=[];this.calc();
+  ['Q1','Q2','Q3','Q4'].forEach((n,i)=>this.sl.push(slider(n,-100,100,0.5,this.G[i],'T/m',v=>v.toFixed(1),v=>{this.G[i]=v;this.calc()})));
+  btn('Αυτόματο matching',()=>{this.st=10;this.opt=true});btn('Επαναφορά',()=>{this.opt=false;this.set([-60,50,-40,40])})},
+ set(G){this.G=G.slice();this.sl.forEach((s,i)=>{s.value=G[i];s.previousElementSibling.querySelector('.v').textContent=G[i].toFixed(1)+' T/m'});this.calc()},
+ calc(){this.r=mebtTrack(this.G,true);const mx=mismatch(this.r.x,MREF.x),my=mismatch(this.r.y,MREF.y);const c=m=>m<0.05?'good':m<0.2?'warnc':'badc';
+  out(`<span>Mismatch x <b class="${c(mx)}">${(mx*100).toFixed(1)} %</b></span><span>Mismatch y <b class="${c(my)}">${(my*100).toFixed(1)} %</b></span><span>Έξοδος α_x, β_x <b>${this.r.x[1].toFixed(2)}, ${this.r.x[0].toFixed(2)} m</b></span><span>στόχος <b>${MREF.x[1].toFixed(2)}, ${MREF.x[0].toFixed(2)} m</b></span><span>α_y, β_y <b>${this.r.y[1].toFixed(2)}, ${this.r.y[0].toFixed(2)} m</b></span><span>στόχος <b>${MREF.y[1].toFixed(2)}, ${MREF.y[0].toFixed(2)} m</b></span>`)},
+ optStep(){let G=this.G,imp=false;const cl=v=>Math.max(-100,Math.min(100,v));const tryH=H=>{if(mebtObj(H)<mebtObj(G)){G=H;imp=true}};
+  for(let i=0;i<4;i++)for(const d of[this.st,-this.st]){const H=G.slice();H[i]=cl(H[i]+d);tryH(H)}
+  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)for(const d of[[1,1],[1,-1],[-1,1],[-1,-1]]){const H=G.slice();H[i]=cl(H[i]+d[0]*this.st);H[j]=cl(H[j]+d[1]*this.st);tryH(H)}
+  if(!imp)this.st/=2;if(this.st<0.05)this.opt=false;this.set(G.map(v=>Math.round(v*2)/2))},
+ frame(){if(this.opt)this.optStep();const W=SW,H=SH,x0=46,x1=W-14,yc=H*0.5,ht=H*0.4,L=0.72,eps=2e-6;const X=z=>x0+(x1-x0)*z/L;
+  let z=0;for(const e of MEBT){if(e[0]=='Q'){const g=this.G[e[2]];sx.fillStyle=g<0?'rgba(214,51,43,.85)':'rgba(42,98,201,.85)';const h=8+Math.abs(g)/100*22;sx.fillRect(X(z),g<0?yc-h:yc,X(z+e[1])-X(z),h)}
+   if(e[0]=='B'){sx.fillStyle='rgba(192,98,47,.35)';sx.fillRect(X(z),yc-ht,X(z+e[1])-X(z),2*ht);txt('buncher',(X(z)+X(z+e[1]))/2,yc-ht-6,'center')}z+=e[1]}
+  const emax=Math.sqrt(2*eps)*1e3,s=ht/ (Math.max(emax,1.6));
+  const plot=(pts,sg,col,ref)=>{sx.strokeStyle=col;sx.lineWidth=2.2;sx.beginPath();pts.forEach(([z,b])=>sx.lineTo(X(z),yc-sg*Math.min(Math.sqrt(b*eps)*1e3*s,ht)));sx.stroke();
+   const yr=yc-sg*Math.sqrt(ref*eps)*1e3*s;sx.fillStyle=col;sx.beginPath();sx.arc(x1-2,yr,4,0,6.283);sx.fill()};
+  sx.strokeStyle=line();sx.lineWidth=1;sx.beginPath();sx.moveTo(x0,yc);sx.lineTo(x1,yc);sx.stroke();
+  plot(this.r.px,1,'#d6332b',MREF.x[0]);plot(this.r.py,-1,'#2a62c9',MREF.y[0]);
+  txt('x',x0-8,yc-ht/2,'right','#d6332b');txt('y',x0-8,yc+ht/2,'right','#2a62c9');txt('έξοδος RFQ',x0,H-8);txt('είσοδος DTL ● στόχος',x1,H-8,'right');
+  txt('κόκκινο τετράπολο: εστιάζει στο y · μπλε: εστιάζει στο x',x0,14)}},
+dtl:{title:'Quasi‑Alvarez: τετράπολο σε κάθε n‑οστό tube',note:'λεπτοί φακοί, ~12 MeV',init(){this.n=3;this.G=80;this.calc();
+  slider('Τετράπολο κάθε',2,6,1,3,'tubes',null,v=>{this.n=v;this.calc()});slider('Βαθμίδα PMQ',20,160,1,80,'T/m',null,v=>{this.G=v;this.calc()})},
+ calc(){this.f=fodo(this.n,this.G);const f=this.f;if(!f.stable){out(`<span>Φάση προώθησης σ₀ <b class="badc">ασταθές</b></span><span>Μείωσε τη βαθμίδα ή το n</span>`);return}
+  const mu=f.mu*180/Math.PI;out(`<span>Φάση προώθησης σ₀ <b class="${mu<90?'good':'warnc'}">${mu.toFixed(0)}° / περίοδο</b></span><span>β_max <b>${f.bmax.toFixed(2)} m</b></span><span>β_min <b>${f.bmin.toFixed(2)} m</b></span><span>Τετράπολα ανά m <b>${(1/f.L).toFixed(1)}</b></span>`)},
+ frame(){const W=SW,H=SH,n=this.n,cells=[];for(let i=0;i<2*n+1;i++)cells.push(i%n==0?2:1);const tot=cells.reduce((a,b)=>a+b,0);
+  const x0=14,x1=W-14,yc=H*0.3,u=(x1-x0)/tot;let x=x0;sx.fillStyle='rgba(192,98,47,.14)';sx.fillRect(x0,yc-40,x1-x0,80);
+  const E=Math.cos(2*Math.PI*simT/0.9);
+  cells.forEach((c,i)=>{const w=c*u;sx.fillStyle='rgba(192,98,47,.75)';sx.fillRect(x+4,yc-14,w-8,28);
+   if(c==2){const fq=(i/n)%2==0;sx.fillStyle=fq?'#d6332b':'#2a62c9';sx.fillRect(x+w/2-7,yc-14,14,28)}
+   sx.fillStyle=E>0?`rgba(255,200,0,${0.2+0.7*E})`:`rgba(80,140,255,${-0.6*E})`;sx.fillRect(x-3,yc-14,6,28);x+=w});
+  // bunch: crosses one βλ per period
+  const tp=(simT/0.9)%tot,bx=x0+tp*u;sx.fillStyle='#e8287a';for(let k=0;k<12;k++){sx.beginPath();sx.arc(bx+(Math.sin(k*7.1)*4),yc+Math.cos(k*3.3)*5,2,0,6.283);sx.fill()}
+  txt('κόκκινο/μπλε: τετράπολα F/D μέσα στα μακριά tubes (2βλ) · κίτρινο: επιταχυντικό πεδίο στα διάκενα',x0,yc-48);
+  // envelope from periodic Twiss over 1 FODO period
+  const f=this.f,py0=H*0.52,py1=H-24;axes(x0,py0,x1,py1);if(!f.stable){txt('ασταθές lattice: η δέσμη δεν περιορίζεται',W/2,(py0+py1)/2,'center','#d6332b');return}
+  const L=f.L,ft=f.f,X=s=>x0+u+s/L*(n+1)*u;
+  const tr=(sg)=>{const d=l=>[1,l,0,1],q=fi=>[1,0,-1/fi,1],mm=(a,b)=>[a[0]*b[0]+a[1]*b[2],a[0]*b[1]+a[1]*b[3],a[2]*b[0]+a[3]*b[2],a[2]*b[1]+a[3]*b[3]];
+   const Mt=mm(q(2*sg*ft),mm(d(L),mm(q(-sg*ft),mm(d(L),q(2*sg*ft)))));const cm=(Mt[0]+Mt[3])/2,sm=Math.sqrt(1-cm*cm);let t=[Mt[1]/sm,(Mt[0]-Mt[3])/(2*sm)];
+   const pts=[];let s=0;t=twiss(t,q(2*sg*ft));for(let half=0;half<2;half++){for(let i=0;i<40;i++){t=twiss(t,d(L/40));s+=L/40;pts.push([s,t[0]])}t=twiss(t,q((half==0?-1:1)*sg*ft*(half==0?1:2)))}return pts};
+  const bm=f.bmax*1.1;[[1,'#d6332b'],[-1,'#2a62c9']].forEach(([sg,col])=>{sx.strokeStyle=col;sx.lineWidth=2.2;sx.beginPath();sx.lineTo(X(0),py1-(sg>0?f.bmax:f.bmin)/bm*(py1-py0));tr(sg).forEach(([s,b])=>sx.lineTo(X(s),py1-b/bm*(py1-py0)));sx.stroke()});
+  txt('β_x (κόκκινο), β_y (μπλε) σε μία περίοδο FODO · κλίμακα έως '+bm.toFixed(2)+' m',x0,H-6)}},
+hebt:{title:'Κηλίδα στον στόχο',note:'P = E·I, Gauss',init(){this.s=4;this.I=100;this.r=false;this.ph=0;
+  slider('Μέγεθος κηλίδας σ',1,10,0.5,4,'mm',null,v=>{this.s=v;this.calc()});slider('Μέσο ρεύμα',10,200,5,100,'μA',null,v=>{this.I=v;this.calc()});
+  btn('Σάρωση (raster): όχι',b=>{this.r=!this.r;b.textContent='Σάρωση (raster): '+(this.r?'ναι':'όχι');b.classList.toggle('on',this.r);this.calc()});this.calc()},
+ calc(){const P=20*this.I,s=this.s/10;let pd=P/(2*Math.PI*s*s);if(this.r){const R=0.8;pd=P/(Math.PI*(R*R+2*s*s))}const c=pd<1000?'good':pd<2000?'warnc':'badc';
+  out(`<span>Ισχύς δέσμης <b>${(P/1000).toFixed(2)} kW</b></span><span>Μέγιστη πυκνότητα ισχύος <b class="${c}">${pd.toFixed(0)} W/cm²</b></span><span>όριο ψύξης ~1 kW/cm² (ενδεικτικά)</span>`)},
+ frame(dt){const W=SW,H=SH,cx=W/2,cy=H/2,R=Math.min(W,H)*0.42,mm=R/15;this.ph+=dt;
+  sx.fillStyle=css('--panel');sx.beginPath();sx.arc(cx,cy,R,0,6.283);sx.fill();sx.strokeStyle=mute();sx.lineWidth=2;sx.stroke();
+  const ox=this.r?8*mm*Math.sin(this.ph*5.3):0,oy=this.r?8*mm*Math.sin(this.ph*3.7+1):0;
+  if(this.r){sx.strokeStyle='rgba(232,40,122,.3)';sx.setLineDash([4,4]);sx.beginPath();sx.arc(cx,cy,8*mm,0,6.283);sx.stroke();sx.setLineDash([])}
+  const g=sx.createRadialGradient(cx+ox,cy+oy,0,cx+ox,cy+oy,this.s*mm*2.5),k=Math.min(1,this.I/120);
+  g.addColorStop(0,`rgba(255,240,120,${0.4+0.6*k})`);g.addColorStop(0.35,`rgba(232,40,122,${0.6*k+0.2})`);g.addColorStop(1,'rgba(232,40,122,0)');sx.fillStyle=g;sx.beginPath();sx.arc(cx+ox,cy+oy,this.s*mm*2.5,0,6.283);sx.fill();
+  txt('στόχος Ø 30 mm',cx,cy+R+16,'center')}},
+target:{title:'Ενεργότητα κατά την ακτινοβόληση',note:'A/A_sat, εξισώσεις Bateman',init(){
+  // [σύμβολο, αντίδραση, T½ (h), χρήση, δέσμη, T½ μητρικού (h) ή 0, όνομα μητρικού, σημείωση]
+  this.I=[['¹⁸F','¹⁸O(p,n)',109.77/60,'PET','p'],['⁶⁸Ga','⁶⁸Zn(p,n)',67.71/60,'PET','p'],['⁴⁴Sc','⁴⁴Ca(p,n)',4.04,'PET','p'],['⁹⁹ᵐTc','¹⁰⁰Mo(p,2n)',6.01,'SPECT','p'],['⁶⁴Cu','⁶⁴Ni(p,n)',12.70,'PET / θεραπεία','p'],['⁸⁹Zr','⁸⁹Y(p,n)',78.41,'immuno‑PET','p'],
+   ['¹⁶⁹Yb','¹⁶⁹Tm(p,n)',32.02*24,'βραχυθεραπεία, Auger','p',0,'','Ο ¹⁶⁹Tm είναι μονοϊσοτοπικός: δεν χρειάζεται εμπλουτισμός.'],
+   ['¹⁶⁹Yb','¹⁶⁹Tm(d,2n)',32.02*24,'βραχυθεραπεία, Auger','d',0,'','Μεγαλύτερη ενεργός διατομή από την (p,n), αλλά θέλει δέσμη δευτερίων.'],
+   ['¹⁷⁷Lu','¹⁷⁶Yb(d,p)¹⁷⁷Yb → ¹⁷⁷Lu',6.647*24,'θεραπεία (PSMA, DOTATATE)','d',1.911,'¹⁷⁷Yb','Έμμεση οδός: χωρίς φορέα (carrier‑free) και χωρίς ¹⁷⁷ᵐLu. Το ¹⁷⁷Lu συνεχίζει να αυξάνεται και μετά το EOB.'],
+   ['¹⁷⁷Lu','¹⁷⁶Yb(d,n)',6.647*24,'θεραπεία (PSMA, DOTATATE)','d',0,'','Άμεση οδός: πολύ μικρότερη απόδοση και παράγει και ¹⁷⁷ᵐLu (T½ 160 d) ως πρόσμιξη.']];
+  this.k=0;this.t=2;const w=document.createElement('label');w.innerHTML='<b>Ισότοπο</b>';const s=document.createElement('select');
+  s.innerHTML=this.I.map((x,i)=>`<option value="${i}">${x[0]} · ${x[1]}${x[4]=='d'?' · D⁺':''}</option>`).join('');
+  s.onchange=()=>{this.k=+s.value;const h=this.I[this.k][2],mx=Math.max(4*h,2);this.sl.max=mx;this.sl.step=mx/400;this.sl.value=Math.min(mx,Math.max(h,this.I[this.k][5]*3));this.sl.dispatchEvent(new Event('input'))};w.append(s);$('sCtrl').append(w);
+  this.sl=slider('Χρόνος ακτινοβόλησης',0.25,8,0.02,2,'',fh,v=>{this.t=v;this.calc()})},
+ // ενεργότητες ανά μονάδα ρυθμού παραγωγής R: μητρικό (αν υπάρχει) και θυγατρικό
+ act(t){const[,,h,,,hp]=this.I[this.k],ld=Math.LN2/h,te=this.t;
+  if(!hp){return{d:t<=te?1-Math.exp(-ld*t):(1-Math.exp(-ld*te))*Math.exp(-ld*(t-te))}}
+  const lp=Math.LN2/hp,Ap=x=>1-Math.exp(-lp*x),Ad=x=>1-(lp*Math.exp(-ld*x)-ld*Math.exp(-lp*x))/(lp-ld);
+  if(t<=te)return{p:Ap(t),d:Ad(t)};const u=t-te,ap=Ap(te),ad=Ad(te);
+  return{p:ap*Math.exp(-lp*u),d:ad*Math.exp(-ld*u)+ap*ld/(ld-lp)*(Math.exp(-lp*u)-Math.exp(-ld*u))}},
+ calc(){const[n,r,h,u,b,hp,pn,note]=this.I[this.k],f=this.act(this.t).d;
+  let peak=f,tp=this.t;if(hp){for(let i=1;i<=400;i++){const t=this.t+i*hp*10/400,a=this.act(t).d;if(a>peak){peak=a;tp=t}}}
+  out(`<span>T½ <b>${fh(h)}</b></span><span>Στο EOB <b>${(f*100).toFixed(0)} % του κορεσμού</b></span>${hp?`<span>Μέγιστο ¹⁷⁷Lu <b>${(peak*100).toFixed(0)} %</b>, ${fh(tp-this.t)} μετά το EOB</span>`:''}<span>Χρήση <b>${u}</b></span>`+
+   `<span>Δέσμη <b class="${b=='d'?'warnc':''}">${b=='d'?'D⁺ (δευτέρια)':'H⁺ (πρωτόνια)'}</b></span>${note?`<span style="flex-basis:100%">${note}</span>`:''}`)},
+ frame(){const W=SW,H=SH,x0=46,x1=W-14,y0=24,y1=H-30,[n,r,h,,,hp,pn]=this.I[this.k],tm=this.t*2,X=t=>x0+(x1-x0)*t/tm,Y=a=>y1-(y1-y0)*a/1.08;axes(x0,y0,x1,y1);
+  sx.fillStyle='rgba(232,40,122,.08)';sx.fillRect(x0,y0,X(this.t)-x0,y1-y0);
+  sx.strokeStyle=line();sx.setLineDash([3,3]);sx.beginPath();sx.moveTo(x0,Y(1));sx.lineTo(x1,Y(1));sx.stroke();sx.setLineDash([]);
+  const curve=(key,col,w)=>{sx.strokeStyle=col;sx.lineWidth=w;sx.beginPath();for(let i=0;i<=300;i++){const t=tm*i/300;sx.lineTo(X(t),Y(this.act(t)[key]))}sx.stroke()};
+  if(hp){curve('p','#2a62c9',1.6);txt(pn+' (μητρικό)',x0+8,Y(1)+16,'left','#2a62c9')}curve('d','#e8287a',2.4);
+  txt('A_sat',x0+4,Y(1)-5);txt('ακτινοβόληση',(x0+X(this.t))/2,y0+14,'center');txt('μετά το EOB',(X(this.t)+x1)/2,y0+14,'center');txt('0',x0,H-12);txt(fh(tm),x1,H-12,'right');txt(n+' · '+r,x1,y1-24,'right',ink())}},
+rf:{title:'LLRF: πλάτος πεδίου στον παλμό',note:'κοιλότητα 1ης τάξης, τ = 20 μs',init(){this.Ib=0.3;this.K=10;this.fb=true;this.calc();
+  slider('Φόρτιση από τη δέσμη',0,0.6,0.01,0.3,'',v=>Math.round(v*100)+' %',v=>{this.Ib=v;this.calc()});slider('Κέρδος feedback',0,50,1,10,'',null,v=>{this.K=v;this.calc()});
+  btn('Feedback: ναι',b=>{this.fb=!this.fb;b.textContent='Feedback: '+(this.fb?'ναι':'όχι');b.classList.toggle('on',this.fb);this.calc()}).classList.add('on')},
+ calc(){const tau=20,dt=0.25,tr=[];let V=0,err=0;for(let t=0;t<400;t+=dt){const rfOn=t<320,beam=t>=120&&t<300;let u=0;if(rfOn){u=1+(this.fb?this.K*(1-V):0);u=Math.min(u,3)}V+=((u-V)/tau-(beam?this.Ib/tau:0))*dt;if(V<0)V=0;tr.push([t,V]);if(beam&&t>140)err=Math.max(err,Math.abs(1-V))}
+  this.tr=tr;const c=err<0.01?'good':err<0.05?'warnc':'badc';out(`<span>Μέγιστο σφάλμα πλάτους στη δέσμη <b class="${c}">${(err*100).toFixed(1)} %</b></span><span>Στόχος <b>< 1 %</b></span>`)},
+ frame(){const W=SW,H=SH,x0=46,x1=W-14,y0=24,y1=H-30,X=t=>x0+(x1-x0)*t/400,Y=v=>y1-(y1-y0)*v/1.4;axes(x0,y0,x1,y1);
+  sx.fillStyle='rgba(232,40,122,.10)';sx.fillRect(X(120),y0,X(300)-X(120),y1-y0);txt('παλμός δέσμης',X(210),y0+14,'center','#e8287a');
+  sx.strokeStyle=line();sx.setLineDash([3,3]);sx.beginPath();sx.moveTo(x0,Y(1));sx.lineTo(x1,Y(1));sx.stroke();sx.setLineDash([]);txt('setpoint',x1,Y(1)-5,'right');
+  const k=Math.floor((simT*120)%400/0.25);sx.strokeStyle='#c0622f';sx.lineWidth=2.4;sx.beginPath();this.tr.slice(0,k+1).forEach(([t,v])=>sx.lineTo(X(t),Y(v)));sx.stroke();
+  txt('0',x0,H-12);txt('400 μs',x1,H-12,'right');txt('πλάτος',x0-6,y0+10,'right')}},
+diag:{title:'BPM: θέση από 4 ηλεκτρόδια',note:'σωλήνας r = 20 mm',init(){this.x=3;this.y=-2;slider('Θέση δέσμης x',-15,15,0.5,3,'mm',null,v=>this.x=v);slider('Θέση δέσμης y',-15,15,0.5,-2,'mm',null,v=>this.y=v)},
+ frame(){const W=SW,H=SH,cx=W*0.33,cy=H*0.5,R=Math.min(W*0.3,H*0.42),a=20,mm=R/a;sx.strokeStyle=mute();sx.lineWidth=3;sx.beginPath();sx.arc(cx,cy,R,0,6.283);sx.stroke();
+  const rho=Math.hypot(this.x,this.y),phi=Math.atan2(this.y,this.x);const sig=th=>(a*a-rho*rho)/(a*a+rho*rho-2*a*rho*Math.cos(th-phi));
+  const E=[['R',0],['U',Math.PI/2],['L',Math.PI],['D',-Math.PI/2]].map(([n,th])=>({n,th,v:sig(th)}));
+  E.forEach(e=>{sx.strokeStyle='#e3b100';sx.lineWidth=8;sx.beginPath();sx.arc(cx,cy,R-5,-e.th-0.3,-e.th+0.3);sx.stroke()});
+  sx.fillStyle='#e8287a';sx.beginPath();sx.arc(cx+this.x*mm,cy-this.y*mm,6,0,6.283);sx.fill();
+  const bx0=W*0.68,bw=W*0.28;E.forEach((e,i)=>{const y=H*0.2+i*H*0.17;txt(e.n,bx0-8,y+12,'right',ink());sx.fillStyle='#e3b100';sx.fillRect(bx0,y,Math.min(bw,bw*e.v/3),16)});
+  const g=E.reduce((o,e)=>(o[e.n]=e.v,o),{});const ex=a/2*(g.R-g.L)/(g.R+g.L),ey=a/2*(g.U-g.D)/(g.U+g.D);
+  out(`<span>Πραγματική θέση <b>(${this.x.toFixed(1)}, ${this.y.toFixed(1)}) mm</b></span><span>Εκτίμηση Δ/Σ <b>(${ex.toFixed(1)}, ${ey.toFixed(1)}) mm</b></span><span>Η απόκλιση στα μεγάλα offsets είναι η μη γραμμικότητα του BPM</span>`)}},
+vac:{title:'Ισορροπία outgassing και άντλησης',note:'μόρια αερίου σε τμήμα σωλήνα',init(){this.m=[];for(let i=0;i<60;i++)this.m.push(this.nm());this.on=true;this.g=1;
+  btn('Αντλία: σε λειτουργία',b=>{this.on=!this.on;b.textContent='Αντλία: '+(this.on?'σε λειτουργία':'κλειστή');b.classList.toggle('on',this.on)}).classList.add('on');
+  slider('Ρυθμός outgassing',0.2,3,0.1,1,'×',null,v=>this.g=v)},
+ nm(){const a=Math.random()*6.283;return{x:Math.random(),y:Math.random(),vx:Math.cos(a),vy:Math.sin(a)}},
+ frame(dt){const W=SW,H=SH,x0=14,x1=W-14,y0=H*0.25,y1=H*0.7,pw=0.16;sx.strokeStyle=mute();sx.lineWidth=3;sx.beginPath();sx.moveTo(x0,y0);sx.lineTo(x1,y0);sx.moveTo(x0,y1);sx.lineTo(W*(0.5-pw/2),y1);sx.moveTo(W*(0.5+pw/2),y1);sx.lineTo(x1,y1);sx.stroke();
+  sx.fillStyle=this.on?'rgba(31,154,90,.25)':'rgba(140,140,140,.2)';sx.fillRect(W*(0.5-pw/2),y1,W*pw,H*0.2);txt(this.on?'TMP: αντλεί':'TMP: κλειστή',W/2,y1+H*0.2+14,'center');
+  sx.strokeStyle='rgba(232,40,122,.5)';sx.setLineDash([6,5]);sx.beginPath();sx.moveTo(x0,(y0+y1)/2);sx.lineTo(x1,(y0+y1)/2);sx.stroke();sx.setLineDash([]);txt('άξονας δέσμης',x1,(y0+y1)/2-6,'right','#e8287a');
+  if(Math.random()<dt*12*this.g&&this.m.length<900){const q=this.nm();q.y=Math.random()<.5?0.01:0.99;this.m.push(q)}
+  sx.fillStyle=ink();this.m=this.m.filter(q=>{q.x+=q.vx*dt*0.5;q.y+=q.vy*dt*1.2;if(q.x<0||q.x>1)q.vx*=-1,q.x=Math.min(1,Math.max(0,q.x));if(q.y<0)q.vy*=-1,q.y=0;
+   if(q.y>1){if(this.on&&Math.abs(q.x*(x1-x0)+x0-W/2)<W*pw/2)return false;q.vy*=-1;q.y=1}sx.fillRect(x0+q.x*(x1-x0)-1,y0+q.y*(y1-y0)-1,2.4,2.4);return true});
+  const p=this.m.length*2e-9;out(`<span>Μόρια στο τμήμα <b>${this.m.length}</b></span><span>Πίεση (κλίμακα ενδεικτική) <b>${(p/Math.pow(10,Math.floor(Math.log10(p)))).toFixed(1)}×10<sup>${Math.floor(Math.log10(p))}</sup> mbar</b></span>`)}}
+};
+
+function stepSim(dt){if(!cur||!SW)return;simT+=dt;const d=devicePixelRatio||1;sx.setTransform(d,0,0,d,0,0);sx.clearRect(0,0,SW,SH);cur.frame(dt)}
+
+// ---------- Selection ----------
+const chips=$('chips');chips.innerHTML=C.map(c=>`<button role="tab" data-id="${c.id}">${c.name.split(':')[0]}</button>`).join('');
+chips.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.id));
+function pick(id){select(id);const r=$('detail').getBoundingClientRect();if(r.top>innerHeight*0.7)$('detail').scrollIntoView({behavior:reduce?'auto':'smooth'})}
+function select(id,noHash){const c=C.find(x=>x.id==id)||C[3];
+ $('dName').textContent=c.name;$('dPos').textContent=c.pos;$('dRole').textContent=c.role;
+ $('dHow').innerHTML=c.how.map(p=>`<p>${p}</p>`).join('');$('dSpec').innerHTML=c.spec.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');$('dMatch').textContent=c.match;
+ ls.querySelectorAll('.comp').forEach(g=>g.classList.toggle('sel',g.dataset.id==c.id));
+ chips.querySelectorAll('button').forEach(b=>{const on=b.dataset.id==c.id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+ $('sCtrl').innerHTML='';$('sOut').innerHTML='';cur=Object.create(SIMS[c.id]);$('sTitle').textContent=cur.title;$('sNote').textContent=cur.note;simT=0;cur.init();
+ if(!noHash&&location.hash!='#'+c.id)try{history.replaceState(null,'','#'+c.id)}catch(e){}}
+const fromHash=()=>{const h=location.hash.slice(1);select(C.some(c=>c.id==h)?h:'mebt',true)};
+addEventListener('hashchange',fromHash);fromHash();
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
