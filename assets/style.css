@@ -145,3 +145,6 @@ code, pre { font-family: var(--font-mono); }
 .method summary { cursor: pointer; font-family: var(--font-head); font-size: 1.3rem; min-height: 44px; display: flex; align-items: center; }
 .method .katex-display { overflow-x: auto; overflow-y: hidden; }
 .katex { text-transform: none; letter-spacing: normal; }
+/* figures in theory chapters */
+.theory-body img { display: block; margin: 1.2rem auto .3rem; width: 100%; max-width: 860px; background: #fff; border: 2px solid var(--border); border-radius: 4px; padding: 6px; }
+.theory-body p:has(> img) + p { font-size: .9rem; color: var(--muted); max-width: 860px; margin: 0 auto 1.2rem; }
