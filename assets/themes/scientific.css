@@ -1,0 +1,12 @@
+/* Theme: "scientific" — light, sober, serif headings. */
+:root {
+  --bg: #f7f7f5; --fg: #1a1a1a; --muted: #5f6368;
+  --accent: #1d4f91; --accent-2: #8c2d19;
+  --panel: #ffffff; --panel-fg: #1a1a1a;
+  --border: #d5d5d0; --border-w: 1px; --radius: 6px; --shadow: 0 1px 3px rgba(0,0,0,.08);
+  --header-bg: #1d2a3a; --header-fg: #ffffff;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --font-head: Georgia, "Times New Roman", serif;
+  --plot-x: #1d4f91; --plot-y: #8c2d19; --plot-d: #2e7d32; --plot-grid: #e4e4e0;
+}
+main > h1 { color: #1d2a3a; }

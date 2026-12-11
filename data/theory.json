@@ -1,0 +1,93 @@
+[
+  {
+    "slug": "fundamentals",
+    "title": "Fundamentals",
+    "summary": "Relativistic kinematics, the Lorentz force, magnetic rigidity, units, beam current and power.",
+    "references": [
+      { "label": "Course lecture I — Introduction, basic principles, magnetic elements" },
+      { "label": "CAS: 3. Kinematics & Special Relativity" },
+      { "label": "CAS: 1. Electromagnetic Theory" },
+      { "label": "CAS Introduction to Accelerator Physics (course record)", "href": "https://cds.cern.ch/record/2906449?ln=en" }
+    ]
+  },
+  {
+    "slug": "magnets",
+    "title": "Magnetic Elements",
+    "summary": "Dipoles bend, quadrupoles focus, sextupoles correct chromaticity: the multipole expansion and how real magnets make these fields.",
+    "references": [
+      { "label": "Course lecture I — Magnetic multipoles, pole shapes, excitation currents" },
+      { "label": "CAS: 5. Warm Magnets" }
+    ]
+  },
+  {
+    "slug": "transverse",
+    "title": "Transverse Linear Optics",
+    "summary": "Hill's equation, transfer matrices, Twiss parameters, emittance, FODO cells, dispersion, tune and matching.",
+    "references": [
+      { "label": "Course lecture II — Transverse motion, lattices and optics" },
+      { "label": "CAS: 4. Transverse Linear Beam Dynamics" },
+      { "label": "CERN Yellow Report I.3 — Transverse beam dynamics", "href": "https://e-publishing.cern.ch/index.php/CYRSP/article/view/1585/1314" },
+      { "label": "Course paper: paper6_optics.pdf" }
+    ]
+  },
+  {
+    "slug": "longitudinal",
+    "title": "Longitudinal Dynamics & RF",
+    "summary": "RF acceleration, phase focusing, momentum compaction, transition, synchrotron oscillations and the RF bucket.",
+    "references": [
+      { "label": "Course lectures — Longitudinal motion; phase-space representation" },
+      { "label": "CAS: 15. Longitudinal Beam Dynamics" },
+      { "label": "CAS: 14. Linear Accelerators" },
+      { "label": "CAS: 20. RF Systems" },
+      { "label": "Course paper: paper5_rf.pdf" }
+    ]
+  },
+  {
+    "slug": "imperfections",
+    "title": "Linear Imperfections & Correction",
+    "summary": "Dipole errors and closed-orbit distortion, gradient errors and beta-beating, coupling, chromaticity, and how each is corrected.",
+    "references": [
+      { "label": "Course lectures — Transverse linear imperfections and correction" },
+      { "label": "CAS: 12. Linear Imperfections" }
+    ]
+  },
+  {
+    "slug": "synchrotron-radiation",
+    "title": "Synchrotron Radiation & Low-Emittance Lattices",
+    "summary": "Energy loss per turn, radiation damping, equilibrium emittance and energy spread, and lattices built to minimise emittance.",
+    "references": [
+      { "label": "Course lectures — Synchrotron radiation; lattices for radiation sources" },
+      { "label": "CAS: 16. Electron Dynamics" },
+      { "label": "CAS: 32. Synchrotron Light & Circular Machines" }
+    ]
+  },
+  {
+    "slug": "ibs-touschek",
+    "title": "Intra-Beam Scattering & Touschek",
+    "summary": "Collisions between particles of the same bunch: slow emittance growth (IBS) and particle loss (Touschek lifetime).",
+    "references": [
+      { "label": "Course lecture VII — IBS and Touschek" }
+    ]
+  },
+  {
+    "slug": "instrumentation",
+    "title": "Beam Instrumentation",
+    "summary": "How the quantities of the previous chapters are actually measured: current, position, profile, emittance, tune, losses.",
+    "references": [
+      { "label": "Course: Beam Instrumentation lectures 1–2 (C. Zamantzas)" },
+      { "label": "CAS: 10. Beam Diagnostics" },
+      { "label": "CAS: 11. Beam Diagnostics 2" }
+    ]
+  },
+  {
+    "slug": "luminosity-emittance",
+    "title": "Luminosity & Emittance Preservation",
+    "summary": "What a collider delivers to the experiments, and the mechanisms that blow up the emittance between source and target.",
+    "references": [
+      { "label": "Course paper: paper2_lumi.pdf" },
+      { "label": "Course paper: paper10_emittance_preservation.pdf" },
+      { "label": "CAS: 33. Colliders & Luminosity" },
+      { "label": "CAS: 13. Injection & Extraction" }
+    ]
+  }
+]

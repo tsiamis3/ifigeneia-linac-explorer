@@ -1,0 +1,629 @@
+[
+ {
+  "id": "fodo",
+  "name": "FODO transport line (90° per cell)",
+  "description": "Four identical FODO cells for 10 MeV protons. 'Periodic' is on with one period = the first 5 elements (one cell), so the initial Twiss parameters are the matched solution of that cell: β returns to the same value at every cell. Switch it off and change the initial β to see mismatch (beta-beating). Change the energy: the gradients stay fixed, so k = G/Bρ changes and so does the phase advance.",
+  "beam": {
+   "particle": "proton",
+   "T": 10,
+   "current": 1.0,
+   "epsNx": 0.3,
+   "epsNy": 0.3,
+   "sigmaDelta": 1.0,
+   "betx": 1,
+   "alfx": 0,
+   "bety": 1,
+   "alfy": 0,
+   "Dx": 0,
+   "Dpx": 0,
+   "periodic": true,
+   "nsigma": 3,
+   "period": 5
+  },
+  "elements": [
+   {
+    "type": "quad",
+    "name": "QF/2",
+    "L": 0.05,
+    "G": 13.926,
+    "R": 15
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.4
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.1,
+    "G": -13.926,
+    "R": 15
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.4
+   },
+   {
+    "type": "quad",
+    "name": "QF/2",
+    "L": 0.05,
+    "G": 13.926,
+    "R": 15
+   },
+   {
+    "type": "quad",
+    "name": "QF/2",
+    "L": 0.05,
+    "G": 13.926,
+    "R": 15
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.4
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.1,
+    "G": -13.926,
+    "R": 15
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.4
+   },
+   {
+    "type": "quad",
+    "name": "QF/2",
+    "L": 0.05,
+    "G": 13.926,
+    "R": 15
+   },
+   {
+    "type": "quad",
+    "name": "QF/2",
+    "L": 0.05,
+    "G": 13.926,
+    "R": 15
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.4
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.1,
+    "G": -13.926,
+    "R": 15
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.4
+   },
+   {
+    "type": "quad",
+    "name": "QF/2",
+    "L": 0.05,
+    "G": 13.926,
+    "R": 15
+   },
+   {
+    "type": "quad",
+    "name": "QF/2",
+    "L": 0.05,
+    "G": 13.926,
+    "R": 15
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.4
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.1,
+    "G": -13.926,
+    "R": 15
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.4
+   },
+   {
+    "type": "quad",
+    "name": "QF/2",
+    "L": 0.05,
+    "G": 13.926,
+    "R": 15
+   },
+   {
+    "type": "screen",
+    "name": "Screen"
+   }
+  ]
+ },
+ {
+  "id": "triplet",
+  "name": "Triplet focusing to a double waist",
+  "description": "A diverging beam focused by a symmetric quadrupole triplet to a waist (α = 0 in both planes) on a target 1 m downstream. Try changing the gradients by 1%: how sensitive is the spot size? This is the problem of every final focus.",
+  "beam": {
+   "particle": "proton",
+   "T": 10,
+   "current": 1.0,
+   "epsNx": 0.3,
+   "epsNy": 0.3,
+   "sigmaDelta": 1.0,
+   "betx": 3,
+   "alfx": -0.5,
+   "bety": 3,
+   "alfy": -0.5,
+   "Dx": 0,
+   "Dpx": 0,
+   "periodic": false,
+   "nsigma": 3,
+   "period": 0
+  },
+  "elements": [
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.5
+   },
+   {
+    "type": "quad",
+    "name": "Q1",
+    "L": 0.1,
+    "G": 8.2318,
+    "R": 20
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.1
+   },
+   {
+    "type": "quad",
+    "name": "Q2",
+    "L": 0.2,
+    "G": -7.5483,
+    "R": 20
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.1
+   },
+   {
+    "type": "quad",
+    "name": "Q3",
+    "L": 0.1,
+    "G": 8.2318,
+    "R": 20
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 1.0
+   },
+   {
+    "type": "screen",
+    "name": "Target"
+   }
+  ]
+ },
+ {
+  "id": "achromat",
+  "name": "Bend with dispersion suppression (achromat)",
+  "description": "Two 22.5° rectangular dipoles with a focusing quadrupole in the middle, tuned so that D = D′ = 0 at the exit: an achromat. Off-momentum particles leave on the same orbit. Change the quad gradient and watch D at the exit; change σδ and watch the horizontal size inside the bend. The rectangular edges also focus vertically. The vertical beam enters converging (αy > 0); set αy = 0 to watch it outgrow the pipe.",
+  "beam": {
+   "particle": "proton",
+   "T": 10,
+   "current": 1.0,
+   "epsNx": 0.3,
+   "epsNy": 0.3,
+   "sigmaDelta": 2.0,
+   "betx": 3,
+   "alfx": 0,
+   "bety": 2.5,
+   "alfy": 1.4,
+   "Dx": 0,
+   "Dpx": 0,
+   "periodic": false,
+   "nsigma": 3,
+   "period": 0
+  },
+  "elements": [
+   {
+    "type": "dipole",
+    "name": "B1",
+    "L": 0.6,
+    "angle": 22.5,
+    "e1": 11.25,
+    "e2": 11.25
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.4
+   },
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.1,
+    "G": 12.922,
+    "R": 20
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.4
+   },
+   {
+    "type": "dipole",
+    "name": "B2",
+    "L": 0.6,
+    "angle": 22.5,
+    "e1": 11.25,
+    "e2": 11.25
+   },
+   {
+    "type": "screen",
+    "name": "Screen"
+   }
+  ]
+ },
+ {
+  "id": "rf",
+  "name": "Acceleration: adiabatic damping",
+  "description": "3 MeV protons through 12 RF gaps between FODO quadrupoles (a toy drift-tube linac). The normalised emittance stays constant while the geometric emittance shrinks as p₀/p. The quad gradients are fixed, so focusing weakens as the energy rises. The initial Twiss are matched to the first cell at 3 MeV.",
+  "beam": {
+   "particle": "proton",
+   "T": 3,
+   "current": 5.0,
+   "epsNx": 0.3,
+   "epsNy": 0.3,
+   "sigmaDelta": 1.0,
+   "betx": 0.523,
+   "alfx": -1.5609,
+   "bety": 0.2766,
+   "alfy": 0.9039,
+   "Dx": 0,
+   "Dpx": 0,
+   "periodic": false,
+   "nsigma": 3,
+   "period": 0
+  },
+  "elements": [
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.05,
+    "G": 30,
+    "R": 10
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.5,
+    "phase": -30,
+    "TTF": 0.85
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.05,
+    "G": -30,
+    "R": 10
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.5,
+    "phase": -30,
+    "TTF": 0.85
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.05,
+    "G": 30,
+    "R": 10
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.5,
+    "phase": -30,
+    "TTF": 0.85
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.05,
+    "G": -30,
+    "R": 10
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.5,
+    "phase": -30,
+    "TTF": 0.85
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.05,
+    "G": 30,
+    "R": 10
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.5,
+    "phase": -30,
+    "TTF": 0.85
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.05,
+    "G": -30,
+    "R": 10
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.5,
+    "phase": -30,
+    "TTF": 0.85
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.05,
+    "G": 30,
+    "R": 10
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.5,
+    "phase": -30,
+    "TTF": 0.85
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.05,
+    "G": -30,
+    "R": 10
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.5,
+    "phase": -30,
+    "TTF": 0.85
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.05,
+    "G": 30,
+    "R": 10
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.5,
+    "phase": -30,
+    "TTF": 0.85
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.05,
+    "G": -30,
+    "R": 10
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.5,
+    "phase": -30,
+    "TTF": 0.85
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.05,
+    "G": 30,
+    "R": 10
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.5,
+    "phase": -30,
+    "TTF": 0.85
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.05,
+    "G": -30,
+    "R": 10
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.5,
+    "phase": -30,
+    "TTF": 0.85
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.05
+   },
+   {
+    "type": "screen",
+    "name": "Screen"
+   }
+  ]
+ },
+ {
+  "id": "empty",
+  "name": "Empty line (build your own)",
+  "description": "One drift. Add elements from the buttons below.",
+  "beam": {
+   "particle": "proton",
+   "T": 10,
+   "current": 1.0,
+   "epsNx": 0.3,
+   "epsNy": 0.3,
+   "sigmaDelta": 1.0,
+   "betx": 1,
+   "alfx": 0,
+   "bety": 1,
+   "alfy": 0,
+   "Dx": 0,
+   "Dpx": 0,
+   "periodic": false,
+   "nsigma": 3,
+   "period": 0
+  },
+  "elements": [
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 1.0
+   }
+  ]
+ }
+]

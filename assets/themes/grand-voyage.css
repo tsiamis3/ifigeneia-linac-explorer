@@ -1,0 +1,73 @@
+/* Theme: "grand-voyage" — original pirate-manga look: open sea, parchment panels,
+   ink outlines, halftone dots, bold comic headings. No third-party characters or logos.
+   Switch theme in data/site.json ("theme": "scientific") or preview with ?theme=scientific. */
+
+@font-face { font-family: "Bangers"; src: url("../vendor/fonts/bangers-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito"; font-weight: 400; src: url("../vendor/fonts/nunito-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Nunito"; font-weight: 700; src: url("../vendor/fonts/nunito-latin-700-normal.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --sea-1: #0a2f4f; --sea-2: #155e86; --sea-3: #2a8fb8;
+  --parchment: #f6e7c1; --ink: #1b1209; --gold: #f2b705; --crimson: #c8102e;
+
+  --bg: var(--sea-1); --fg: #fdf6e3; --muted: #6b5a3e;
+  --accent: #0b5d8c; --accent-2: var(--crimson);
+  --panel: var(--parchment); --panel-fg: var(--ink);
+  --border: var(--ink); --border-w: 3px; --radius: 4px; --shadow: 6px 6px 0 var(--ink);
+  --header-bg: var(--ink); --header-fg: var(--gold);
+  --font-body: "Nunito", system-ui, sans-serif;
+  --font-head: "Bangers", "Impact", system-ui, sans-serif;
+  --head-transform: uppercase; --head-spacing: .04em;
+  --plot-x: #0b5d8c; --plot-y: #c8102e; --plot-d: #2f7d32; --plot-grid: #e6d6ad;
+}
+
+html { background: var(--sea-3); }
+body {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,.08) 1px, transparent 1.6px) 0 0 / 14px 14px,
+    linear-gradient(180deg, var(--sea-1) 0, var(--sea-2) 900px, var(--sea-3) 100%);
+}
+main > .lead a, main > h2 a { color: var(--gold); font-weight: 700; }
+
+/* Header: ink bar with a gold rope line underneath */
+.site-header { border-bottom: 4px solid var(--gold); box-shadow: 0 4px 0 var(--ink); }
+.brand { font-size: 1.5rem; text-shadow: 2px 2px 0 var(--crimson); }
+.site-nav a { font-weight: 700; }
+.site-nav a:hover { color: #fff; }
+
+/* Page titles: big comic lettering on the sea */
+main > h1 {
+  color: var(--gold); font-size: 2.4rem;
+  text-shadow: 3px 3px 0 var(--ink), -1px -1px 0 var(--ink), 1px -1px 0 var(--ink), -1px 1px 0 var(--ink);
+}
+main > .lead { color: var(--fg); font-size: 1.1rem; max-width: 60ch; }
+@media (min-width: 768px) { main > h1 { font-size: 3.4rem; } }
+
+/* Panels look like manga frames: ink outline, hard offset shadow, halftone corner */
+.card, .theory-body, .panel { position: relative; }
+.card::after, .panel::after {
+  content: ""; position: absolute; right: 0; bottom: 0; width: 90px; height: 70px; pointer-events: none;
+  background: radial-gradient(circle, rgba(27,18,9,.18) 1.2px, transparent 1.6px) 0 0 / 7px 7px;
+  -webkit-mask-image: linear-gradient(135deg, transparent 30%, #000 100%); mask-image: linear-gradient(135deg, transparent 30%, #000 100%);
+}
+.chapter-card { transition: transform .15s ease; }
+.chapter-card:hover { transform: rotate(-1deg) translateY(-3px); }
+.chapter-card h3 { font-family: var(--font-head); font-size: 1.5rem; color: var(--ink); }
+.chapter-no {
+  display: inline-block; background: var(--crimson); color: #fff; padding: .1rem .6rem;
+  border: 2px solid var(--ink); transform: rotate(-2deg); font-size: .95rem;
+}
+
+.theory-body h1, .theory-body h2 { color: var(--crimson); }
+.theory-body h2 { border-bottom: 3px dashed var(--ink); padding-bottom: .2rem; }
+.theory-body blockquote { border-left-color: var(--gold); background: rgba(242,183,5,.15); }
+.toc a { font-weight: 700; }
+.toc a[aria-current="page"] { background: var(--crimson); color: #fff; }
+
+.filters button[aria-pressed="true"], .btn.primary { background: var(--crimson); color: #fff; }
+.btn, .filters button { font-weight: 700; box-shadow: 3px 3px 0 var(--ink); }
+.btn:active, .filters button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.qtable th { background: rgba(27,18,9,.1); }
+.site-footer { color: #cfe6f3; }
+.lab legend { color: var(--crimson); font-size: 1.15rem; }
+.element { background: rgba(255,255,255,.35); }

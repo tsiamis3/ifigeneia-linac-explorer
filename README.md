@@ -1,31 +1,69 @@
-# IFIGENEIA LINAC explorer
+# Accelerator Design Reference
 
-Διαδραστική σελίδα που εξηγεί τα στοιχεία ενός compact γραμμικού επιταχυντή για παραγωγή ραδιοϊσοτόπων (έργο IFIGENEIA, ΑΠΘ):
+Educational site for the MSc *Accelerator Physics* course (Subatomic Physics, AUTh): theory chapters, a "computed vs measured" glossary, and an interactive **Beamline Lab**. Plain HTML/CSS/JS: no build step, runs on GitHub Pages.
 
-Πηγή ιόντων → LEBT → RFQ → MEBT → Quasi‑Alvarez DTL → HEBT → Σταθμός στόχου, μαζί με RF, διαγνωστικά και κενό.
+## Preview locally
 
-Κάθε στοιχείο ανοίγει με κλικ και δείχνει:
-- ρόλο και τρόπο λειτουργίας,
-- ενδεικτικά τεχνικά χαρακτηριστικά,
-- τι σημαίνει για το matching,
-- μια μικρή προσομοίωση (π.χ. matching RFQ→DTL με 4 τετράπολα και mismatch factor, lattice του QA‑DTL, Bateman για ¹⁷⁶Yb(d,p)¹⁷⁷Yb→¹⁷⁷Lu).
-
-## Τρέξιμο
-
-Είναι ένα αυτόνομο `index.html`, χωρίς build:
-
-```bash
-# τοπικά
-python3 -m http.server 8000
-# και άνοιξε http://localhost:8000
+```
+python -m http.server
 ```
 
-Ή απλά άνοιξε το `index.html` στον browser.
+Then open http://localhost:8000. Opening the HTML files directly does not work, because the pages load their content with `fetch`.
 
-**GitHub Pages:** Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
+## Where the content lives
 
-## Σημειώσεις
+| What | File |
+|---|---|
+| Site title, menu, footer, **theme** | `data/site.json` |
+| Chapter list (order, title, summary, references) | `data/theory.json` |
+| Chapter text (Markdown + LaTeX in `$...$` / `$$...$$`) | `content/theory/<slug>.md` |
+| Computed-vs-measured table (all chapters) | `data/quantities.json` |
+| Home / glossary / lab intro texts | `content/home.md`, `content/quantities-intro.md`, `content/lab-intro.md` |
+| Lab presets (beam + element list) | `data/lab-presets.json` |
+| Lab output rows (label, unit, type, how measured) | `data/lab-outputs.json` |
+| IFIGENEIA linac explorer (standalone page, its own styling) | `ifigeneia.html` |
 
-- Οι αριθμοί είναι τυπικές τιμές από συγκρίσιμες μηχανές (HF‑RFQ CERN, LINAC5/BioLEIR), **όχι** οι προδιαγραφές του IFIGENEIA.
-- Οι προσομοιώσεις είναι απλοποιημένα μοντέλα (γραμμικοί πίνακες μεταφοράς, εξίσωση περιβάλλουσας, λεπτοί φακοί). Για σχεδιασμό: TRAVEL, PATH, TraceWin.
-- Μπορεί να προστεθεί ένα direct link σε στοιχείο με hash, π.χ. `index.html#mebt`, `#dtl`, `#target`.
+### Add a chapter
+1. Create `content/theory/my-topic.md`.
+2. Add an entry to `data/theory.json`:
+   ```json
+   { "slug": "my-topic", "title": "My Topic", "summary": "One line.", "references": [ { "label": "CAS: ..." } ] }
+   ```
+
+### Add a quantity to the computed-vs-measured tables
+Add to `data/quantities.json` (`kind` is `design`, `measured` or `inferred`):
+```json
+{ "chapter": "transverse", "name": "Beta function", "symbol": "\\beta(s)", "unit": "m", "formula": "\\beta=\\langle u^2\\rangle/\\varepsilon", "kind": "inferred", "how": "K-modulation, quad scan..." }
+```
+In JSON, every LaTeX backslash is written twice.
+
+### Add a lab preset
+Easiest way: build the line in the Lab, press **Download line (JSON)**, and paste the `beam` and `elements` into a new entry of `data/lab-presets.json` with an `id`, `name` and `description`.
+
+## Change the look
+
+Set `"theme"` in `data/site.json` to the name of a file in `assets/themes/`:
+- `grand-voyage`: pirate-manga look (default)
+- `scientific`: light and sober
+
+Preview any theme without editing anything with `?theme=scientific` in the URL. A new theme is a new CSS file that sets the variables listed at the top of `assets/style.css`.
+
+## Lab code structure (for changes)
+
+| File | Role |
+|---|---|
+| `assets/lab/physics.js` | `Particle`, `Beam` (energy + sigma matrix + dispersion per plane), `Mat3`, `Tracker`, `periodic()`. No DOM: runs in node for tests. |
+| `assets/lab/elements.js` | Element classes + registry. **New element type** = one class with `type`, `label`, `params`, `pieces(beam)`, then `Elements.register(...)`. The UI builds its editor automatically. |
+| `assets/lab/plot.js` | Canvas plots (`LinePlot`, `PhasePlot`). |
+| `assets/lab/ui.js` | `LabUI`: controls, tables, checks. Only uses the public classes above. |
+
+Model (v1): linear transfer-line optics, 3×3 matrices in x and y (no coupling), thick quads, sector/rectangular dipoles with edge focusing, thin RF gaps with adiabatic damping (the absolute momentum spread is kept, so δ scales with p₀/p). Not yet included: space charge, RF defocusing, longitudinal phase space, chromatic effects, rings (closed orbit, tune).
+
+## Credits
+
+Course material: Y. Papaphilippou, F. Antoniou, C. Zamantzas, T. Prebibaj (CERN / AUTh). Further reading: CERN Accelerator School. Vendored libraries: KaTeX (MIT), marked (MIT), Bangers & Nunito fonts (SIL OFL).
+- Physics tests: `node tests/test_physics.js`
+
+## IFIGENEIA linac explorer
+
+`ifigeneia.html` is a self-contained page (formerly this repo's `index.html`) explaining the components of a compact linac for radioisotope production: ion source → LEBT → RFQ → MEBT → quasi-Alvarez DTL → HEBT → target, with RF, diagnostics and vacuum. Each component opens with its role, indicative specs, matching notes and a small simulation. Numbers are typical values from comparable machines, **not** IFIGENEIA specifications.

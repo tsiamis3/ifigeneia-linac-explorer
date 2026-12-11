@@ -1,0 +1,41 @@
+{
+  "title": "Accelerator Design Reference",
+  "theme": "grand-voyage",
+  "footer": "MSc Subatomic Physics · Accelerator Physics course · Aristotle University of Thessaloniki",
+  "nav": [
+    {
+      "href": "index.html",
+      "label": "Home"
+    },
+    {
+      "href": "theory.html",
+      "label": "Theory"
+    },
+    {
+      "href": "quantities.html",
+      "label": "Computed vs Measured"
+    },
+    {
+      "href": "lab.html",
+      "label": "Beamline Lab"
+    },
+    {
+      "href": "ifigeneia.html",
+      "label": "IFIGENEIA Linac"
+    }
+  ],
+  "kinds": {
+    "design": {
+      "label": "Design / theory",
+      "hint": "Set or calculated from the lattice and beam model; not read off an instrument"
+    },
+    "measured": {
+      "label": "Measured",
+      "hint": "Read directly from an instrument on the machine"
+    },
+    "inferred": {
+      "label": "Inferred",
+      "hint": "Calculated from measurements combined with a model"
+    }
+  }
+}
