@@ -21,7 +21,7 @@ Then open http://localhost:8000. Opening the HTML files directly does not work, 
 | Home / glossary / lab intro texts | `content/home.md`, `content/glossary-intro.md`, `content/lab-intro.md`, `content/lab-method.md` |
 | Lab presets (beam + element list) | `data/lab-presets.json` |
 | Lab output rows (label, unit, type, how measured) | `data/lab-outputs.json` |
-| IFIGENEIA linac explorer (standalone page, its own styling) | `ifigeneia.html` |
+| IFIGENEIA linac explorer (texts and simulations inside the page; uses the site header, menu and theme) | `ifigeneia.html` |
 
 ### Add a chapter
 1. Create `content/theory/my-topic.md`.
@@ -72,4 +72,4 @@ Course material: Y. Papaphilippou, F. Antoniou, C. Zamantzas, T. Prebibaj (CERN 
 
 ## IFIGENEIA linac explorer
 
-`ifigeneia.html` is a self-contained page (formerly this repo's `index.html`) explaining the components of a compact linac for radioisotope production: ion source → LEBT → RFQ → MEBT → quasi-Alvarez DTL → HEBT → target, with RF, diagnostics and vacuum. Each component opens with its role, indicative specs, matching notes and a small simulation. Numbers are typical values from comparable machines, **not** IFIGENEIA specifications.
+`ifigeneia.html` (formerly this repo's `index.html`, now in English and styled with the site theme; its text, data and simulations are inside the page) explaining the components of a compact linac for radioisotope production: ion source → LEBT → RFQ → MEBT → quasi-Alvarez DTL → HEBT → target, with RF, diagnostics and vacuum. Each component opens with its role, indicative specs, matching notes and a small simulation. Numbers are typical values from comparable machines, **not** IFIGENEIA specifications.
