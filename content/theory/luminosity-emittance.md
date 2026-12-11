@@ -15,6 +15,18 @@ $$
 - $\sigma^* = \sqrt{\varepsilon\beta^*}$ at the interaction point,
 - $F \le 1$ geometric reduction from the **crossing angle** $\theta_c$ (Piwinski angle $\phi = \theta_c\sigma_s/2\sigma_x^*$): $F \approx 1/\sqrt{1+\phi^2}$, and from the **hourglass effect** when $\beta^* \lesssim \sigma_s$.
 
+**Where the formula comes from.** Two bunches with densities $\rho_1(x,y,s)$ and $\rho_2$ (normalised to $N_b$ particles) pass through each other. The number of interactions per crossing is $\sigma_p$ times the **overlap integral** $\int\rho_1\rho_2\,dx\,dy\,ds$ (integrated over the collision), so
+
+$$
+\mathcal L = n_b f_{\text{rev}}\,N_b^2\int\hat\rho_1(x,y)\,\hat\rho_2(x,y)\,dx\,dy
+$$
+
+with $\hat\rho$ the normalised transverse distributions. For identical round Gaussians of rms $\sigma^*$, $\int \hat\rho^2\,dx\,dy = 1/(4\pi\sigma_x^*\sigma_y^*)$, which gives the expression above. A crossing angle or a $\beta$ that changes along the bunch length reduce the overlap: that is the factor $F$.
+
+![Luminosity reduction from crossing angle and hourglass effect](assets/img/theory/luminosity-reduction.svg)
+
+*Left: $F = 1/\sqrt{1+\phi^2}$ for a crossing angle (Piwinski angle $\phi$). Right: when $\beta^*$ is comparable to the bunch length, the beams are larger away from the IP and $F$ drops. Both limit how far $\beta^*$ is worth squeezing.*
+
 What the design levers do:
 
 | Lever | Limit |

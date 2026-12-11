@@ -21,6 +21,10 @@ Take the synchronous particle at phase $\phi_s$. Particles arriving slightly ear
 - In a **linac** (or a ring **below transition**), a faster particle arrives earlier; it must receive **less** energy, so the synchronous phase sits on the **rising slope** of the RF wave: $-90° < \phi_s < 0$ (linac convention).
 - **Above transition** in a ring the situation reverses (next section).
 
+![Early, synchronous and late particles on the RF wave](assets/img/theory/rf-phase-focusing.svg)
+
+*An early particle (smaller $\phi$) sits lower on the rising slope and gains less energy than the synchronous one; it slows down relative to it and drifts back. A late particle gains more and catches up. They oscillate around $\phi_s$ instead of escaping.*
+
 The price of stability: the synchronous particle gains $qV_0T\cos\phi_s$, less than on crest. Typical linac values: $\phi_s \approx -20°$ to $-35°$.
 
 ## Momentum compaction and transition (rings)
@@ -35,15 +39,53 @@ $$
 
 $\alpha_c = \frac1C\oint \frac{D}{\rho}\,ds$ is the **momentum compaction factor**, set by the dispersion in the dipoles. Below $\gamma_t$ ($\eta<0$) faster particles come round sooner; above it ($\eta>0$) they come round **later**, because the longer path wins. Crossing transition requires a jump of the RF phase from $\phi_s$ to $\pi - \phi_s$.
 
-## Synchrotron oscillations
+![Phase-slip factor versus energy and transition](assets/img/theory/slip-factor.svg)
 
-Small deviations from the synchronous particle oscillate in phase and energy. In a ring (synchrotron convention, $\sin$ form):
+*$\eta$ goes from $-1$ (very slow particles, only speed matters) through zero at $\gamma_t$ to $+\alpha_c$ (ultra-relativistic, only path length matters). At $\eta = 0$ there is no phase focusing at all: the bunch becomes very short and very sensitive.*
+
+## Synchrotron oscillations: deriving the equations
+
+Follow a particle with energy deviation $\Delta E$ and RF phase $\phi$, relative to the synchronous particle ($\Delta E = 0$, $\phi = \phi_s$), once per turn (ring, synchrotron convention: gain $qV_0\sin\phi$).
+
+**Energy.** Each turn the particle gains $qV_0\sin\phi$, the synchronous one $qV_0\sin\phi_s$:
+
+$$
+\Delta E_{n+1} = \Delta E_n + qV_0\left(\sin\phi_n - \sin\phi_s\right)
+$$
+
+**Phase.** An energy error changes the revolution time by $\Delta T/T_0 = \eta\,\delta = \eta\,\Delta E/(\beta^2E)$. The RF advances $h$ periods per turn, so the phase slips by
+
+$$
+\phi_{n+1} = \phi_n + \frac{2\pi h\,\eta}{\beta^2 E}\,\Delta E_{n+1}
+$$
+
+These two lines are exactly what a tracking code iterates. Over many turns they become differential equations (per turn $\to d/dn$):
+
+$$
+\frac{d\phi}{dn} = \frac{2\pi h\eta}{\beta^2 E}\Delta E, \qquad \frac{d\Delta E}{dn} = qV_0\left(\sin\phi - \sin\phi_s\right)
+$$
+
+and eliminating $\Delta E$:
+
+$$
+\frac{d^2\phi}{dn^2} = \frac{2\pi h\eta\,qV_0}{\beta^2E}\left(\sin\phi - \sin\phi_s\right)
+$$
+
+**Small oscillations.** With $\phi = \phi_s + \varphi$, $\sin\phi - \sin\phi_s \approx \varphi\cos\phi_s$, giving a harmonic oscillator $\varphi'' + (2\pi Q_s)^2\varphi = 0$ with
 
 $$
 Q_s = \sqrt{\frac{h\,\lvert\eta\cos\phi_s\rvert\, qV_0}{2\pi\,\beta^2 E}}
 $$
 
-with $h$ the harmonic number ($f_{RF} = h f_{rev}$). $Q_s$ is usually $\ll 1$: one longitudinal oscillation takes hundreds to thousands of turns.
+Stability requires $\eta\cos\phi_s < 0$: below transition ($\eta<0$) $\cos\phi_s>0$, above transition ($\eta>0$) $\cos\phi_s<0$. That is the phase jump at transition.
+
+**Large oscillations: a pendulum.** The full equation has a conserved "energy" (Hamiltonian)
+
+$$
+\mathcal H(\phi, \Delta E) = \frac{\pi h\eta}{\beta^2E}\Delta E^2 + qV_0\Big[\cos\phi - \cos\phi_s + (\phi - \phi_s)\sin\phi_s\Big]
+$$
+
+Particles move on its level lines. Small $\mathcal H$: closed curves around $\phi_s$ (captured). The level through the **unstable fixed point** $\phi = \pi - \phi_s$ is the **separatrix**. Outside it, particles drift away in phase and are lost from the bucket.
 
 ## The RF bucket
 
@@ -52,6 +94,10 @@ The longitudinal motion is that of a pendulum. The separatrix encloses the **buc
 $$
 \left(\frac{\Delta E}{E}\right)_{\max} = \beta\sqrt{\frac{2qV_0}{\pi h\,\lvert\eta\rvert\,E}}
 $$
+
+![Longitudinal phase-space trajectories, separatrix and RF bucket](assets/img/theory/rf-bucket.svg)
+
+*Level lines of $\mathcal H$. With $\phi_s = 0$ (no acceleration) the buckets touch each other. When accelerating, the potential tilts: the bucket becomes the "fish" shape, shorter in phase and lower in energy.*
 
 Accelerating ($\phi_s \neq 0$) shrinks the bucket. The bucket area is the **longitudinal acceptance**; the area occupied by the bunch is the **longitudinal emittance** (eV·s). As in the transverse plane, the designer must keep $\varepsilon_L$ well inside the acceptance.
 

@@ -14,7 +14,23 @@ $$
 \Delta x(s) = \frac{\sqrt{\beta(s)}}{2\sin\pi Q}\sum_i \theta_i\sqrt{\beta_i}\cos\big(\lvert\psi(s) - \psi_i\rvert - \pi Q\big)
 $$
 
-It diverges for **integer tunes**, so $Q$ must stay away from integers. For many random errors, the rms orbit is
+It diverges for **integer tunes**, so $Q$ must stay away from integers.
+
+**Where it comes from.** Take the one-turn matrix $M$ starting just after the kick. The closed orbit is the trajectory that, after one turn plus the kick, returns to itself:
+
+$$
+\begin{pmatrix}x\\x'\end{pmatrix} = M\begin{pmatrix}x\\x'\end{pmatrix} + \begin{pmatrix}0\\ \theta\end{pmatrix}
+\;\Rightarrow\;
+\begin{pmatrix}x\\x'\end{pmatrix} = (I - M)^{-1}\begin{pmatrix}0\\ \theta\end{pmatrix}
+$$
+
+With $M$ in Twiss form ($\cos\mu$, $\beta\sin\mu$, ...), $\det(I - M) = 2 - 2\cos\mu = 4\sin^2(\mu/2)$, which gives $x_0 = \dfrac{\theta\beta_0}{2}\cot\pi Q$ at the kick. Transporting it around the ring with the Twiss-form matrix gives the formula above. The factor $1/\sin\pi Q$ is the inverse of $\det(I - M)$: at integer $Q$ the kick adds up in phase turn after turn and no closed orbit exists.
+
+![Closed orbit around a ring from a single kick, for three tunes](assets/img/theory/closed-orbit-kick.svg)
+
+*The closed orbit has a kink (cusp) at the kick and oscillates with the tune elsewhere. As $Q$ approaches an integer, the same kick produces a much larger orbit.*
+
+ For many random errors, the rms orbit is
 
 $$
 \Delta x_{\text{rms}} \approx \frac{\sqrt{\beta}\,\sqrt{N\langle\beta\rangle}\,\theta_{\text{rms}}}{2\sqrt2\,\lvert\sin\pi Q\rvert}
@@ -33,7 +49,23 @@ $$
 \frac{\Delta\beta(s)}{\beta(s)} = -\frac{1}{2\sin2\pi Q}\sum_i \beta_i\Delta k_iL_i\cos\big(2\lvert\psi(s)-\psi_i\rvert - 2\pi Q\big)
 $$
 
-The beta-beat diverges at **half-integer tunes**. Beta-beating changes beam sizes and apertures and is corrected by fitting quadrupole strengths to measured optics (phase advance from turn-by-turn BPM data, $\beta$ from K-modulation).
+The beta-beat diverges at **half-integer tunes**.
+
+**Where the tune shift comes from.** A thin gradient error is a thin lens $\begin{pmatrix}1&0\\-\Delta kL&1\end{pmatrix}$. Multiplying it into the one-turn matrix in Twiss form and taking half the trace:
+
+$$
+\cos 2\pi(Q + \Delta Q) = \cos 2\pi Q - \frac{\beta\,\Delta kL}{2}\sin 2\pi Q
+\;\;\Rightarrow\;\;
+\Delta Q \approx \frac{\beta\,\Delta kL}{4\pi}
+$$
+
+Carrying the same calculation to the other matrix elements gives the perturbed $\beta$ around the ring; it contains $1/\sin 2\pi Q$, which diverges at half-integer tunes: the half-integer resonance of the beta-beat.
+
+![Exact and first-order tune shift from one gradient error](assets/img/theory/tune-shift.svg)
+
+*For realistic errors the linear formula is excellent. This is also how $\beta$ is measured: change one quadrupole by a known $\Delta k$ and read $\Delta Q$ (K-modulation).*
+
+ Beta-beating changes beam sizes and apertures and is corrected by fitting quadrupole strengths to measured optics (phase advance from turn-by-turn BPM data, $\beta$ from K-modulation).
 
 ## Coupling
 

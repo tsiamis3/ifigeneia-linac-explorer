@@ -17,8 +17,8 @@ Then open http://localhost:8000. Opening the HTML files directly does not work, 
 | Site title, menu, footer, **theme** | `data/site.json` |
 | Chapter list (order, title, summary, references) | `data/theory.json` |
 | Chapter text (Markdown + LaTeX in `$...$` / `$$...$$`) | `content/theory/<slug>.md` |
-| Computed-vs-measured table (all chapters) | `data/quantities.json` |
-| Home / glossary / lab intro texts | `content/home.md`, `content/quantities-intro.md`, `content/lab-intro.md` |
+| Glossary: every parameter/concept, its definition, type (design / measured / inferred), how it is obtained, and the words that link to it from the chapters | `data/glossary.json` |
+| Home / glossary / lab intro texts | `content/home.md`, `content/glossary-intro.md`, `content/lab-intro.md`, `content/lab-method.md` |
 | Lab presets (beam + element list) | `data/lab-presets.json` |
 | Lab output rows (label, unit, type, how measured) | `data/lab-outputs.json` |
 | IFIGENEIA linac explorer (standalone page, its own styling) | `ifigeneia.html` |
@@ -30,12 +30,18 @@ Then open http://localhost:8000. Opening the HTML files directly does not work, 
    { "slug": "my-topic", "title": "My Topic", "summary": "One line.", "references": [ { "label": "CAS: ..." } ] }
    ```
 
-### Add a quantity to the computed-vs-measured tables
-Add to `data/quantities.json` (`kind` is `design`, `measured` or `inferred`):
+### Add a glossary entry
+Add to `data/glossary.json` (`kind` is `design`, `measured` or `inferred`). Every word in `terms` is linked automatically in the chapters (first occurrence per section) and shows the entry in a pop-up:
 ```json
-{ "chapter": "transverse", "name": "Beta function", "symbol": "\\beta(s)", "unit": "m", "formula": "\\beta=\\langle u^2\\rangle/\\varepsilon", "kind": "inferred", "how": "K-modulation, quad scan..." }
+{ "id": "beta-function", "chapter": "transverse", "name": "Beta function", "symbol": "\\beta(s)", "unit": "m",
+  "formula": "\\beta=\\langle u^2\\rangle/\\varepsilon", "kind": "inferred",
+  "desc": "Lattice function giving the local amplitude of the betatron oscillation.",
+  "how": "K-modulation, quad scan...", "terms": ["beta function", "β-function"] }
 ```
 In JSON, every LaTeX backslash is written twice.
+
+### Figures
+Theory figures are SVGs in `assets/img/theory/`, computed from the chapter equations by `tests/make_theory_figures.py` and `tests/make_chapter_figures.py` (`python tests/make_chapter_figures.py` regenerates them). In a chapter: `![alt text](assets/img/theory/name.svg)` followed by an italic caption paragraph.
 
 ### Add a lab preset
 Easiest way: build the line in the Lab, press **Download line (JSON)**, and paste the `beam` and `elements` into a new entry of `data/lab-presets.json` with an `id`, `name` and `description`.

@@ -42,7 +42,29 @@ $$
 
 The uncertainty on $\beta$ (beta-beating!) goes straight into $\varepsilon$.
 
-**Quadrupole scan:** vary one quad strength $k$, record $\sigma^2$ downstream on a screen. With thin lens and drift $L$ to the screen, $\sigma^2$ is a parabola in $k$; its three coefficients give $\Sigma_{11}, \Sigma_{12}, \Sigma_{22}$ at the quad, hence $\varepsilon$, $\beta$ and $\alpha$ without needing to trust the upstream model.
+**Quadrupole scan.** Vary one quadrupole (thin lens, strength $q = kL$) and record the beam size on a screen a drift $L$ downstream. The matrix from the quad to the screen is
+
+$$
+M(q) = \begin{pmatrix}1 & L\\0 & 1\end{pmatrix}\begin{pmatrix}1 & 0\\-q & 1\end{pmatrix} = \begin{pmatrix}1 - Lq & L\\ -q & 1\end{pmatrix}
+$$
+
+and $\sigma^2 = (M\Sigma_0M^T)_{11}$ with $\Sigma_0$ the unknown beam matrix at the quad. Multiplying out:
+
+$$
+\sigma^2(q) = \underbrace{L^2\Sigma_{11}}_{c_2}\,q^2 \;\underbrace{-\,2L\left(\Sigma_{11} + L\Sigma_{12}\right)}_{c_1}\,q \;+\; \underbrace{\Sigma_{11} + 2L\Sigma_{12} + L^2\Sigma_{22}}_{c_0}
+$$
+
+a **parabola** in $q$. Fit $c_2, c_1, c_0$ to the measured points and invert:
+
+$$
+\Sigma_{11} = \frac{c_2}{L^2},\qquad \Sigma_{12} = -\frac{c_1 + 2L\Sigma_{11}}{2L^2},\qquad \Sigma_{22} = \frac{c_0 - \Sigma_{11} - 2L\Sigma_{12}}{L^2}
+$$
+
+then $\varepsilon = \sqrt{\det\Sigma_0}$, $\beta = \Sigma_{11}/\varepsilon$, $\alpha = -\Sigma_{12}/\varepsilon$. No upstream model is needed: only the quad calibration and the drift length.
+
+![Simulated quadrupole scan and parabola fit](assets/img/theory/quad-scan.svg)
+
+*Fifteen points with 4% noise are enough to recover ε and β within a few percent. The scan must cross the minimum, and the minimum should not be so small that it is below the screen resolution.*
 
 **Multi-screen method:** three or more profile monitors at known phase advances; solve $\sigma_i^2 = (M_i\Sigma_0M_i^T)_{11}$ for $\Sigma_0$.
 

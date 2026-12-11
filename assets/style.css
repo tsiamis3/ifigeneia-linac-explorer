@@ -148,3 +148,22 @@ code, pre { font-family: var(--font-mono); }
 /* figures in theory chapters */
 .theory-body img { display: block; margin: 1.2rem auto .3rem; width: 100%; max-width: 860px; background: #fff; border: 2px solid var(--border); border-radius: 4px; padding: 6px; }
 .theory-body p:has(> img) + p { font-size: .9rem; color: var(--muted); max-width: 860px; margin: 0 auto 1.2rem; }
+
+/* glossary links, pop-ups and page */
+a.gl-term { color: inherit; text-decoration: underline dotted var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; cursor: help; }
+a.gl-term:hover { color: var(--accent); }
+.gl-pop { position: fixed; z-index: 50; background: var(--panel); color: var(--panel-fg); border: var(--border-w) solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: .6rem .8rem; font-size: .92rem; line-height: 1.45; }
+.gl-pop p { margin: .35rem 0; }
+.gl-pop-head { font-size: 1rem; }
+.gl-pop-formula { overflow-x: auto; }
+.glossary-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.glossary-chips a.gl-term { border: 1px solid var(--border); border-radius: 999px; padding: .25rem .7rem; text-decoration: none; font-size: .9rem; background: rgba(255,255,255,.4); }
+.gl-search { width: 100%; min-height: 44px; font: inherit; padding: .4rem .7rem; margin-bottom: .6rem; border: var(--border-w) solid var(--border); border-radius: var(--radius); }
+.gl-entry { border-bottom: 1px dashed var(--border); padding: .6rem 0; scroll-margin-top: 5rem; }
+.gl-entry h3 { margin: .2rem 0; font-family: var(--font-body); text-transform: none; letter-spacing: 0; }
+.gl-entry p { margin: .3rem 0; }
+.gl-formula { overflow-x: auto; }
+.gl-target { background: rgba(242,183,5,.25); outline: 3px solid var(--accent-2); outline-offset: 4px; }
+.katex-display, .mat-tex, .gl-formula, .gl-pop-formula { position: relative; }
+.theory-body table, .table-wrap { position: relative; }

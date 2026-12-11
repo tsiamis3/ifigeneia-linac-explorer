@@ -32,6 +32,20 @@ Skew components couple the horizontal and vertical motion; that is why they matt
 
 ## What a quadrupole does
 
+**From field to kick.** Inside a quadrupole $B_y = Gx$, $B_x = Gy$. A particle moving along $s$ with speed $v$ feels $F_x = -qvB_y = -qvGx$ and $F_y = +qvB_x = qvGy$. With $s = vt$ and $p = \gamma m_0 v$ constant,
+
+$$
+x'' = \frac{F_x}{pv} = -\frac{qG}{p}x = -k\,x, \qquad y'' = +k\,y, \qquad k = \frac{G}{B\rho}
+$$
+
+So the quadrupole is a harmonic restoring force in $x$ and an anti-restoring one in $y$: Hill's equation with $K = \pm k$. For a short magnet ($\sqrt{|k|}L \ll 1$) the position barely changes inside, and integrating once gives the angle kick
+
+$$
+\Delta x' = -kL\,x \equiv -\frac{x}{f}
+$$
+
+proportional to the offset: a thin lens with focal length $f = 1/(kL)$.
+
 A quadrupole with gradient $G = \partial B_y/\partial x$ gives a kick proportional to the offset: a lens. Its **normalised strength** is
 
 $$
@@ -56,6 +70,10 @@ so the pair focuses in **both** planes.
 ## Building the field
 
 With iron poles ($\mu_r \gg 1$), the pole surfaces are equipotentials of the scalar potential, so the **pole shape defines the multipole**: flat parallel poles for a dipole, hyperbolae $xy = R^2/2$ for a quadrupole.
+
+![Field lines and ideal pole shapes of a dipole, quadrupole and sextupole](assets/img/theory/multipoles.svg)
+
+*The field of a pure $2n$-pole is $B_y + iB_x \propto (x+iy)^{n-1}$. Its magnitude grows as $r^{n-1}$: constant in a dipole, linear in a quadrupole, quadratic in a sextupole. Iron poles shaped along the equipotentials (red) produce exactly that field: flat poles for the dipole, hyperbolae $2xy = R^2$ for the quadrupole.*
 
 Ampère's law around the magnet gives the excitation current:
 

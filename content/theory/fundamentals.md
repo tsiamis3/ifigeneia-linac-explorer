@@ -21,6 +21,8 @@ $$
 \frac{\Delta \beta}{\beta} = \frac{1}{\gamma^2}\frac{\Delta p}{p}
 $$
 
+Both follow from differentiating the definitions. From $E^2 = (pc)^2 + (m_0c^2)^2$: $E\,dE = c^2 p\,dp$, so $\dfrac{dp}{p} = \dfrac{E^2}{(pc)^2}\dfrac{dE}{E} = \dfrac{1}{\beta^2}\dfrac{dE}{E}$. From $p = m_0c\,\beta\gamma$ and $\gamma = (1-\beta^2)^{-1/2}$: $d(\beta\gamma) = \gamma^3 d\beta$, so $\dfrac{dp}{p} = \gamma^2\dfrac{d\beta}{\beta}$.
+
 The second one is why **velocity still changes** in low-energy hadron linacs (a 3 MeV proton has $\beta \approx 0.08$) but **not** for electrons above a few MeV ($\beta \to 1$). It decides the cell lengths of a drift-tube linac and the existence of transition in rings.
 
 | Particle | $m_0c^2$ [MeV] | $T$ for $\beta = 0.5$ |
@@ -28,6 +30,10 @@ The second one is why **velocity still changes** in low-energy hadron linacs (a 
 | electron | 0.511 | 0.079 MeV |
 | proton | 938.272 | 145 MeV |
 | deuteron | 1875.613 | 290 MeV |
+
+![Velocity versus kinetic energy for electrons, protons and deuterons](assets/img/theory/beta-vs-energy.svg)
+
+*$\beta(T)$ on a log scale. The vertical lines mark the energy range of a compact hadron linac (source, RFQ, DTL): there the proton velocity changes by a factor of ~25, which is why every linac cell is built for one specific $\beta$.*
 
 For ions, energy is usually quoted **per nucleon**, $T/A$, and the charge is $q = Ze$ with $Z$ the charge state (not necessarily the atomic number).
 
@@ -49,6 +55,8 @@ B\rho = \frac{p}{q}
 \qquad\Longrightarrow\qquad
 B\rho\,[\mathrm{T\,m}] \approx 3.3356\,\frac{p\,[\mathrm{GeV}/c]}{Z}
 $$
+
+**Derivation.** For motion perpendicular to $\vec B$, $|\vec v\times\vec B| = vB$ and $d\vec p/dt$ only turns the momentum: $|d\vec p/dt| = p\,v/\rho$ (the momentum vector rotates at the angular rate $v/\rho$). Equating, $qvB = pv/\rho$, so $B\rho = p/q$. With $p$ in GeV/c, $p\,[\mathrm{kg\,m/s}] = p\,[\mathrm{GeV}/c]\times 10^9 e/c$, giving $B\rho = 10^9\,p/(c\,Z) = 3.3356\,p/Z$ T·m.
 
 $B\rho$ tells you how hard the beam is to bend. Magnet strengths are always normalised to it, so the same lattice works at any energy if all fields scale with $p$.
 

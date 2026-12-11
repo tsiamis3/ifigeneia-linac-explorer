@@ -1,0 +1,949 @@
+[
+ {
+  "id": "achromat",
+  "chapter": "transverse",
+  "name": "Achromat",
+  "symbol": "D=D'=0",
+  "kind": "design",
+  "desc": "Bending section that leaves no dispersion at its exit.",
+  "how": "Design; checked by measuring D after it.",
+  "terms": [
+   "achromat",
+   "achromats",
+   "dispersion suppressor",
+   "dispersion suppressors"
+  ]
+ },
+ {
+  "id": "adiabatic-damping",
+  "chapter": "transverse",
+  "name": "Adiabatic damping",
+  "symbol": "\\varepsilon_2=\\varepsilon_1p_1/p_2",
+  "kind": "design",
+  "desc": "Shrinking of the geometric emittance during acceleration because u′ = p_u/p.",
+  "how": "Seen as smaller geometric emittance at higher energy with constant ε_n.",
+  "terms": [
+   "adiabatic damping"
+  ]
+ },
+ {
+  "id": "alpha-function",
+  "chapter": "transverse",
+  "name": "Alpha function",
+  "symbol": "\\alpha(s)",
+  "formula": "\\alpha=-\\beta'/2",
+  "kind": "inferred",
+  "desc": "α = −β′/2: tilt of the phase-space ellipse; α>0 converging, α=0 waist, α<0 diverging.",
+  "how": "From the optics model; experimentally from quadrupole scans or multi-screen fits.",
+  "terms": [
+   "alpha function"
+  ]
+ },
+ {
+  "id": "strong-focusing",
+  "chapter": "magnets",
+  "name": "Alternating-gradient focusing",
+  "symbol": "1/f=d/f_0^2",
+  "kind": "design",
+  "desc": "Alternating focusing and defocusing quads give net focusing in both planes.",
+  "how": "Theory.",
+  "terms": [
+   "alternating-gradient",
+   "strong focusing"
+  ]
+ },
+ {
+  "id": "beam-current",
+  "chapter": "fundamentals",
+  "name": "Beam current",
+  "symbol": "I",
+  "unit": "A",
+  "formula": "I=Ze\\dot N",
+  "kind": "measured",
+  "desc": "Charge per unit time carried by the beam; for pulsed beams quote peak and average.",
+  "how": "Beam current transformer (non-destructive) or Faraday cup (destructive, absolute).",
+  "terms": [
+   "beam current",
+   "average current"
+  ]
+ },
+ {
+  "id": "blm",
+  "chapter": "instrumentation",
+  "name": "Beam losses",
+  "symbol": "BLM",
+  "unit": "Gy/s",
+  "kind": "measured",
+  "desc": "Beam loss monitors measure radiation from lost particles along the machine.",
+  "how": "Ionisation chambers, scintillators or diamond detectors along the machine.",
+  "terms": [
+   "beam loss monitor",
+   "beam loss monitors",
+   "BLM",
+   "BLMs"
+  ]
+ },
+ {
+  "id": "orbit",
+  "chapter": "transverse",
+  "name": "Beam position / orbit",
+  "symbol": "\\bar x,\\ \\bar y",
+  "unit": "m",
+  "kind": "measured",
+  "desc": "Centroid of the beam relative to the design trajectory.",
+  "how": "Beam position monitors (button, stripline, cavity) at each quadrupole.",
+  "terms": [
+   "orbit",
+   "beam position"
+  ]
+ },
+ {
+  "id": "beam-power",
+  "chapter": "fundamentals",
+  "name": "Beam power",
+  "symbol": "P",
+  "unit": "W",
+  "formula": "P=I\\,T/Z",
+  "kind": "inferred",
+  "desc": "Energy per unit time carried by the beam, P = I·T/Z. Sets target cooling and shielding.",
+  "how": "From measured current × energy; checked calorimetrically on a beam dump or target (coolant flow × temperature rise).",
+  "terms": [
+   "beam power"
+  ]
+ },
+ {
+  "id": "beam-size",
+  "chapter": "transverse",
+  "name": "Beam size",
+  "symbol": "\\sigma_x,\\ \\sigma_y",
+  "unit": "m",
+  "formula": "\\sigma=\\sqrt{\\varepsilon\\beta+D^2\\sigma_\\delta^2}",
+  "kind": "measured",
+  "desc": "RMS width σ = √(εβ + D²σ_δ²).",
+  "how": "Screens (scintillator, OTR), SEM grids, wire scanners, IPMs, synchrotron-light monitors.",
+  "terms": [
+   "beam size",
+   "beam sizes"
+  ]
+ },
+ {
+  "id": "waist",
+  "chapter": "transverse",
+  "name": "Beam waist",
+  "symbol": "\\alpha=0",
+  "formula": "\\beta=\\beta^*+s^2/\\beta^*",
+  "kind": "design",
+  "desc": "Point where the beam is smallest and the ellipse upright.",
+  "how": "Located with screens / wire scanners at several positions.",
+  "terms": [
+   "waist"
+  ]
+ },
+ {
+  "id": "beta-function",
+  "chapter": "transverse",
+  "name": "Beta function",
+  "symbol": "\\beta(s)",
+  "unit": "m",
+  "formula": "\\beta=\\langle u^2\\rangle/\\varepsilon",
+  "kind": "inferred",
+  "desc": "β(s): lattice function giving the local amplitude √(εβ) and wavelength of the betatron oscillation. Large β = wide beam, slow phase advance.",
+  "how": "Calculated by the optics model. Measured by K-modulation (ΔQ = βΔkL/4π), by phase advance between BPMs (turn-by-turn), or by quadrupole scans in transfer lines.",
+  "terms": [
+   "beta function",
+   "beta-function",
+   "β-function",
+   "amplitude function"
+  ]
+ },
+ {
+  "id": "beta-beating",
+  "chapter": "imperfections",
+  "name": "Beta-beating",
+  "symbol": "\\Delta\\beta/\\beta",
+  "kind": "inferred",
+  "desc": "Relative deviation Δβ/β of the real β from the design, caused by gradient errors.",
+  "how": "Measured β (phase advance or K-modulation) compared with the model.",
+  "terms": [
+   "beta-beating",
+   "beta-beat",
+   "beta beating"
+  ]
+ },
+ {
+  "id": "betatron",
+  "chapter": "transverse",
+  "name": "Betatron oscillation",
+  "symbol": "u=\\sqrt{\\varepsilon\\beta}\\cos\\phi",
+  "kind": "design",
+  "desc": "Transverse oscillation of a particle around the design orbit.",
+  "how": "Seen as turn-by-turn BPM signals after a kick.",
+  "terms": [
+   "betatron oscillations",
+   "betatron oscillation",
+   "betatron"
+  ]
+ },
+ {
+  "id": "bpm",
+  "chapter": "instrumentation",
+  "name": "BPM reading",
+  "symbol": "x",
+  "formula": "x\\approx\\frac1S\\frac{V_A-V_B}{V_A+V_B}",
+  "kind": "measured",
+  "desc": "Beam position monitor: electrodes whose signal difference gives the beam position.",
+  "how": "Electrode signals; requires calibration of S and electrical offset (beam-based alignment).",
+  "terms": [
+   "BPM",
+   "BPMs",
+   "beam position monitor",
+   "beam position monitors"
+  ]
+ },
+ {
+  "id": "rf-bucket",
+  "chapter": "longitudinal",
+  "name": "Bucket height / acceptance",
+  "symbol": "(\\Delta E/E)_{max}",
+  "kind": "design",
+  "desc": "Region of longitudinal phase space where particles are captured by the RF; its half-height is the momentum acceptance of the RF.",
+  "how": "Calculated from RF voltage, harmonic number and η; probed indirectly by losses when the voltage is reduced.",
+  "terms": [
+   "bucket",
+   "RF bucket",
+   "separatrix"
+  ]
+ },
+ {
+  "id": "bunch-length",
+  "chapter": "longitudinal",
+  "name": "Bunch length",
+  "symbol": "\\sigma_t",
+  "unit": "s",
+  "kind": "measured",
+  "desc": "Longitudinal rms extent of a bunch, in time σ_t or length σ_z = βcσ_t.",
+  "how": "Wall-current monitor, streak camera, bunch-shape monitor, RF deflecting cavity.",
+  "terms": [
+   "bunch length"
+  ]
+ },
+ {
+  "id": "cavity-voltage",
+  "chapter": "longitudinal",
+  "name": "Cavity voltage",
+  "symbol": "V_0",
+  "unit": "V",
+  "kind": "measured",
+  "desc": "Peak voltage V₀ across the RF gap or cavity.",
+  "how": "RF pick-up antenna in the cavity (calibrated); beam-based via synchrotron tune.",
+  "terms": [
+   "cavity voltage",
+   "RF voltage"
+  ]
+ },
+ {
+  "id": "chromaticity",
+  "chapter": "imperfections",
+  "name": "Chromaticity",
+  "symbol": "\\xi",
+  "formula": "\\xi=\\Delta Q/\\delta",
+  "kind": "inferred",
+  "desc": "ξ = ΔQ/δ: tune change with momentum; natural value negative, corrected with sextupoles.",
+  "how": "Tune measured at several RF frequencies (rings) or energies.",
+  "terms": [
+   "chromaticity"
+  ]
+ },
+ {
+  "id": "closed-orbit",
+  "chapter": "imperfections",
+  "name": "Closed-orbit distortion",
+  "symbol": "\\Delta x_{co}",
+  "unit": "m",
+  "kind": "measured",
+  "desc": "Deviation of the periodic (closed) orbit from the design orbit caused by dipole errors.",
+  "how": "BPMs; corrected with dipole correctors through the response matrix.",
+  "terms": [
+   "closed orbit",
+   "closed-orbit distortion",
+   "orbit distortion"
+  ]
+ },
+ {
+  "id": "coupling",
+  "chapter": "imperfections",
+  "name": "Coupling",
+  "symbol": "|C^-|",
+  "kind": "measured",
+  "desc": "Mixing of horizontal and vertical motion from skew fields; measured by the closest tune approach |C⁻|.",
+  "how": "Closest tune approach: scan the tunes together and measure the minimum separation.",
+  "terms": [
+   "coupling"
+  ]
+ },
+ {
+  "id": "cs-invariant",
+  "chapter": "transverse",
+  "name": "Courant–Snyder invariant",
+  "symbol": "\\gamma u^2+2\\alpha uu'+\\beta u'^2",
+  "formula": "=\\varepsilon",
+  "kind": "design",
+  "desc": "Quantity conserved by each particle in linear optics: the ellipse it moves on.",
+  "how": "Theory.",
+  "terms": [
+   "Courant–Snyder invariant",
+   "invariant"
+  ]
+ },
+ {
+  "id": "curly-h",
+  "chapter": "synchrotron-radiation",
+  "name": "Curly-H function",
+  "symbol": "\\mathcal H",
+  "formula": "\\gamma D^2+2\\alpha DD'+\\beta D'^2",
+  "kind": "design",
+  "desc": "𝓗 = γD² + 2αDD′ + βD′²: dispersion invariant; its average in the dipoles sets the equilibrium emittance.",
+  "how": "Lattice function, from the optics model only.",
+  "terms": [
+   "curly-H",
+   "curly H"
+  ]
+ },
+ {
+  "id": "damping-time",
+  "chapter": "synchrotron-radiation",
+  "name": "Damping times",
+  "symbol": "\\tau_{x,y,E}",
+  "unit": "s",
+  "formula": "\\tau_i=\\frac{2}{J_i}\\frac{ET_0}{U_0}",
+  "kind": "inferred",
+  "desc": "Time constants τ_x,y,E of radiation damping: τ = (2/J)·E·T₀/U₀.",
+  "how": "Calculated; measured from the decay of coherent oscillations after a kick (turn-by-turn BPMs).",
+  "terms": [
+   "damping time",
+   "damping times",
+   "radiation damping"
+  ]
+ },
+ {
+  "id": "dipole-field",
+  "chapter": "magnets",
+  "name": "Dipole field",
+  "symbol": "B_0",
+  "unit": "T",
+  "formula": "B_0=B\\rho/\\rho",
+  "kind": "measured",
+  "desc": "Uniform vertical field that bends the reference orbit, B₀ = Bρ/ρ.",
+  "how": "Designed from Bρ and bending radius; measured on the bench (Hall probe, rotating coil, NMR) and monitored by the power-converter current through the transfer function.",
+  "terms": [
+   "dipole field"
+  ]
+ },
+ {
+  "id": "dispersion",
+  "chapter": "transverse",
+  "name": "Dispersion",
+  "symbol": "D(s)",
+  "unit": "m",
+  "formula": "D''+KD=1/\\rho",
+  "kind": "inferred",
+  "desc": "D(s): orbit offset per unit relative momentum error, x = Dδ. Created by dipoles.",
+  "how": "Model; measured as orbit shift per momentum change, D = Δx/δ (vary beam energy in a line, RF frequency in a ring).",
+  "terms": [
+   "dispersion",
+   "dispersion function"
+  ]
+ },
+ {
+  "id": "dynamic-aperture",
+  "chapter": "imperfections",
+  "name": "Dynamic aperture",
+  "symbol": "A_{dyn}",
+  "kind": "inferred",
+  "desc": "Largest amplitude that stays stable over many turns once nonlinear fields are included.",
+  "how": "Tracking simulations; measured by kicking the beam to large amplitudes.",
+  "terms": [
+   "dynamic aperture"
+  ]
+ },
+ {
+  "id": "emittance-growth",
+  "chapter": "luminosity-emittance",
+  "name": "Emittance growth",
+  "symbol": "\\Delta\\varepsilon_n",
+  "unit": "m·rad",
+  "kind": "inferred",
+  "desc": "Increase of ε_n along the accelerator chain; budgeted mechanism by mechanism.",
+  "how": "Compare measured ε_n at successive monitors / machines; each mechanism has a model estimate for the budget.",
+  "terms": [
+   "emittance growth",
+   "blow-up"
+  ]
+ },
+ {
+  "id": "energy-gain",
+  "chapter": "longitudinal",
+  "name": "Energy gain per gap",
+  "symbol": "\\Delta W",
+  "unit": "MeV",
+  "formula": "\\Delta W=qV_0T\\cos\\phi",
+  "kind": "design",
+  "desc": "ΔW = qV₀T cos φ: energy received crossing one RF gap.",
+  "how": "Design; verified by measuring the energy before/after (time of flight or spectrometer) and by RF phase scans.",
+  "terms": [
+   "energy gain"
+  ]
+ },
+ {
+  "id": "energy-loss",
+  "chapter": "synchrotron-radiation",
+  "name": "Energy loss per turn",
+  "symbol": "U_0",
+  "unit": "eV",
+  "formula": "U_0=C_\\gamma E^4/\\rho",
+  "kind": "inferred",
+  "desc": "U₀ = C_γE⁴/ρ: energy radiated per turn as synchrotron radiation (electrons).",
+  "how": "Calculated; checked from the synchronous phase shift (qV₀ sin φ_s = U₀) and the RF power delivered to the beam.",
+  "terms": [
+   "energy loss per turn"
+  ]
+ },
+ {
+  "id": "energy-spread",
+  "chapter": "longitudinal",
+  "name": "Energy spread",
+  "symbol": "\\sigma_\\delta",
+  "formula": "\\sigma_x^2=\\varepsilon\\beta+D^2\\sigma_\\delta^2",
+  "kind": "inferred",
+  "desc": "RMS relative momentum (or energy) deviation σ_δ of the beam.",
+  "how": "Beam size on a screen at high dispersion (spectrometer), with the betatron part subtracted.",
+  "terms": [
+   "energy spread",
+   "momentum spread"
+  ]
+ },
+ {
+  "id": "equilibrium-emittance",
+  "chapter": "synchrotron-radiation",
+  "name": "Equilibrium emittance",
+  "symbol": "\\varepsilon_x",
+  "unit": "m·rad",
+  "formula": "\\varepsilon_x=C_q\\frac{\\gamma^2}{J_x}\\frac{\\langle\\mathcal H/\\rho^3\\rangle}{\\langle1/\\rho^2\\rangle}",
+  "kind": "inferred",
+  "desc": "Emittance reached in an electron ring when radiation damping balances quantum excitation.",
+  "how": "Design; measured with synchrotron-light monitors (imaging or interferometry, X-ray pinhole) with known β.",
+  "terms": [
+   "equilibrium emittance"
+  ]
+ },
+ {
+  "id": "field-harmonics",
+  "chapter": "magnets",
+  "name": "Field harmonics",
+  "symbol": "b_n,\\ a_n",
+  "unit": "10⁻⁴",
+  "formula": "B_y+iB_x=B_{ref}\\sum(b_n+ia_n)(z/r_0)^{n-1}",
+  "kind": "measured",
+  "desc": "Coefficients b_n (normal) and a_n (skew) of the multipole expansion, in units of 10⁻⁴ of the main field at r₀.",
+  "how": "Rotating-coil measurement on the bench; tolerances come from the design (dynamic aperture studies).",
+  "terms": [
+   "multipole",
+   "harmonics",
+   "skew"
+  ]
+ },
+ {
+  "id": "fodo",
+  "chapter": "transverse",
+  "name": "FODO cell",
+  "symbol": "\\sin(\\mu/2)=L/2f",
+  "kind": "design",
+  "desc": "Focusing quad, drift, defocusing quad, drift: the basic periodic focusing structure.",
+  "how": "Design.",
+  "terms": [
+   "FODO"
+  ]
+ },
+ {
+  "id": "emittance",
+  "chapter": "transverse",
+  "name": "Geometric emittance",
+  "symbol": "\\varepsilon",
+  "unit": "m·rad",
+  "formula": "\\varepsilon=\\sqrt{\\det\\Sigma}",
+  "kind": "inferred",
+  "desc": "Area/π of the phase-space ellipse occupied by the beam; for a beam, ε_rms = √det Σ. A property of the beam, conserved by linear optics at constant energy.",
+  "how": "Never read directly: profile monitor σ combined with known β (σ²/β), or a quad scan / multi-screen fit, or a slit/pepper-pot at low energy.",
+  "terms": [
+   "emittance",
+   "geometric emittance",
+   "rms emittance"
+  ]
+ },
+ {
+  "id": "harmonic",
+  "chapter": "longitudinal",
+  "name": "Harmonic number",
+  "symbol": "h",
+  "formula": "f_{RF}=h\\,f_{rev}",
+  "kind": "design",
+  "desc": "Number of RF periods per revolution = maximum number of bunches.",
+  "how": "Design choice.",
+  "terms": [
+   "harmonic number"
+  ]
+ },
+ {
+  "id": "hill",
+  "chapter": "transverse",
+  "name": "Hill's equation",
+  "symbol": "u''+K(s)u=0",
+  "kind": "design",
+  "desc": "Linear equation of transverse motion with an s-dependent focusing K(s); its solutions are betatron oscillations.",
+  "how": "Theory.",
+  "terms": [
+   "Hill's equation"
+  ]
+ },
+ {
+  "id": "ibs",
+  "chapter": "ibs-touschek",
+  "name": "IBS growth rates",
+  "symbol": "1/T_{x,y,p}",
+  "unit": "s⁻¹",
+  "kind": "inferred",
+  "desc": "Intra-beam scattering: many small-angle collisions inside a bunch that slowly grow emittance and energy spread.",
+  "how": "Calculated (Piwinski, Bjorken–Mtingwa) along the lattice; measured as emittance and bunch-length growth over time vs. intensity.",
+  "terms": [
+   "intra-beam scattering",
+   "IBS"
+  ]
+ },
+ {
+  "id": "k-modulation",
+  "chapter": "instrumentation",
+  "name": "K-modulation",
+  "symbol": "\\Delta Q=\\beta\\Delta kL/4\\pi",
+  "kind": "inferred",
+  "desc": "Measure β at a quadrupole from the tune shift when its strength is changed.",
+  "how": "Tune measurement + one powered quadrupole.",
+  "terms": [
+   "K-modulation"
+  ]
+ },
+ {
+  "id": "kinetic-energy",
+  "chapter": "fundamentals",
+  "name": "Kinetic energy",
+  "symbol": "T",
+  "unit": "MeV",
+  "formula": "T=(\\gamma-1)m_0c^2",
+  "kind": "inferred",
+  "desc": "Energy of motion, T = E − m₀c². Quoted per nucleon for ions.",
+  "how": "Set by the design. Measured with a spectrometer dipole (field + position on a screen), by time-of-flight between two pick-ups (low-energy hadrons), or from the dipole current that centres the beam.",
+  "terms": [
+   "kinetic energy"
+  ]
+ },
+ {
+  "id": "luminosity",
+  "chapter": "luminosity-emittance",
+  "name": "Luminosity",
+  "symbol": "\\mathcal L",
+  "unit": "cm⁻²s⁻¹",
+  "formula": "\\frac{N_b^2n_bf_{rev}\\gamma_r}{4\\pi\\varepsilon_n\\beta^*}F",
+  "kind": "inferred",
+  "desc": "𝓛: collision rate per unit cross-section; event rate = 𝓛σ.",
+  "how": "Calculated from beam parameters; measured by the experiments from the rate of a reference process with known σ, calibrated by van der Meer scans.",
+  "terms": [
+   "luminosity"
+  ]
+ },
+ {
+  "id": "magnetic-rigidity",
+  "chapter": "fundamentals",
+  "name": "Magnetic rigidity",
+  "symbol": "B\\rho",
+  "unit": "T·m",
+  "formula": "B\\rho=p/q",
+  "kind": "design",
+  "desc": "Bρ = p/q: the field × bending radius needed to bend the particle. All magnet strengths are normalised to it.",
+  "how": "Calculated from momentum and charge state; fixes every magnet setting.",
+  "terms": [
+   "magnetic rigidity",
+   "rigidity"
+  ]
+ },
+ {
+  "id": "matching",
+  "chapter": "transverse",
+  "name": "Matching",
+  "symbol": "\\beta,\\alpha,D,D'",
+  "kind": "design",
+  "desc": "Choosing quadrupole strengths so that the optics functions take required values at given points.",
+  "how": "Done numerically (MAD-X, Xsuite, TRACE3D, TRAVEL).",
+  "terms": [
+   "matching",
+   "matched"
+  ]
+ },
+ {
+  "id": "mismatch",
+  "chapter": "transverse",
+  "name": "Mismatch factor",
+  "symbol": "B_{mag}",
+  "formula": "\\tfrac12(\\beta_0\\gamma_m-2\\alpha_0\\alpha_m+\\gamma_0\\beta_m)",
+  "kind": "inferred",
+  "desc": "B_mag ≥ 1: emittance growth after filamentation when the beam ellipse differs from the lattice ellipse.",
+  "how": "From measured Twiss parameters (quad scan / multi-screen) compared with the design values.",
+  "terms": [
+   "mismatch",
+   "mismatched",
+   "filamentation"
+  ]
+ },
+ {
+  "id": "momentum-acceptance",
+  "chapter": "ibs-touschek",
+  "name": "Momentum acceptance",
+  "symbol": "\\delta_{acc}",
+  "kind": "inferred",
+  "desc": "Largest δ a particle may have and still survive (RF bucket or dynamic/physical aperture).",
+  "how": "Tracking (dynamic) + RF bucket; probed by lifetime vs RF voltage.",
+  "terms": [
+   "momentum acceptance"
+  ]
+ },
+ {
+  "id": "momentum-compaction",
+  "chapter": "longitudinal",
+  "name": "Momentum compaction",
+  "symbol": "\\alpha_c",
+  "formula": "\\alpha_c=\\frac1C\\oint D/\\rho\\,ds",
+  "kind": "inferred",
+  "desc": "α_c = (ΔC/C)/δ: relative path-length change per momentum error in a ring.",
+  "how": "Model; measured from the orbit/path-length change vs RF frequency, or from Q_s.",
+  "terms": [
+   "momentum compaction"
+  ]
+ },
+ {
+  "id": "normalised-emittance",
+  "chapter": "transverse",
+  "name": "Normalised emittance",
+  "symbol": "\\varepsilon_n",
+  "unit": "m·rad",
+  "formula": "\\varepsilon_n=\\beta_r\\gamma_r\\,\\varepsilon",
+  "kind": "inferred",
+  "desc": "ε_n = βγ·ε: conserved also during acceleration; the right quantity to compare between machines.",
+  "how": "From the measured geometric emittance and the beam energy. The quantity to compare between machines.",
+  "terms": [
+   "normalised emittance",
+   "normalized emittance"
+  ]
+ },
+ {
+  "id": "quad-strength",
+  "chapter": "magnets",
+  "name": "Normalised quad strength",
+  "symbol": "k",
+  "unit": "m⁻²",
+  "formula": "k=G/B\\rho",
+  "kind": "design",
+  "desc": "k = G/Bρ [m⁻²], the strength the optics feels; a thin quad has focal length 1/f = kL.",
+  "how": "Calculated from gradient and rigidity; the optics codes work in k.",
+  "terms": [
+   "focusing strength",
+   "quadrupole strength",
+   "focal length"
+  ]
+ },
+ {
+  "id": "response-matrix",
+  "chapter": "imperfections",
+  "name": "Orbit response matrix",
+  "symbol": "R_{ij}",
+  "formula": "R_{ij}=\\partial x_i/\\partial\\theta_j",
+  "kind": "measured",
+  "desc": "R_ij = ∂x_i/∂θ_j: orbit change at each BPM per corrector kick; used for orbit correction and optics fits (LOCO).",
+  "how": "Kick each corrector, record all BPMs. Fitting it (LOCO) also yields gradient errors and BPM calibrations.",
+  "terms": [
+   "response matrix"
+  ]
+ },
+ {
+  "id": "particle-flux",
+  "chapter": "fundamentals",
+  "name": "Particle flux",
+  "symbol": "\\dot N",
+  "unit": "s⁻¹",
+  "formula": "\\dot N=I/(Ze)",
+  "kind": "inferred",
+  "desc": "Particles per second, Ṅ = I/(Ze).",
+  "how": "From the measured current and the known charge state.",
+  "terms": [
+   "particle flux",
+   "flux"
+  ]
+ },
+ {
+  "id": "phase-advance",
+  "chapter": "transverse",
+  "name": "Phase advance",
+  "symbol": "\\Delta\\psi",
+  "unit": "rad",
+  "formula": "\\psi=\\int ds/\\beta",
+  "kind": "inferred",
+  "desc": "ψ = ∫ds/β: how far the betatron oscillation has progressed between two points.",
+  "how": "Model; measured from turn-by-turn BPM data (rings) or from the response of downstream BPMs to a corrector kick (lines).",
+  "terms": [
+   "phase advance"
+  ]
+ },
+ {
+  "id": "phase-stability",
+  "chapter": "longitudinal",
+  "name": "Phase stability",
+  "symbol": "\\phi_s",
+  "kind": "design",
+  "desc": "Early/late particles receive less/more energy so they oscillate around the synchronous particle instead of drifting away.",
+  "how": "Theory; seen as bunching.",
+  "terms": [
+   "phase stability",
+   "phase focusing"
+  ]
+ },
+ {
+  "id": "slip-factor",
+  "chapter": "longitudinal",
+  "name": "Phase-slip factor",
+  "symbol": "\\eta",
+  "formula": "\\eta=\\alpha_c-1/\\gamma^2",
+  "kind": "design",
+  "desc": "Relative change of revolution time per relative momentum error.",
+  "how": "From α_c and γ; measured via Q_s.",
+  "terms": [
+   "slip factor",
+   "phase-slip factor"
+  ]
+ },
+ {
+  "id": "quadrupole-gradient",
+  "chapter": "magnets",
+  "name": "Quadrupole gradient",
+  "symbol": "G",
+  "unit": "T/m",
+  "formula": "G=\\partial B_y/\\partial x",
+  "kind": "measured",
+  "desc": "G = ∂B_y/∂x: field rising linearly with offset; focuses in one plane, defocuses in the other.",
+  "how": "Bench measurement with rotating coils (integrated gradient vs. current); in operation set via the current.",
+  "terms": [
+   "gradient"
+  ]
+ },
+ {
+  "id": "quad-scan",
+  "chapter": "instrumentation",
+  "name": "Quadrupole scan",
+  "symbol": "\\sigma^2(k)",
+  "kind": "inferred",
+  "desc": "Vary a quad, record the beam size downstream; the parabola σ²(k) gives ε, β, α.",
+  "how": "Screen or wire scanner + one quadrupole.",
+  "terms": [
+   "quadrupole scan",
+   "quad scan",
+   "quad scans"
+  ]
+ },
+ {
+  "id": "relativistic-factors",
+  "chapter": "fundamentals",
+  "name": "Relativistic factors",
+  "symbol": "\\beta,\\ \\gamma",
+  "formula": "\\gamma=1+T/m_0c^2",
+  "kind": "design",
+  "desc": "γ = E/m₀c² (Lorentz factor) and β = v/c. βγ = p/m₀c is the normalised momentum.",
+  "how": "Calculated from the energy; not measured independently (β follows from time-of-flight).",
+  "terms": [
+   "Lorentz factor",
+   "relativistic factor",
+   "normalised momentum"
+  ]
+ },
+ {
+  "id": "resonance",
+  "chapter": "imperfections",
+  "name": "Resonance",
+  "symbol": "mQ_x+nQ_y=p",
+  "kind": "design",
+  "desc": "Tune condition where small errors add up turn after turn and amplitudes grow.",
+  "how": "Avoided by choosing the working point; seen as losses when tunes cross lines.",
+  "terms": [
+   "resonance",
+   "resonances",
+   "working point"
+  ]
+ },
+ {
+  "id": "sextupole",
+  "chapter": "magnets",
+  "name": "Sextupole",
+  "symbol": "B_y=\\tfrac12G'(x^2-y^2)",
+  "kind": "design",
+  "desc": "Nonlinear magnet that gives off-momentum particles extra focusing where D ≠ 0: corrects chromaticity.",
+  "how": "Bench measurement; chromaticity measurement in operation.",
+  "terms": [
+   "sextupole",
+   "sextupoles"
+  ]
+ },
+ {
+  "id": "space-charge",
+  "chapter": "luminosity-emittance",
+  "name": "Space charge",
+  "symbol": "\\propto 1/\\beta^2\\gamma^3",
+  "kind": "design",
+  "desc": "Self-repulsion of the beam's own charge; strongest for intense, low-energy hadron beams.",
+  "how": "Simulation (multi-particle codes); seen as tune spread and emittance growth.",
+  "terms": [
+   "space charge"
+  ]
+ },
+ {
+  "id": "stability",
+  "chapter": "transverse",
+  "name": "Stability of a cell",
+  "symbol": "|\\mathrm{Tr}\\,M|",
+  "formula": "|\\mathrm{Tr}\\,M|<2",
+  "kind": "design",
+  "desc": "A periodic cell is stable when |Tr M| < 2, i.e. the phase advance per cell is real.",
+  "how": "Pure design criterion from the transfer matrix; violated stability shows up as beam loss.",
+  "terms": [
+   "stability criterion",
+   "stable cell",
+   "stability condition"
+  ]
+ },
+ {
+  "id": "synchronous-phase",
+  "chapter": "longitudinal",
+  "name": "Synchronous phase",
+  "symbol": "\\phi_s",
+  "unit": "deg",
+  "kind": "inferred",
+  "desc": "RF phase seen by the reference particle; must sit on the slope that gives phase focusing.",
+  "how": "Set by the RF; calibrated with a phase scan (energy or beam-induced signal vs. cavity phase).",
+  "terms": [
+   "synchronous phase"
+  ]
+ },
+ {
+  "id": "synchrotron-tune",
+  "chapter": "longitudinal",
+  "name": "Synchrotron tune",
+  "symbol": "Q_s",
+  "kind": "measured",
+  "desc": "Q_s: number of longitudinal (synchrotron) oscillations per turn, usually ≪ 1.",
+  "how": "Spectrum of longitudinal (phase) or horizontal BPM signals at a dispersive location.",
+  "terms": [
+   "synchrotron tune",
+   "synchrotron oscillation",
+   "synchrotron oscillations"
+  ]
+ },
+ {
+  "id": "target-yield",
+  "chapter": "luminosity-emittance",
+  "name": "Target yield",
+  "symbol": "Y",
+  "formula": "Y=\\dot N\\int n\\,\\sigma(E)\\,dx",
+  "kind": "inferred",
+  "desc": "Number of product nuclei made per second in a target: flux × areal density × cross-section.",
+  "how": "Calculated from flux, target areal density and cross-section; measured by activity of the irradiated target (γ spectroscopy).",
+  "terms": [
+   "yield"
+  ]
+ },
+ {
+  "id": "touschek",
+  "chapter": "ibs-touschek",
+  "name": "Touschek lifetime",
+  "symbol": "\\tau_T",
+  "unit": "s",
+  "kind": "inferred",
+  "desc": "Lifetime limited by single large-angle collisions inside a bunch that push particles outside the momentum acceptance.",
+  "how": "Calculated from the momentum acceptance; measured from the decay of the DCCT current, separated from gas lifetime by varying bunch charge or RF voltage.",
+  "terms": [
+   "Touschek"
+  ]
+ },
+ {
+  "id": "transfer-matrix",
+  "chapter": "transverse",
+  "name": "Transfer matrix",
+  "symbol": "M",
+  "formula": "\\det M=1",
+  "kind": "design",
+  "desc": "Linear map of (u, u′, δ) through an element; a line is the product of its element matrices.",
+  "how": "Model; measured indirectly through the orbit response.",
+  "terms": [
+   "transfer matrix",
+   "transfer matrices"
+  ]
+ },
+ {
+  "id": "ttf",
+  "chapter": "longitudinal",
+  "name": "Transit-time factor",
+  "symbol": "T",
+  "formula": "T\\approx\\frac{\\sin(\\pi g/\\beta\\lambda)}{\\pi g/\\beta\\lambda}",
+  "kind": "design",
+  "desc": "Reduction of the energy gain because the field changes while the particle crosses the gap.",
+  "how": "From cavity field maps; checked by energy measurement.",
+  "terms": [
+   "transit-time factor"
+  ]
+ },
+ {
+  "id": "transition",
+  "chapter": "longitudinal",
+  "name": "Transition energy",
+  "symbol": "\\gamma_t=1/\\sqrt{\\alpha_c}",
+  "kind": "design",
+  "desc": "Energy at which the revolution time stops depending on momentum (η = 0); the stable RF phase flips.",
+  "how": "Model; crossing it is visible as a bunch-length minimum.",
+  "terms": [
+   "transition"
+  ]
+ },
+ {
+  "id": "tune",
+  "chapter": "transverse",
+  "name": "Tune",
+  "symbol": "Q",
+  "formula": "Q=\\mu_{turn}/2\\pi",
+  "kind": "measured",
+  "desc": "Q: number of betatron oscillations per turn in a ring, Q = μ_turn/2π.",
+  "how": "FFT of turn-by-turn BPM data after a kick, or continuous BBQ tune measurement.",
+  "terms": [
+   "tune",
+   "tunes"
+  ]
+ },
+ {
+  "id": "twiss",
+  "chapter": "transverse",
+  "name": "Twiss (Courant–Snyder) parameters",
+  "symbol": "\\alpha,\\ \\beta,\\ \\gamma",
+  "formula": "\\gamma=(1+\\alpha^2)/\\beta",
+  "kind": "design",
+  "desc": "The three lattice functions that give the shape and orientation of the phase-space ellipse at each point.",
+  "how": "Model; measured via β (K-modulation, phase advance) and α (quad scan).",
+  "terms": [
+   "Twiss parameters",
+   "Twiss",
+   "Courant–Snyder parameters",
+   "lattice functions"
+  ]
+ }
+]
