@@ -53,3 +53,16 @@ ok(close(rf.exit.T, 5), 'RF energy gain');
 ok(close(rf.exit.epsNx, 1e-6), 'eps_n conserved through RF: ' + rf.exit.epsNx);
 ok(rf.exit.epsx < bb.x.eps, 'geometric eps damped ' + (rf.exit.epsx/bb.x.eps).toFixed(4) + ' = p0/p1 ' + (bb.p/rf.beam.p).toFixed(4));
 ok(close(rf.exit.sigx, bb.sigma('x')), 'size unchanged at thin gap');
+
+// element matrix reproduces the tracked beam matrix: Σout = M Σin Mᵀ (also through RF and dispersion)
+for (const spec of [{ type: 'quad', L: 0.2, G: 12 }, { type: 'dipole', L: 0.6, angle: 22.5, e1: 11.25, e2: 11.25 }, { type: 'rfgap', V: 1.5, phase: -20, TTF: 0.8 }]) {
+  const bin = new P.Beam({ T: 5, sigmaDelta: 2e-3, x: { beta: 2, alpha: 0.3, D: 0.1, Dp: 0.05 }, y: { beta: 1, alpha: -0.2 } });
+  const el = E.create(spec), tr = new P.Tracker([el]);
+  const { Mx, My, beamOut } = tr.elementMatrices(el, bin);
+  let err = 0;
+  for (const [M, pl] of [[Mx, 'x'], [My, 'y']]) {
+    const pred = P.Mat3.sandwich(M, bin[pl].sigma3(bin.sigmaDelta)), got = beamOut[pl].sigma3(beamOut.sigmaDelta);
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) err = Math.max(err, Math.abs(pred[i][j] - got[i][j]) / (Math.abs(got[i][j]) + 1e-12));
+  }
+  ok(err < 1e-9, spec.type + ': Σout = M Σin Mᵀ (rel. err ' + err.toExponential(1) + ')');
+}

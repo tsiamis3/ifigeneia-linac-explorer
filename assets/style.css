@@ -133,3 +133,15 @@ code, pre { font-family: var(--font-mono); }
 .element:not(.selected) .el-edit { display: none; }
 .element.selected .el-sum { display: none; }
 .el-sum, .el-info { font-size: .85rem; }
+
+/* matrices pop-up */
+.mat-dialog { width: min(960px, 96vw); max-height: 90vh; overflow: auto; padding: 1rem 1.2rem; background: var(--panel); color: var(--panel-fg);
+  border: var(--border-w) solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.mat-dialog::backdrop { background: rgba(0,0,0,.55); }
+.mat-close { position: sticky; top: 0; display: flex; justify-content: flex-end; margin: -.4rem 0 .2rem; z-index: 1; }
+.mat-tex { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
+.mat-dialog h2 { margin-top: 0; }
+.element header .mat-btn { font-weight: 700; background: var(--accent); color: #fff; }
+.method summary { cursor: pointer; font-family: var(--font-head); font-size: 1.3rem; min-height: 44px; display: flex; align-items: center; }
+.method .katex-display { overflow-x: auto; overflow-y: hidden; }
+.katex { text-transform: none; letter-spacing: normal; }

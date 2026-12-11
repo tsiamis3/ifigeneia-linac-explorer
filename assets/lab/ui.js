@@ -99,6 +99,11 @@
           this.load({ name: f.name, description: 'Loaded from ' + f.name, beam: j.beam, elements: j.elements });
         } catch (e) { alert('Could not read this file: ' + e.message); }
       });
+      this.dialog = document.createElement('dialog');
+      this.dialog.className = 'mat-dialog';
+      this.dialog.innerHTML = '<form method="dialog" class="mat-close"><button class="btn" aria-label="Close">✕ Close</button></form><div class="mat-body"></div>';
+      this.dialog.addEventListener('click', e => { if (e.target === this.dialog) this.dialog.close(); });   // click outside closes
+      document.body.append(this.dialog);
       this.renderResultsSkeleton();
       this.load(this.presets[0]);
     }
@@ -170,7 +175,8 @@
           '<header><span><span class="tag">' + (i + 1) + '. ' + S.esc(cls.label) + '</span> ' +
             '<input class="el-name" value="' + S.esc(el.name) + '" aria-label="Element name" style="width:7rem"></span>' +
             '<span><button type="button" data-act="up" title="Move up">↑</button><button type="button" data-act="down" title="Move down">↓</button>' +
-            '<button type="button" data-act="dup" title="Duplicate">⧉</button><button type="button" data-act="del" title="Delete">✕</button></span></header>' +
+            '<button type="button" data-act="dup" title="Duplicate">⧉</button><button type="button" data-act="del" title="Delete">✕</button>' +
+            '<button type="button" class="mat-btn" data-act="mat" title="Transfer matrices and beam matrix">M</button></span></header>' +
           '<div class="el-sum muted">' + cls.params.map(p => S.esc(p.label.split(' (')[0]) + ' ' + fmt(el[p.key]) + (p.unit ? ' ' + p.unit : '')).join(' · ') + '</div>' +
           '<div class="el-edit">' + cls.params.map(p => this.field(p, el[p.key], 'el-in')).join('') + '</div>' +
           '<div class="el-info muted"></div>' +
@@ -195,6 +201,7 @@
           if (a === 'up' && i > 0) { [E[i - 1], E[i]] = [E[i], E[i - 1]]; this.selected = i - 1; }
           if (a === 'down' && i < E.length - 1) { [E[i + 1], E[i]] = [E[i], E[i + 1]]; this.selected = i + 1; }
           if (a === 'dup') { E.splice(i + 1, 0, window.Elements.create(el.toJSON())); this.selected = i + 1; }
+          if (a === 'mat') { this.showMatrices(i); return; }
           if (a === 'del' && E.length > 1) { E.splice(i, 1); this.selected = Math.max(0, i - 1); }
           this.renderElements(); this.update();
         }));
@@ -226,6 +233,51 @@
         phase: new PhasePlot(R.querySelector('.cv-phase')),
       };
       let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => this.update(), 150); });
+    }
+
+    // ---------- pop-up: transfer matrices + beam matrix of one element ----------
+    showMatrices(i) {
+      const S = this.S, el = this.elements[i], cls = el.constructor;
+      const bin = this.res.entryBeams[i];
+      const { Mx, My, beamIn, beamOut } = new Tracker([el]).elementMatrices(el, bin);
+      const Mat3 = window.Physics.Mat3;
+      const num = v => {
+        if (Math.abs(v) < 1e-14) return '0';
+        const a = Math.abs(v);
+        if (a >= 1e-3 && a < 1e5) return (+v.toPrecision(5)).toString();
+        const [m, e] = v.toExponential(3).split('e');
+        return m + '\\times10^{' + (+e) + '}';
+      };
+      const pm = (A, f = 1) => '\\begin{pmatrix}' + A.map(r => r.map(v => num(v * f)).join(' & ')).join('\\\\') + '\\end{pmatrix}';
+      const sig = (b, pl) => b[pl].sigma3(b.sigmaDelta);
+      const plane = (pl, M) => {
+        const s0 = sig(beamIn, pl), s1 = sig(beamOut, pl), pred = Mat3.sandwich(M, s0);
+        let err = 0; for (let a = 0; a < 3; a++) for (let c = 0; c < 3; c++) err = Math.max(err, Math.abs(pred[a][c] - s1[a][c]) / (Math.abs(s1[a][c]) + 1e-30));
+        const P0 = beamIn[pl], P1 = beamOut[pl];
+        const tw = P => [P.beta, P.alpha, P.gamma, P.eps * 1e6, P.D, P.Dp];
+        const t0 = tw(P0), t1 = tw(P1);
+        const names = ['β [m]', 'α', 'γ [1/m]', 'ε [mm·mrad]', 'D [m]', 'D′'];
+        return '<h3>' + pl + ' plane</h3>' +
+          '<p class="muted">Transfer matrix of the whole element, acting on (' + pl + ' [m], ' + pl + '′ [rad], δ); det M = ' + fmt(Mat3.det(M), 6) + '</p>' +
+          '<div class="mat-tex">' + S.tex('M_' + pl + ' = ' + pm(M), true) + '</div>' +
+          '<p class="muted">Beam matrix Σ = ⟨vvᵀ⟩, v = (' + pl + ', ' + pl + '′, δ), in mm, mrad and ‰ (entrance → exit):</p>' +
+          '<div class="mat-tex">' + S.tex('\\Sigma_{\\text{in}} = ' + pm(s0, 1e6) + ',\\quad \\Sigma_{\\text{out}} = M\\,\\Sigma_{\\text{in}}M^{T} = ' + pm(s1, 1e6), true) + '</div>' +
+          '<p class="' + (err < 1e-9 ? 'ok-box' : 'warn-box') + '">' + (err < 1e-9 ? '✓' : '⚠') + ' Check: M Σ<sub>in</sub> Mᵀ reproduces the tracked Σ<sub>out</sub> (max relative difference ' + err.toExponential(1) + ').</p>' +
+          '<div class="table-wrap"><table class="qtable results"><thead><tr><th></th>' + names.map(n => '<th>' + n + '</th>').join('') + '</tr></thead><tbody>' +
+          '<tr><td>entrance</td>' + t0.map(v => '<td class="num">' + fmt(v) + '</td>').join('') + '</tr>' +
+          '<tr><td>exit</td>' + t1.map(v => '<td class="num">' + fmt(v) + '</td>').join('') + '</tr></tbody></table></div>' +
+          '<p class="muted">Twiss from Σ: ε = √det Σ<sub>β</sub>, β = Σ<sub>11</sub>/ε, α = −Σ<sub>12</sub>/ε, γ = Σ<sub>22</sub>/ε (betatron part, i.e. with the dispersion D, D′ removed).</p>';
+      };
+      const params = cls.params.map(p => S.esc(p.label) + ' = ' + fmt(el[p.key]) + (p.unit ? ' ' + p.unit : '')).join(' · ');
+      const info = el.info(bin).map(x => S.esc(x.label) + ' = ' + fmt(x.value) + ' ' + S.esc(x.unit)).join(' · ');
+      this.dialog.querySelector('.mat-body').innerHTML =
+        '<h2>' + (i + 1) + '. ' + S.esc(cls.label) + ' “' + S.esc(el.name) + '”</h2>' +
+        '<p>' + (params || 'No parameters.') + (info ? '<br>' + info : '') + '</p>' +
+        '<p>T: ' + fmt(beamIn.T) + ' → ' + fmt(beamOut.T) + ' MeV · Bρ: ' + fmt(beamIn.Brho) + ' → ' + fmt(beamOut.Brho) + ' T·m · σδ: ' + fmt(beamIn.sigmaDelta * 1e3) + ' → ' + fmt(beamOut.sigmaDelta * 1e3) + ' ‰</p>' +
+        '<h3>Model</h3><div class="mat-tex">' + S.tex(cls.matrixTeX || 'M = I', true) + '</div>' +
+        '<p>' + S.esc(cls.explain || '') + '</p>' +
+        plane('x', Mx) + plane('y', My);
+      this.dialog.showModal();
     }
 
     // ---------- compute + draw ----------

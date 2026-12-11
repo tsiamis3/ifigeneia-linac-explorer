@@ -36,6 +36,8 @@
 
   class Drift extends Element {
     static type = 'drift';
+    static matrixTeX = String.raw`M_x = M_y = \begin{pmatrix}1 & L & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\end{pmatrix}`;
+    static explain = 'Free flight: the position changes by L·u′, the angle does not change.';
     static label = 'Drift';
     static color = '#9aa5b1';
     static params = [{ key: 'L', label: 'Length', unit: 'm', default: 0.5, step: 0.05, min: 0 }];
@@ -47,6 +49,8 @@
 
   class Quadrupole extends Element {
     static type = 'quad';
+    static matrixTeX = String.raw`k = \frac{q\,G}{p},\ \phi = \sqrt{|k|}L:\quad M_{\text{foc}} = \begin{pmatrix}\cos\phi & \frac{\sin\phi}{\sqrt{|k|}} & 0\\ -\sqrt{|k|}\sin\phi & \cos\phi & 0\\ 0&0&1\end{pmatrix},\ \ M_{\text{defoc}} = \begin{pmatrix}\cosh\phi & \frac{\sinh\phi}{\sqrt{|k|}} & 0\\ \sqrt{|k|}\sinh\phi & \cosh\phi & 0\\ 0&0&1\end{pmatrix}`;
+    static explain = 'Thick quadrupole. k > 0 focuses in x and defocuses in y (and vice versa). k = G/Bρ is evaluated at the beam energy at this element, so the same gradient focuses less at higher energy.';
     static label = 'Quadrupole';
     static color = '#c8102e';
     static params = [
@@ -72,6 +76,8 @@
 
   class Dipole extends Element {
     static type = 'dipole';
+    static matrixTeX = String.raw`\theta = L/\rho:\ \ M_x = E(e_2)\begin{pmatrix}\cos\theta & \rho\sin\theta & \rho(1-\cos\theta)\\ -\frac{\sin\theta}{\rho} & \cos\theta & \sin\theta\\ 0&0&1\end{pmatrix}E(e_1),\quad E(e) = \begin{pmatrix}1&0&0\\ \frac{\tan e}{\rho}&1&0\\0&0&1\end{pmatrix}`;
+    static explain = 'Sector dipole with optional edge angles (rectangular dipole: e₁ = e₂ = θ/2). The third column creates dispersion. In y the body is a drift and each edge gives the opposite kick, −tan(e)/ρ (vertical focusing).';
     static label = 'Dipole';
     static color = '#0b5d8c';
     static params = [
@@ -99,6 +105,8 @@
 
   class RFGap extends Element {
     static type = 'rfgap';
+    static matrixTeX = String.raw`\Delta W = |Z|\,V_0\,T\cos\phi,\quad r = \frac{p_0}{p_1}:\quad M_x = M_y = \begin{pmatrix}1&0&0\\0&r&0\\0&0&r\end{pmatrix},\quad \det M = r^2`;
+    static explain = 'Thin accelerating gap. The position does not change, but the angle u′ = p_u/p shrinks because p grows (adiabatic damping). The absolute momentum spread is kept, so δ also scales with r. det M = r² < 1: the geometric emittance shrinks, the normalised one (βγε) stays constant. RF defocusing is not modelled.';
     static label = 'RF gap';
     static color = '#f2b705';
     static params = [
@@ -118,6 +126,8 @@
 
   class Screen extends Element {
     static type = 'screen';
+    static matrixTeX = String.raw`M_x = M_y = I`;
+    static explain = 'A monitor does not change the beam. It marks where a profile monitor would measure σx, σy.';
     static label = 'Screen / monitor';
     static color = '#2f7d32';
     static params = [];

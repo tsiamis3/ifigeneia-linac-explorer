@@ -53,6 +53,15 @@
       return [[C, S, D], [Cp, Sp, Dp], [0, 0, 1]];
     },
     thinKick(invF) { return [[1, 0, 0], [-invF, 1, 0], [0, 0, 1]]; },
+    T(A) { return A[0].map((_, j) => A.map(r => r[j])); },
+    det(A) {
+      return A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1]) - A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0]) + A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]);
+    },
+    // Σ1 = M Σ0 Mᵀ
+    sandwich(M, S) { return Mat3.mul(Mat3.mul(M, S), Mat3.T(M)); },
+    // Effective matrix of an energy change p0 -> p1: x unchanged, x' and δ scale by r = p0/p1
+    // (adiabatic damping; absolute momentum spread kept). det = r² < 1 when accelerating.
+    accel(r) { return [[1, 0, 0], [0, r, 0], [0, 0, r]]; },
   };
 
   // ---------- Beam ----------
@@ -67,6 +76,15 @@
     get alpha() { return -this.s12 / this.eps; }
     get gamma() { return this.s22 / this.eps; }
     clone() { const p = Object.create(Plane.prototype); Object.assign(p, this); return p; }
+    // Full beam (sigma) matrix in (u, u', δ): betatron part + dispersion part.
+    sigma3(sd) {
+      const v = sd * sd, D = this.D, Dp = this.Dp;
+      return [
+        [this.s11 + D * D * v, this.s12 + D * Dp * v, D * v],
+        [this.s12 + D * Dp * v, this.s22 + Dp * Dp * v, Dp * v],
+        [D * v, Dp * v, v],
+      ];
+    }
     // Apply a 3×3 transfer matrix: sigma -> M Σ Mᵀ (2×2 part), dispersion -> M (D, D', 1).
     transport(M) {
       const a = M[0][0], b = M[0][1], c = M[1][0], d = M[1][1];
@@ -161,6 +179,22 @@
         Mx = Mat3.mul(pc.mx, Mx); My = Mat3.mul(pc.my, My);
       }
       return { Mx, My };
+    }
+
+    // Total 3×3 matrices of ONE element for the given incoming beam, plus the beam before/after.
+    // Energy changes are included as Mat3.accel(p0/p1), so Σout = M Σin Mᵀ holds exactly.
+    elementMatrices(el, beamIn) {
+      const b = beamIn.clone();
+      let Mx = Mat3.I(), My = Mat3.I();
+      for (const pc of el.pieces(b)) {
+        b.x.transport(pc.mx); b.y.transport(pc.my);
+        Mx = Mat3.mul(pc.mx, Mx); My = Mat3.mul(pc.my, My);
+        if (pc.dT) {
+          const p0 = b.p; b.accelerate(pc.dT); const A = Mat3.accel(p0 / b.p);
+          Mx = Mat3.mul(A, Mx); My = Mat3.mul(A, My);
+        }
+      }
+      return { Mx, My, beamIn: beamIn.clone(), beamOut: b };
     }
 
     run(beam0) {
