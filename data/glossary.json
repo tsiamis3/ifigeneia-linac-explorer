@@ -15,6 +15,19 @@
   ]
  },
  {
+  "id": "adiabatic-bunching",
+  "note": "rfq",
+  "name": "Adiabatic bunching",
+  "symbol": "\\phi_s:-90^\\circ\\to-30^\\circ",
+  "kind": "design",
+  "desc": "Slow change of the synchronous phase and vane modulation so that a continuous beam is captured into bunches with little loss.",
+  "how": "Seen as RFQ transmission and output bunch length.",
+  "terms": [
+   "adiabatic bunching",
+   "gentle buncher"
+  ]
+ },
+ {
   "id": "adiabatic-damping",
   "chapter": "transverse",
   "name": "Adiabatic damping",
@@ -53,6 +66,19 @@
   ]
  },
  {
+  "id": "yield-chain",
+  "note": "hebt-target",
+  "name": "Bateman equations",
+  "symbol": "dN_2/dt=\\lambda_1N_1-\\lambda_2N_2",
+  "kind": "design",
+  "desc": "Growth and decay of parent–daughter activities, e.g. ¹⁷⁷Yb → ¹⁷⁷Lu.",
+  "how": "Activity of the irradiated target by γ spectroscopy at several times.",
+  "terms": [
+   "Bateman equations",
+   "Bateman"
+  ]
+ },
+ {
   "id": "beam-current",
   "chapter": "fundamentals",
   "name": "Beam current",
@@ -65,6 +91,29 @@
   "terms": [
    "beam current",
    "average current"
+  ]
+ },
+ {
+  "id": "halo",
+  "note": "mebt",
+  "name": "Beam halo",
+  "kind": "measured",
+  "desc": "Low-density population of particles at large amplitudes, driven by mismatch and space charge; the main source of losses.",
+  "how": "Wire scanners / scrapers with large dynamic range, beam loss monitors.",
+  "terms": [
+   "halo"
+  ]
+ },
+ {
+  "id": "beam-loading",
+  "note": "rf",
+  "name": "Beam loading",
+  "symbol": "P_{beam}=I\\Delta W/q",
+  "kind": "measured",
+  "desc": "Energy taken from the cavity field by the beam; lowers the cavity voltage unless compensated by the LLRF.",
+  "how": "Cavity pick-up amplitude during the beam pulse.",
+  "terms": [
+   "beam loading"
   ]
  },
  {
@@ -228,6 +277,32 @@
   ]
  },
  {
+  "id": "buncher",
+  "note": "mebt",
+  "name": "Buncher cavity",
+  "symbol": "\\phi=-90^\\circ",
+  "kind": "design",
+  "desc": "RF cavity at zero-crossing phase that gives an energy kick proportional to the phase offset: a longitudinal lens.",
+  "how": "Bunch length downstream (bunch-shape monitor) vs. buncher amplitude.",
+  "terms": [
+   "buncher",
+   "buncher cavity"
+  ]
+ },
+ {
+  "id": "filling-time",
+  "note": "rf",
+  "name": "Cavity filling time",
+  "symbol": "\\tau",
+  "formula": "\\tau=2Q_L/\\omega",
+  "kind": "measured",
+  "desc": "Time constant for the cavity field to build up or respond to a change.",
+  "how": "Pick-up signal rise time.",
+  "terms": [
+   "filling time"
+  ]
+ },
+ {
   "id": "cavity-voltage",
   "chapter": "longitudinal",
   "name": "Cavity voltage",
@@ -239,6 +314,19 @@
   "terms": [
    "cavity voltage",
    "RF voltage"
+  ]
+ },
+ {
+  "id": "child-langmuir",
+  "note": "source-lebt",
+  "name": "Child–Langmuir law",
+  "symbol": "I\\propto V^{3/2}",
+  "kind": "design",
+  "desc": "Space-charge limit of the current that can be extracted across a gap with voltage V.",
+  "how": "Source design; checked with current vs. extraction voltage.",
+  "terms": [
+   "Child–Langmuir",
+   "Child–Langmuir law"
   ]
  },
  {
@@ -355,6 +443,22 @@
   ]
  },
  {
+  "id": "dtl",
+  "note": "dtl",
+  "name": "Drift-tube linac (DTL)",
+  "symbol": "L_{cell}=\\beta\\lambda",
+  "kind": "design",
+  "desc": "Tank resonating in the 0-mode with drift tubes that shield the beam during the decelerating half period.",
+  "how": "Energy gain per tank from time of flight; RF phase scans.",
+  "terms": [
+   "DTL",
+   "drift-tube linac",
+   "drift tube linac",
+   "Alvarez",
+   "quasi-Alvarez"
+  ]
+ },
+ {
   "id": "dynamic-aperture",
   "chapter": "imperfections",
   "name": "Dynamic aperture",
@@ -378,6 +482,19 @@
   "terms": [
    "emittance growth",
    "blow-up"
+  ]
+ },
+ {
+  "id": "eob",
+  "note": "hebt-target",
+  "name": "End of bombardment (EOB)",
+  "symbol": "t_{EOB}",
+  "kind": "design",
+  "desc": "Time at which the irradiation stops; activities are quoted at EOB.",
+  "how": "Logged by the control system.",
+  "terms": [
+   "EOB",
+   "end of bombardment"
   ]
  },
  {
@@ -462,6 +579,20 @@
   "how": "Design.",
   "terms": [
    "FODO"
+  ]
+ },
+ {
+  "id": "perveance",
+  "note": "source-lebt",
+  "name": "Generalised perveance",
+  "symbol": "K",
+  "formula": "K=\\frac{2I}{I_0(\\beta\\gamma)^3}",
+  "kind": "design",
+  "desc": "Strength of the space-charge term −K/R in the envelope equation; I₀ ≈ 31 MA for protons.",
+  "how": "Calculated from current and energy.",
+  "terms": [
+   "perveance",
+   "generalised perveance"
   ]
  },
  {
@@ -687,6 +818,20 @@
   ]
  },
  {
+  "id": "pmq",
+  "note": "dtl",
+  "name": "Permanent-magnet quadrupole (PMQ)",
+  "symbol": "G\\sim100-250\\ \\mathrm{T/m}",
+  "kind": "measured",
+  "desc": "Quadrupole made of permanent magnets: compact and strong, but its gradient cannot be changed.",
+  "how": "Rotating-coil or stretched-wire bench measurement.",
+  "terms": [
+   "PMQ",
+   "PMQs",
+   "permanent-magnet quadrupole"
+  ]
+ },
+ {
   "id": "phase-advance",
   "chapter": "transverse",
   "name": "Phase advance",
@@ -756,6 +901,18 @@
   ]
  },
  {
+  "id": "raster",
+  "note": "hebt-target",
+  "name": "Raster scanning",
+  "kind": "design",
+  "desc": "Sweeping the beam over the target with fast magnets to lower the peak power density.",
+  "how": "Profile / thermal imaging of the target.",
+  "terms": [
+   "raster",
+   "raster scanning"
+  ]
+ },
+ {
   "id": "relativistic-factors",
   "chapter": "fundamentals",
   "name": "Relativistic factors",
@@ -785,6 +942,19 @@
   ]
  },
  {
+  "id": "rfq",
+  "note": "rfq",
+  "name": "RFQ (radio-frequency quadrupole)",
+  "symbol": "k_E\\propto 1/\\beta^2",
+  "kind": "design",
+  "desc": "Low-energy linac structure whose four vanes focus electrically and, through their modulation, bunch and accelerate the beam.",
+  "how": "Transmission (current before/after), output energy (time of flight).",
+  "terms": [
+   "RFQ",
+   "radio-frequency quadrupole"
+  ]
+ },
+ {
   "id": "sextupole",
   "chapter": "magnets",
   "name": "Sextupole",
@@ -795,6 +965,34 @@
   "terms": [
    "sextupole",
    "sextupoles"
+  ]
+ },
+ {
+  "id": "shunt-impedance",
+  "note": "rf",
+  "name": "Shunt impedance",
+  "symbol": "Z",
+  "formula": "P_{wall}=(E_0L)^2/(ZL)",
+  "kind": "design",
+  "desc": "Efficiency of an accelerating structure: field² per wall power per unit length (MΩ/m).",
+  "how": "Computed with field codes; checked from RF power vs. accelerating voltage.",
+  "terms": [
+   "shunt impedance"
+  ]
+ },
+ {
+  "id": "solenoid",
+  "note": "source-lebt",
+  "name": "Solenoid focusing",
+  "symbol": "k=(B/2B\\rho)^2",
+  "formula": "1/f=\\int k\\,ds",
+  "kind": "design",
+  "desc": "Axial magnetic field that focuses round beams in both planes at once; preferred at very low energy.",
+  "how": "Field from the coil current (bench calibrated); effect seen on beam size downstream.",
+  "terms": [
+   "solenoid",
+   "solenoids",
+   "solenoidal focusing"
   ]
  },
  {
@@ -810,6 +1008,18 @@
   ]
  },
  {
+  "id": "sc-compensation",
+  "note": "source-lebt",
+  "name": "Space-charge compensation",
+  "symbol": "K\\to K(1-f)",
+  "kind": "inferred",
+  "desc": "Partial cancellation of the beam's charge by electrons (or ions) from ionised residual gas in the LEBT.",
+  "how": "Inferred from beam size / emittance vs. gas pressure; measured with retarding-field analysers.",
+  "terms": [
+   "space-charge compensation"
+  ]
+ },
+ {
   "id": "stability",
   "chapter": "transverse",
   "name": "Stability of a cell",
@@ -822,6 +1032,30 @@
    "stability criterion",
    "stable cell",
    "stability condition"
+  ]
+ },
+ {
+  "id": "stopping-power",
+  "note": "hebt-target",
+  "name": "Stopping power",
+  "symbol": "S=-dE/dx",
+  "kind": "design",
+  "desc": "Energy loss per unit length of the beam in the target; sets which energies a target thickness uses.",
+  "how": "Tabulated (SRIM, PSTAR); checked by energy after a foil.",
+  "terms": [
+   "stopping power"
+  ]
+ },
+ {
+  "id": "synchronism",
+  "note": "dtl",
+  "name": "Synchronism",
+  "symbol": "L_{cell}=\\beta\\lambda",
+  "kind": "design",
+  "desc": "Condition that the particle crosses one accelerating cell per RF period (βλ in a 0-mode DTL, βλ/2 in an RFQ cell).",
+  "how": "Built into the geometry; verified by phase scans.",
+  "terms": [
+   "synchronism"
   ]
  },
  {
@@ -862,6 +1096,18 @@
   "how": "Calculated from flux, target areal density and cross-section; measured by activity of the irradiated target (γ spectroscopy).",
   "terms": [
    "yield"
+  ]
+ },
+ {
+  "id": "tof",
+  "note": "diagnostics-vacuum",
+  "name": "Time of flight",
+  "symbol": "\\beta=L/(c\\,\\Delta t)",
+  "kind": "measured",
+  "desc": "Beam velocity, hence energy, from the arrival-time difference at two pick-ups.",
+  "how": "BPM sum-signal phases at two locations.",
+  "terms": [
+   "time of flight"
   ]
  },
  {

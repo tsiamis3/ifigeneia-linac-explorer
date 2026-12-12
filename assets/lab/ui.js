@@ -105,7 +105,11 @@
       this.dialog.addEventListener('click', e => { if (e.target === this.dialog) this.dialog.close(); });   // click outside closes
       document.body.append(this.dialog);
       this.renderResultsSkeleton();
-      this.load(this.presets[0]);
+      // lab.html?preset=<id> opens a given preset (used by the IFIGENEIA notes)
+      const want = new URLSearchParams(location.search).get('preset');
+      const k = Math.max(0, this.presets.findIndex(p => p.id === want));
+      sel.value = String(k);
+      this.load(this.presets[k]);
     }
 
     field(f, value, cls = 'beam-in', extra = '') {

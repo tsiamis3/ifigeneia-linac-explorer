@@ -21,6 +21,7 @@ Then open http://localhost:8000. Opening the HTML files directly does not work, 
 | Home / glossary / lab intro texts | `content/home.md`, `content/glossary-intro.md`, `content/lab-intro.md`, `content/lab-method.md` |
 | Lab presets (beam + element list) | `data/lab-presets.json` |
 | Lab output rows (label, unit, type, how measured) | `data/lab-outputs.json` |
+| IFIGENEIA notes (one Markdown file per part of the machine; list and "Theory used here" links in `data/ifigeneia-notes.json`) | `content/ifigeneia/*.md` |
 | IFIGENEIA linac explorer (texts and simulations inside the page; uses the site header, menu and theme) | `ifigeneia.html` |
 
 ### Add a chapter
@@ -40,8 +41,13 @@ Add to `data/glossary.json` (`kind` is `design`, `measured` or `inferred`). Ever
 ```
 In JSON, every LaTeX backslash is written twice.
 
+### Add an IFIGENEIA note
+1. Create `content/ifigeneia/my-note.md` (Markdown + LaTeX; link to theory sections as `theory.html?s=transverse#matching`, to Lab presets as `lab.html?preset=qadtl`).
+2. Add an entry to `data/ifigeneia-notes.json` with `slug`, `title`, `summary` and `references`.
+Glossary entries can point to a note with `"note": "<slug>"` instead of (or as well as) `"chapter"`.
+
 ### Figures
-Theory figures are SVGs in `assets/img/theory/`, computed from the chapter equations by `tests/make_theory_figures.py` and `tests/make_chapter_figures.py` (`python tests/make_chapter_figures.py` regenerates them). In a chapter: `![alt text](assets/img/theory/name.svg)` followed by an italic caption paragraph.
+Theory figures are SVGs in `assets/img/theory/`, computed from the chapter equations by `tests/make_theory_figures.py`, `tests/make_chapter_figures.py` and (for the notes, in `assets/img/ifigeneia/`) `tests/make_ifigeneia_figures.py` (`python tests/make_chapter_figures.py` regenerates them). In a chapter: `![alt text](assets/img/theory/name.svg)` followed by an italic caption paragraph.
 
 ### Add a lab preset
 Easiest way: build the line in the Lab, press **Download line (JSON)**, and paste the `beam` and `elements` into a new entry of `data/lab-presets.json` with an `id`, `name` and `description`.

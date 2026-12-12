@@ -598,6 +598,803 @@
   ]
  },
  {
+  "id": "qadtl",
+  "name": "IFIGENEIA-like quasi-Alvarez DTL section (5 → 12 MeV)",
+  "description": "A toy quasi-Alvarez DTL: one quadrupole (PMQ, ±68.8 T/m) every third drift tube, three RF gaps between quadrupoles, 750 MHz cells of βλ ≈ 41 mm at 5 MeV, E₀T cos φs ≈ 3.6 MV/m. The initial Twiss are matched to the first period at 5 MeV (60° per period). Watch the energy rise to ~12 MeV, the geometric emittance shrink and the phase advance per period fall as the fixed gradients get weaker relative to Bρ. Cell lengths are kept fixed here, unlike a real DTL.",
+  "beam": {
+   "particle": "proton",
+   "T": 5,
+   "current": 5.0,
+   "epsNx": 0.25,
+   "epsNy": 0.25,
+   "sigmaDelta": 1.0,
+   "betx": 0.5433,
+   "alfx": -1.7354,
+   "bety": 0.2064,
+   "alfy": 0.7238,
+   "Dx": 0,
+   "Dpx": 0,
+   "periodic": false,
+   "nsigma": 3,
+   "period": 0,
+   "pipeR": 10
+  },
+  "elements": [
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.03,
+    "G": 68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.03,
+    "G": -68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.03,
+    "G": 68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.03,
+    "G": -68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.03,
+    "G": 68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.03,
+    "G": -68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.03,
+    "G": 68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.03,
+    "G": -68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.03,
+    "G": 68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.03,
+    "G": -68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.03,
+    "G": 68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.03,
+    "G": -68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.03,
+    "G": 68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.03,
+    "G": -68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QF",
+    "L": 0.03,
+    "G": 68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "quad",
+    "name": "QD",
+    "L": 0.03,
+    "G": -68.84,
+    "R": 5
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.041
+   },
+   {
+    "type": "rfgap",
+    "name": "Gap",
+    "V": 0.206,
+    "phase": -25,
+    "TTF": 0.8
+   },
+   {
+    "type": "drift",
+    "name": "O",
+    "L": 0.0275
+   },
+   {
+    "type": "screen",
+    "name": "Screen"
+   }
+  ]
+ },
+ {
   "id": "empty",
   "name": "Empty line (build your own)",
   "description": "One drift. Add elements from the buttons below.",

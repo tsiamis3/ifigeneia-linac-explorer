@@ -167,3 +167,5 @@ a.gl-term:hover { color: var(--accent); }
 .gl-target { background: rgba(242,183,5,.25); outline: 3px solid var(--accent-2); outline-offset: 4px; }
 .katex-display, .mat-tex, .gl-formula, .gl-pop-formula { position: relative; }
 .theory-body table, .table-wrap { position: relative; }
+.theory-body h2, .theory-body h3 { scroll-margin-top: 5rem; }
+.theory-body .note-box { border: 2px dashed var(--border); padding: .6rem .9rem; border-radius: var(--radius); }

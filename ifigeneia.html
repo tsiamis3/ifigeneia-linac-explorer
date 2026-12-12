@@ -57,6 +57,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--beam)}
 .readout span b{font-size:17px;white-space:nowrap}
 .good{color:var(--ok)}.badc{color:var(--bad)}.warnc{color:var(--warn)}
 .ex-notes{font-size:14px;color:var(--mute)}
+.ex-notes-link{font-weight:700;color:var(--accent-2)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.simbox{position:static}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -83,6 +84,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--beam)}
 <div class="note" id="dPos"></div>
 <h2 id="dName"></h2>
 <p class="role" id="dRole"></p>
+<p><a id="dNotes" class="ex-notes-link" href="notes.html">Physics notes for this element: how it connects to the theory →</a></p>
 <div class="grid">
 <div class="txt">
 <h3>How it works</h3><div id="dHow"></div>
@@ -452,7 +454,7 @@ const chips=$('chips');chips.innerHTML=C.map(c=>`<button role="tab" data-id="${c
 chips.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(b.dataset.id));
 function pick(id){select(id);const r=$('detail').getBoundingClientRect();if(r.top>innerHeight*0.7)$('detail').scrollIntoView({behavior:reduce?'auto':'smooth'})}
 function select(id,noHash){const c=C.find(x=>x.id==id)||C[3];
- $('dName').textContent=c.name;$('dPos').textContent=c.pos;$('dRole').textContent=c.role;
+ $('dName').textContent=c.name;$('dNotes').href='notes.html?s='+({source:'source-lebt',lebt:'source-lebt',rfq:'rfq',mebt:'mebt',dtl:'dtl',hebt:'hebt-target',target:'hebt-target',rf:'rf',diag:'diagnostics-vacuum',vac:'diagnostics-vacuum'}[c.id]||'overview');$('dPos').textContent=c.pos;$('dRole').textContent=c.role;
  $('dHow').innerHTML=c.how.map(p=>`<p>${p}</p>`).join('');$('dSpec').innerHTML=c.spec.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('');$('dMatch').textContent=c.match;
  ls.querySelectorAll('.comp').forEach(g=>g.classList.toggle('sel',g.dataset.id==c.id));
  chips.querySelectorAll('button').forEach(b=>{const on=b.dataset.id==c.id;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});

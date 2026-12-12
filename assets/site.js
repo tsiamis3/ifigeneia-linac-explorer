@@ -130,38 +130,52 @@ Site.views.chapters = async (el, S) => {
 // Theory reader: theory.html?s=<slug>. Sidebar = chapter list; body = Markdown with glossary
 // terms linked (hover / tap shows the definition); then the chapter's references.
 Site.views.theory = async (el, S) => {
-  const chapters = await S.json('data/theory.json');
+  // The same reader serves the theory chapters and the IFIGENEIA notes:
+  // data-index = list of pages, data-dir = folder of the .md files, data-page = this HTML page, data-label = "Chapter"/"Note".
+  const index = el.dataset.index || 'data/theory.json', dir = el.dataset.dir || 'content/theory/';
+  const page = el.dataset.page || 'theory.html', label = el.dataset.label || 'Chapter';
+  const chapters = await S.json(index);
   const slug = new URLSearchParams(location.search).get('s') || chapters[0].slug;
   const i = Math.max(0, chapters.findIndex(c => c.slug === slug));
   const ch = chapters[i];
   document.title = ch.title + ' · ' + S.t(S.config.title);
 
-  const [body, glossary] = await Promise.all([S.text('content/theory/' + ch.slug + '.md'), S.glossary()]);
+  const [body, glossary] = await Promise.all([S.text(dir + ch.slug + '.md'), S.glossary()]);
+  const url = c => page + '?s=' + S.esc(c.slug);
   const toc = chapters.map((c, j) =>
-    '<a href="theory.html?s=' + S.esc(c.slug) + '"' + (j === i ? ' aria-current="page"' : '') + '>' +
+    '<a href="' + url(c) + '"' + (j === i ? ' aria-current="page"' : '') + '>' +
     '<span class="toc-no">' + (j + 1) + '</span>' + S.esc(c.title) + '</a>').join('');
   const refs = (ch.references || []).map(r =>
     '<li>' + (r.href ? '<a href="' + S.esc(r.href) + '">' + S.esc(r.label) + '</a>' : S.esc(r.label)) +
     (r.note ? ' <span class="muted">— ' + S.esc(r.note) + '</span>' : '') + '</li>').join('');
   const prev = chapters[i - 1], next = chapters[i + 1];
-  const own = glossary.filter(g => g.chapter === ch.slug);
   el.innerHTML =
     '<div class="theory-layout">' +
-      '<nav class="toc" aria-label="Chapters">' + toc + '</nav>' +
+      '<nav class="toc" aria-label="' + label + 's">' + toc + '</nav>' +
       '<article class="theory-body">' +
-        '<p class="chapter-no">Chapter ' + (i + 1) + '</p>' +
+        '<p class="chapter-no">' + label + ' ' + (i + 1) + '</p>' +
         '<div class="md">' + S.md(body) + '</div>' +
-        (own.length ? '<h2>Parameters of this chapter</h2><p class="glossary-chips">' +
-          own.map(g => '<a class="gl-term" data-gl="' + g.id + '" href="glossary.html#' + g.id + '">' + S.esc(g.name) + '</a>').join('') + '</p>' : '') +
-        (refs ? '<h2>Further reading</h2><ul class="refs">' + refs + '</ul>' : '') +
+        '<div class="terms-here"></div>' +
+        (refs ? '<h2>' + (ch.referencesTitle || 'Further reading') + '</h2><ul class="refs">' + refs + '</ul>' : '') +
         '<div class="pager">' +
-          (prev ? '<a href="theory.html?s=' + prev.slug + '">← ' + S.esc(prev.title) + '</a>' : '<span></span>') +
-          (next ? '<a href="theory.html?s=' + next.slug + '">' + S.esc(next.title) + ' →</a>' : '<span></span>') +
+          (prev ? '<a href="' + url(prev) + '">← ' + S.esc(prev.title) + '</a>' : '<span></span>') +
+          (next ? '<a href="' + url(next) + '">' + S.esc(next.title) + ' →</a>' : '<span></span>') +
         '</div>' +
       '</article>' +
     '</div>';
-  S.linkTerms(el.querySelector('.md'), glossary);
+  const md = el.querySelector('.md');
+  // ids on headings, so other pages can link to a section: theory.html?s=transverse#matching
+  md.querySelectorAll('h2, h3').forEach(h => {
+    if (!h.id) h.id = h.textContent.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+  });
+  S.linkTerms(md, glossary);
+  // chips: every glossary term that appears in this page
+  const ids = [...new Set([...md.querySelectorAll('.gl-term')].map(a => a.dataset.gl))];
+  const byId = Object.fromEntries(glossary.map(g => [g.id, g]));
+  if (ids.length) el.querySelector('.terms-here').innerHTML = '<h2>Terms on this page</h2><p class="glossary-chips">' +
+    ids.map(id => '<a class="gl-term" data-gl="' + id + '" href="glossary.html#' + id + '">' + S.esc(byId[id].name) + '</a>').join('') + '</p>';
   S.enablePopovers(el);
+  if (location.hash) { const t = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (t) t.scrollIntoView(); }
 };
 
 // ---------- Glossary ----------
@@ -222,7 +236,7 @@ Site.enablePopovers = async function (root) {
   const show = (a, pinned) => {
     const g = byId[a.dataset.gl]; if (!g) return;
     pop.innerHTML =
-      '<div class="gl-pop-head"><strong>' + S.esc(g.name) + '</strong> ' + S.tex(g.symbol) + (g.unit ? ' <span class="muted">[' + S.esc(g.unit) + ']</span>' : '') + '</div>' +
+      '<div class="gl-pop-head"><strong>' + S.esc(g.name) + '</strong> ' + (g.symbol ? S.tex(g.symbol) : '') + (g.unit ? ' <span class="muted">[' + S.esc(g.unit) + ']</span>' : '') + '</div>' +
       '<p>' + S.esc(g.desc || '') + '</p>' +
       (g.formula ? '<div class="gl-pop-formula">' + S.tex(g.formula) + '</div>' : '') +
       '<p>' + S.kindBadge(g.kind) + ' <span class="muted">' + S.esc(g.how || '') + '</span></p>' +
@@ -250,8 +264,9 @@ Site.enablePopovers = async function (root) {
 
 // Glossary page: search + filter by kind; one card per entry with an anchor.
 Site.views.glossary = async (el, S) => {
-  const [glossary, chapters] = await Promise.all([S.glossary(), S.json('data/theory.json')]);
+  const [glossary, chapters, notes] = await Promise.all([S.glossary(), S.json('data/theory.json'), S.json('data/ifigeneia-notes.json')]);
   const chap = Object.fromEntries(chapters.map((c, i) => [c.slug, (i + 1) + '. ' + c.title]));
+  const note = Object.fromEntries(notes.map((c, i) => [c.slug, (i + 1) + '. ' + c.title]));
   const kinds = Object.keys(S.config.kinds || {});
   el.innerHTML =
     '<input type="search" class="gl-search" placeholder="Search (e.g. emittance, tune, BPM)" aria-label="Search the glossary">' +
@@ -262,11 +277,12 @@ Site.views.glossary = async (el, S) => {
   const list = el.querySelector('.gl-list');
   list.innerHTML = glossary.map(g =>
     '<article class="gl-entry" id="' + g.id + '" data-kind="' + g.kind + '" data-text="' + S.esc((g.name + ' ' + (g.terms || []).join(' ') + ' ' + (g.desc || '')).toLowerCase()) + '">' +
-      '<h3>' + S.esc(g.name) + ' <span class="gl-sym">' + S.tex(g.symbol) + '</span>' + (g.unit ? ' <span class="muted">[' + S.esc(g.unit) + ']</span>' : '') + ' ' + S.kindBadge(g.kind) + '</h3>' +
+      '<h3>' + S.esc(g.name) + ' <span class="gl-sym">' + (g.symbol ? S.tex(g.symbol) : '') + '</span>' + (g.unit ? ' <span class="muted">[' + S.esc(g.unit) + ']</span>' : '') + ' ' + S.kindBadge(g.kind) + '</h3>' +
       '<p>' + S.esc(g.desc || '') + '</p>' +
       (g.formula ? '<div class="gl-formula">' + S.tex(g.formula, true) + '</div>' : '') +
       '<p><strong>How it is obtained:</strong> ' + S.esc(g.how || '') + '</p>' +
-      '<p class="muted">Chapter: <a href="theory.html?s=' + g.chapter + '">' + S.esc(chap[g.chapter] || g.chapter) + '</a></p>' +
+      (g.chapter ? '<p class="muted">Chapter: <a href="theory.html?s=' + g.chapter + '">' + S.esc(chap[g.chapter] || g.chapter) + '</a></p>' : '') +
+      (g.note ? '<p class="muted">IFIGENEIA note: <a href="notes.html?s=' + g.note + '">' + S.esc(note[g.note] || g.note) + '</a></p>' : '') +
     '</article>').join('');
   let kind = 'all';
   const apply = () => {

@@ -5,3 +5,4 @@ Built for the MSc *Accelerator Physics* course (Subatomic Physics, AUTh). Each c
 Then open the **[Beamline Lab](lab.html)**: build a transfer line from drifts, quadrupoles, dipoles and RF gaps, and see energy, rigidity, Twiss functions, beam sizes, dispersion and emittance change element by element.
 
 Also see the **[IFIGENEIA linac explorer](ifigeneia.html)**: the components of a compact linac for radioisotope production (ion source → RFQ → DTL → target), each with indicative specs and a small simulation.
+The **[IFIGENEIA notes](notes.html)** apply the theory to that machine, element by element, with numbers and links back to the chapters and the Lab.

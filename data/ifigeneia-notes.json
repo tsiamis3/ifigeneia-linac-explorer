@@ -1,0 +1,50 @@
+[
+  { "slug": "overview", "title": "The machine in numbers", "summary": "Particle, energies, velocities, rigidities and cell lengths along the IFIGENEIA linac.",
+    "referencesTitle": "Theory used here",
+    "references": [
+      { "label": "Fundamentals: relativistic kinematics, rigidity, beam power", "href": "theory.html?s=fundamentals" },
+      { "label": "Transverse optics: normalised emittance and adiabatic damping", "href": "theory.html?s=transverse#normalised-emittance-and-adiabatic-damping" },
+      { "label": "Explorer: the whole line, element by element", "href": "ifigeneia.html" } ] },
+  { "slug": "source-lebt", "title": "Ion source & LEBT", "summary": "Extracting the beam, solenoid focusing and the space-charge regime.",
+    "referencesTitle": "Theory used here",
+    "references": [
+      { "label": "Envelope equation and Twiss parameters", "href": "theory.html?s=transverse#solving-hill-s-equation-the-twiss-parameters" },
+      { "label": "Emittance preservation (space charge, matching)", "href": "theory.html?s=luminosity-emittance#emittance-preservation" },
+      { "label": "Instrumentation: from profile to emittance", "href": "theory.html?s=instrumentation#from-profile-to-emittance" } ] },
+  { "slug": "rfq", "title": "RFQ", "summary": "Electric focusing, adiabatic bunching and acceleration to the first MeV.",
+    "referencesTitle": "Theory used here",
+    "references": [
+      { "label": "What a quadrupole does (and why alternating gradients focus)", "href": "theory.html?s=magnets#what-a-quadrupole-does" },
+      { "label": "Phase stability and the RF bucket", "href": "theory.html?s=longitudinal#phase-stability" },
+      { "label": "Linacs: longitudinal focusing and its transverse cost", "href": "theory.html?s=longitudinal#linacs-longitudinal-focusing-and-its-transverse-cost" } ] },
+  { "slug": "mebt", "title": "MEBT: matching RFQ → DTL", "summary": "Four quadrupoles, a buncher and the mismatch factor.",
+    "referencesTitle": "Theory used here",
+    "references": [
+      { "label": "Matching and the mismatch factor", "href": "theory.html?s=transverse#matching" },
+      { "label": "Moving the Twiss parameters through a matrix", "href": "theory.html?s=transverse#step-6-moving-the-twiss-parameters-through-a-matrix" },
+      { "label": "Lab preset: triplet focusing to a double waist", "href": "lab.html?preset=triplet" } ] },
+  { "slug": "dtl", "title": "Quasi-Alvarez DTL", "summary": "Synchronism, energy gain per cell, the focusing period and its stability.",
+    "referencesTitle": "Theory used here",
+    "references": [
+      { "label": "Periodic lattices and stability", "href": "theory.html?s=transverse#periodic-lattices-and-stability" },
+      { "label": "The FODO cell", "href": "theory.html?s=transverse#the-fodo-cell" },
+      { "label": "Energy gain in an RF gap", "href": "theory.html?s=longitudinal#energy-gain-in-an-rf-gap" },
+      { "label": "Lab preset: IFIGENEIA-like quasi-Alvarez DTL section", "href": "lab.html?preset=qadtl" } ] },
+  { "slug": "hebt-target", "title": "HEBT & target", "summary": "Switching dipole, dispersion, spot size and power density, isotope yield and ¹⁷⁷Lu.",
+    "referencesTitle": "Theory used here",
+    "references": [
+      { "label": "Dispersion and achromats", "href": "theory.html?s=transverse#dispersion" },
+      { "label": "Beam waist", "href": "theory.html?s=transverse#beam-waist" },
+      { "label": "Fixed-target luminosity and yield", "href": "theory.html?s=luminosity-emittance#luminosity" },
+      { "label": "Lab preset: bend with dispersion suppression", "href": "lab.html?preset=achromat" } ] },
+  { "slug": "rf", "title": "RF system", "summary": "Power budget, beam loading, filling time and why amplitude and phase stability matter.",
+    "referencesTitle": "Theory used here",
+    "references": [
+      { "label": "Energy gain in an RF gap", "href": "theory.html?s=longitudinal#energy-gain-in-an-rf-gap" },
+      { "label": "The RF bucket", "href": "theory.html?s=longitudinal#the-rf-bucket" } ] },
+  { "slug": "diagnostics-vacuum", "title": "Diagnostics & vacuum", "summary": "What to measure where to verify the design, and how much gas the beam can tolerate.",
+    "referencesTitle": "Theory used here",
+    "references": [
+      { "label": "Beam instrumentation (whole chapter)", "href": "theory.html?s=instrumentation" },
+      { "label": "Emittance preservation: scattering in gas and foils", "href": "theory.html?s=luminosity-emittance#emittance-preservation" } ] }
+]
