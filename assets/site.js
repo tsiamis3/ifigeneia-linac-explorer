@@ -302,4 +302,34 @@ Site.views.glossary = async (el, S) => {
   }
 };
 
+
+// Xsuite playground: one card per notebook (data/playground.json) with Colab / download links.
+Site.views.playground = async (el, S) => {
+  const items = await S.json('data/playground.json');
+  const repo = 'tsiamis3/ifigeneia-linac-explorer';
+  const kinds = { line: 'Transport lines & linacs', ring: 'Rings' };
+  el.innerHTML =
+    '<div class="filters">' +
+      '<button type="button" data-k="all" aria-pressed="true">All</button>' +
+      Object.entries(kinds).map(([k, v]) => '<button type="button" data-k="' + k + '">' + v + '</button>').join('') +
+    '</div><div class="cards pg-cards"></div>';
+  const box = el.querySelector('.pg-cards');
+  box.innerHTML = items.map(n =>
+    '<article class="card pg-card" data-kind="' + n.kind + '">' +
+      '<span class="chapter-no">' + S.esc(n.file.slice(0, 2)) + ' · ' + S.esc(kinds[n.kind]) + '</span>' +
+      '<h3>' + S.esc(n.title) + '</h3>' +
+      '<p>' + S.esc(n.summary) + '</p>' +
+      '<p class="pg-theory">' + (n.theory || []).map(t => '<a href="' + S.esc(t.href) + '">' + S.esc(t.label) + '</a>').join(' · ') + '</p>' +
+      '<p class="row">' +
+        '<a class="btn primary" href="https://colab.research.google.com/github/' + repo + '/blob/main/notebooks/' + n.file + '.ipynb" target="_blank" rel="noopener">Open in Colab</a>' +
+        '<a class="btn" href="notebooks/' + n.file + '.ipynb" download>Download .ipynb</a>' +
+        '<a class="btn" href="https://github.com/' + repo + '/blob/main/notebooks/' + n.file + '.ipynb" target="_blank" rel="noopener">View on GitHub</a>' +
+      '</p>' +
+    '</article>').join('');
+  el.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
+    el.querySelectorAll('[data-k]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    box.querySelectorAll('.pg-card').forEach(c => { c.hidden = !(b.dataset.k === 'all' || c.dataset.kind === b.dataset.k); });
+  }));
+};
+
 document.addEventListener('DOMContentLoaded', () => Site.init());

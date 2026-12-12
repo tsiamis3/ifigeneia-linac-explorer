@@ -1,0 +1,158 @@
+[
+ {
+  "file": "01_fodo_transfer_line",
+  "kind": "line",
+  "title": "First steps: a FODO transport line",
+  "summary": "Build elements and a line, compute matched Twiss, compare with the thin-lens FODO formulas, get beam sizes.",
+  "theory": [
+   {
+    "label": "The FODO cell",
+    "href": "theory.html?s=transverse#the-fodo-cell"
+   }
+  ]
+ },
+ {
+  "file": "02_matching",
+  "kind": "line",
+  "title": "Matching: a final focus and an MEBT",
+  "summary": "Use line.match to focus to a double waist and to match an RFQ-like beam into a DTL-like lattice with four quadrupoles; mismatch and sensitivity.",
+  "theory": [
+   {
+    "label": "Matching",
+    "href": "theory.html?s=transverse#matching"
+   },
+   {
+    "label": "Note: MEBT",
+    "href": "notes.html?s=mebt"
+   }
+  ]
+ },
+ {
+  "file": "03_hebt_achromat",
+  "kind": "line",
+  "title": "HEBT: dispersion and an achromat",
+  "summary": "Two bends and a quadrupole tuned for D = D′ = 0; track a beam with momentum spread to the target.",
+  "theory": [
+   {
+    "label": "Dispersion",
+    "href": "theory.html?s=transverse#dispersion"
+   },
+   {
+    "label": "Note: HEBT & target",
+    "href": "notes.html?s=hebt-target"
+   }
+  ]
+ },
+ {
+  "file": "04_quad_scan",
+  "kind": "line",
+  "title": "A virtual quadrupole scan",
+  "summary": "Simulate a measurement with tracked particles and noise, fit σ²(k), reconstruct ε, β, α; Monte Carlo of the precision.",
+  "theory": [
+   {
+    "label": "From profile to emittance",
+    "href": "theory.html?s=instrumentation#from-profile-to-emittance"
+   }
+  ]
+ },
+ {
+  "file": "05_acceleration_dtl",
+  "kind": "line",
+  "title": "Acceleration in a DTL-like line",
+  "summary": "Cavities + ReferenceEnergyIncrease from 5 to 12 MeV: adiabatic damping, conserved normalised emittance, falling phase advance.",
+  "theory": [
+   {
+    "label": "Adiabatic damping",
+    "href": "theory.html?s=transverse#normalised-emittance-and-adiabatic-damping"
+   },
+   {
+    "label": "Note: DTL",
+    "href": "notes.html?s=dtl"
+   }
+  ]
+ },
+ {
+  "file": "06_fodo_ring",
+  "kind": "ring",
+  "title": "A FODO ring: tunes, dispersion, transition",
+  "summary": "Periodic optics of a 160 m proton ring: tunes, chromaticity, momentum compaction, γt; set the working point.",
+  "theory": [
+   {
+    "label": "Periodic lattices",
+    "href": "theory.html?s=transverse#periodic-lattices-and-stability"
+   },
+   {
+    "label": "Transition",
+    "href": "theory.html?s=longitudinal#momentum-compaction-and-transition-rings"
+   }
+  ]
+ },
+ {
+  "file": "07_closed_orbit_correction",
+  "kind": "ring",
+  "title": "Closed orbit and SVD correction",
+  "summary": "Orbit from one kick vs. the formula, random quadrupole misalignments, response matrix and SVD correction.",
+  "theory": [
+   {
+    "label": "Orbit distortion",
+    "href": "theory.html?s=imperfections#dipole-errors-orbit-distortion"
+   }
+  ]
+ },
+ {
+  "file": "08_gradient_errors",
+  "kind": "ring",
+  "title": "Gradient errors and K-modulation",
+  "summary": "ΔQ = βΔkL/4π, beta-beating near the half-integer, measuring β with K-modulation.",
+  "theory": [
+   {
+    "label": "Tune shift and beta-beating",
+    "href": "theory.html?s=imperfections#gradient-errors-tune-shift-and-beta-beating"
+   }
+  ]
+ },
+ {
+  "file": "09_chromaticity_dynamic_aperture",
+  "kind": "ring",
+  "title": "Chromaticity, resonances, dynamic aperture",
+  "summary": "Natural chromaticity vs. formula, sextupole correction, DA by tracking, a third-order resonance and its phase-space portrait.",
+  "theory": [
+   {
+    "label": "Chromaticity",
+    "href": "theory.html?s=imperfections#chromaticity"
+   },
+   {
+    "label": "Resonances",
+    "href": "theory.html?s=imperfections#resonances-and-the-working-point"
+   }
+  ]
+ },
+ {
+  "file": "10_longitudinal_rf_bucket",
+  "kind": "ring",
+  "title": "RF bucket and synchrotron tune",
+  "summary": "Add a cavity, compare Qs and the bucket height with the formulas, track particles in (ζ, δ), stable phase above transition.",
+  "theory": [
+   {
+    "label": "Synchrotron oscillations",
+    "href": "theory.html?s=longitudinal#synchrotron-oscillations-deriving-the-equations"
+   }
+  ]
+ },
+ {
+  "file": "11_electron_ring_radiation_ibs",
+  "kind": "ring",
+  "title": "Electron ring: radiation and IBS",
+  "summary": "U₀, damping times and equilibrium emittance vs. formulas; θ³ scaling; intra-beam scattering growth rates.",
+  "theory": [
+   {
+    "label": "Synchrotron radiation",
+    "href": "theory.html?s=synchrotron-radiation"
+   },
+   {
+    "label": "IBS & Touschek",
+    "href": "theory.html?s=ibs-touschek"
+   }
+  ]
+ }
+]

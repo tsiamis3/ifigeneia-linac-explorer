@@ -17,7 +17,11 @@
     },
     {
       "href": "lab.html",
-      "label": "Beamline Lab"
+      "label": "Lab"
+    },
+    {
+      "href": "playground.html",
+      "label": "Playground"
     },
     {
       "href": "ifigeneia.html",

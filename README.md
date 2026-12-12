@@ -46,6 +46,12 @@ In JSON, every LaTeX backslash is written twice.
 2. Add an entry to `data/ifigeneia-notes.json` with `slug`, `title`, `summary` and `references`.
 Glossary entries can point to a note with `"note": "<slug>"` instead of (or as well as) `"chapter"`.
 
+### Xsuite playground
+- Notebooks: `notebooks/*.ipynb`; list and links shown on `playground.html`: `data/playground.json`.
+- The notebooks are generated from `tools/build_linear_notebooks.py` (01–05) and `tools/build_ring_notebooks.py` (06–11) with helpers in `tools/nblib.py`. Edit those and run `python tools/build_linear_notebooks.py && python tools/build_ring_notebooks.py` (needs `nbformat`).
+- Tested with `xsuite==0.70.0` (xtrack 0.120). The setup cell installs that version on Colab; change `XSUITE_PIN` in `tools/nblib.py` to move to a newer one, then re-run every notebook.
+- Solution cells are hidden in Colab (form view) and tagged `solution`.
+
 ### Figures
 Theory figures are SVGs in `assets/img/theory/`, computed from the chapter equations by `tests/make_theory_figures.py`, `tests/make_chapter_figures.py` and (for the notes, in `assets/img/ifigeneia/`) `tests/make_ifigeneia_figures.py` (`python tests/make_chapter_figures.py` regenerates them). In a chapter: `![alt text](assets/img/theory/name.svg)` followed by an italic caption paragraph.
 

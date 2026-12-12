@@ -6,3 +6,5 @@ Then open the **[Beamline Lab](lab.html)**: build a transfer line from drifts, q
 
 Also see the **[IFIGENEIA linac explorer](ifigeneia.html)**: the components of a compact linac for radioisotope production (ion source → RFQ → DTL → target), each with indicative specs and a small simulation.
 The **[IFIGENEIA notes](notes.html)** apply the theory to that machine, element by element, with numbers and links back to the chapters and the Lab.
+
+In the **[Xsuite playground](playground.html)** you write the code yourself: 11 notebooks, for transport lines and rings, that open in Google Colab.

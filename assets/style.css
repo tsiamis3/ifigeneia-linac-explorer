@@ -169,3 +169,10 @@ a.gl-term:hover { color: var(--accent); }
 .theory-body table, .table-wrap { position: relative; }
 .theory-body h2, .theory-body h3 { scroll-margin-top: 5rem; }
 .theory-body .note-box { border: 2px dashed var(--border); padding: .6rem .9rem; border-radius: var(--radius); }
+
+/* playground */
+.pg-cards { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin-top: 1rem; }
+.pg-card .row { margin-top: .8rem; }
+.pg-card .btn { text-decoration: none; display: inline-flex; align-items: center; font-size: .9rem; }
+.pg-theory { font-size: .9rem; }
+.card[hidden] { display: none; }
